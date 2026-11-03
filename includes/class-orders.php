@@ -157,6 +157,7 @@ class Orders {
 			}
 
 			Leads::update( $lead_id, $changes );
+			self::add_order( $lead_id, $number, $items );
 
 			self::merge_attempts( $lead_id );
 			self::remember_lead( $number, $lead_id );
@@ -243,6 +244,7 @@ class Orders {
 					)
 				);
 
+				self::add_order( (int) $open->id, $number, $items );
 				self::remember_lead( $number, (int) $open->id );
 				set_transient( 'dealroot_ord_' . md5( $number ), 1, self::KEEP_DAYS * DAY_IN_SECONDS );
 				self::merge_attempts( (int) $open->id );
@@ -273,6 +275,7 @@ class Orders {
 			}
 
 			Leads::update( $lead_id, $changes );
+			self::add_order( $lead_id, $number, $items );
 			self::merge_attempts( $lead_id );
 
 			return $lead_id;
@@ -335,6 +338,57 @@ class Orders {
 		}
 
 		return $lead_id;
+	}
+
+	/**
+	 * Adds the order number and the products to the lead an order won, e.g. a checkout form
+	 * whose fields hold the address but not the cart. A checkout is then read as the order: its
+	 * summary and topics are the products, not a guess from the address.
+	 *
+	 * @param int      $lead_id Lead.
+	 * @param string   $number  Order number.
+	 * @param string[] $items   Products.
+	 */
+	private static function add_order( $lead_id, $number, array $items ) {
+		global $wpdb;
+
+		$lead = Leads::get( $lead_id );
+
+		if ( ! $lead ) {
+			return;
+		}
+
+		$fields = json_decode( (string) $lead->fields, true );
+		$fields = is_array( $fields ) ? $fields : array();
+		$names  = array_column( $fields, 'name' );
+
+		if ( ! in_array( 'order', $names, true ) ) {
+			$fields[] = array(
+				'label' => __( 'Order number', 'dealroot' ),
+				'name'  => 'order',
+				'type'  => 'text',
+				'value' => (string) $number,
+			);
+		}
+
+		if ( $items && ! array_intersect( array( 'items', 'products' ), $names ) ) {
+			$fields[] = array(
+				'label' => __( 'Products', 'dealroot' ),
+				'name'  => 'items',
+				'type'  => 'textarea',
+				'value' => implode( "\n", $items ),
+			);
+		}
+
+		$row = array( 'fields' => wp_json_encode( $fields ) );
+
+		if ( $items && self::is_checkout( (string) $lead->form_name ) ) {
+			$lead->fields = $row['fields'];
+			$row          = array_merge( $row, array_intersect_key( AI::order_reading( $lead ), array_flip( array( 'ai_summary', 'ai_topics' ) ) ) );
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->update( Installer::table(), $row, array( 'id' => (int) $lead_id ) );
 	}
 
 	/**

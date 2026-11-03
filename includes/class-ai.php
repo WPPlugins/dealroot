@@ -293,8 +293,9 @@ class Ai {
 			return false;
 		}
 
-		// An order says what was bought; the assistant would only guess around it.
-		if ( in_array( (string) $lead->form_plugin, array( 'order', 'woocommerce' ), true ) ) {
+		// An order says what was bought; the assistant would only guess around it. So does a
+		// checkout once its order brought the products.
+		if ( in_array( (string) $lead->form_plugin, array( 'order', 'woocommerce' ), true ) || ( Orders::is_checkout( (string) $lead->form_name ) && false !== strpos( (string) $lead->fields, '"name":"items"' ) ) ) {
 			self::store( $lead->id, self::order_reading( $lead ) );
 
 			/** This action is documented below. */

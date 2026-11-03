@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Dealroot 0.31.3\n"
+"Project-Id-Version: Dealroot 0.31.4\n"
 "Report-Msgid-Bugs-To: https://dealroot.net/support/\n"
 "PO-Revision-Date: 2026-10-08 12:00+0000\n"
 "Language-Team: Italian\n"
@@ -116,7 +116,7 @@ msgstr "Assistenti IA"
 #: includes/admin/class-lead-view.php:660
 #: includes/admin/class-settings-page.php:236
 #: includes/class-attribution.php:502 includes/class-notifier.php:195
-#: includes/class-orders.php:351 includes/class-sources.php:314
+#: includes/class-orders.php:405 includes/class-sources.php:314
 #: includes/class-sources.php:384 includes/class-telegram-assistant.php:561
 #: includes/forms/class-beaver-builder.php:63
 #: includes/forms/class-mailpoet.php:59 includes/forms/class-mc4wp.php:68
@@ -503,7 +503,7 @@ msgstr "Non hai i permessi per modificare i contatti."
 #: includes/admin/class-admin.php:556 includes/admin/class-export.php:69
 #: includes/admin/class-lead-view.php:618
 #: includes/admin/class-settings-page.php:1035
-#: includes/admin/class-settings-page.php:1208 includes/class-orders.php:350
+#: includes/admin/class-settings-page.php:1208 includes/class-orders.php:404
 #: includes/class-telegram-assistant.php:560
 #: includes/forms/class-beaver-builder.php:62
 #: includes/forms/class-thrive.php:60
@@ -512,7 +512,7 @@ msgstr "Nome"
 
 #: includes/admin/class-admin.php:558 includes/admin/class-export.php:71
 #: includes/admin/class-lead-view.php:620 includes/class-notifier.php:196
-#: includes/class-orders.php:352 includes/class-telegram-assistant.php:562
+#: includes/class-orders.php:406 includes/class-telegram-assistant.php:562
 #: includes/forms/class-beaver-builder.php:64
 #: includes/forms/class-mc4wp.php:71 includes/forms/class-thrive.php:66
 #: includes/forms/class-woocommerce.php:88
@@ -1714,8 +1714,8 @@ msgstr "Azienda"
 msgid "Country"
 msgstr "Paese"
 
-#: includes/class-orders.php:180 includes/class-orders.php:304
-#: includes/forms/class-woocommerce.php:118
+#: includes/class-orders.php:181 includes/class-orders.php:307
+#: includes/class-orders.php:376 includes/forms/class-woocommerce.php:118
 msgid "Products"
 msgstr "Prodotti"
 
@@ -2516,12 +2516,13 @@ msgstr ""
 msgid "Order %s, reported by the purchase event of the shop."
 msgstr "Ordine %s, segnalato dall’evento di acquisto del negozio."
 
-#: includes/class-orders.php:169 includes/class-orders.php:284
+#: includes/class-orders.php:170 includes/class-orders.php:287
+#: includes/class-orders.php:367
 msgid "Order number"
 msgstr "Numero d’ordine"
 
-#: includes/admin/class-ai-view.php:58 includes/class-orders.php:190
-#: includes/class-orders.php:314
+#: includes/admin/class-ai-view.php:58 includes/class-orders.php:191
+#: includes/class-orders.php:317
 msgid "Order"
 msgstr "Ordine"
 
@@ -3077,7 +3078,7 @@ msgid "Sent. Check Telegram."
 msgstr "Inviato. Controlla Telegram."
 
 #: includes/admin/class-admin.php:407 includes/admin/class-setup-page.php:278
-#: includes/class-ai.php:1581 includes/class-telegram-assistant.php:387
+#: includes/class-ai.php:1582 includes/class-telegram-assistant.php:387
 #: includes/class-telegram-assistant.php:451
 msgid "Something went wrong. Please reload the page and try again."
 msgstr "Qualcosa è andato storto. Ricarica la pagina e riprova."
@@ -4037,13 +4038,13 @@ msgstr ""
 "risposta. Senza account né chiave; indirizzi email e numeri di telefono non "
 "vengono inviati."
 
-#: includes/class-ai.php:620 includes/class-ai.php:648
-#: includes/class-ai.php:672 includes/class-ai.php:719
-#: includes/class-ai.php:774 includes/class-ai.php:814
+#: includes/class-ai.php:621 includes/class-ai.php:649
+#: includes/class-ai.php:673 includes/class-ai.php:720
+#: includes/class-ai.php:775 includes/class-ai.php:815
 msgid "Turn on the AI assistant in the settings first."
 msgstr "Attiva prima l’assistente IA nelle impostazioni."
 
-#: includes/class-ai.php:1564
+#: includes/class-ai.php:1565
 msgid ""
 "The AI allowance of this month is used up. It is renewed on the first day of"
 " next month."
@@ -4051,19 +4052,19 @@ msgstr ""
 "La quota IA di questo mese è esaurita. Viene rinnovata il primo giorno del "
 "mese prossimo."
 
-#: includes/class-ai.php:1565
+#: includes/class-ai.php:1566
 msgid "The AI assistant is busy right now. Please try again in a minute."
 msgstr "L’assistente IA è occupato. Riprova tra un minuto."
 
-#: includes/class-ai.php:1566
+#: includes/class-ai.php:1567
 msgid "The AI assistant is not available right now. Please try again later."
 msgstr "L’assistente IA non è disponibile ora. Riprova più tardi."
 
-#: includes/class-ai.php:1567
+#: includes/class-ai.php:1568
 msgid "The AI assistant could not answer this time. Please try again."
 msgstr "L’assistente IA non è riuscito a rispondere questa volta. Riprova."
 
-#: includes/class-ai.php:1568 includes/class-ai.php:1569
+#: includes/class-ai.php:1569 includes/class-ai.php:1570
 msgid ""
 "Your site could not be verified. The AI assistant needs a site that can be "
 "reached from the internet, not one on your own computer or behind a "
@@ -4073,11 +4074,11 @@ msgstr ""
 "un sito raggiungibile da internet, non di uno sul tuo computer o protetto da"
 " password."
 
-#: includes/class-ai.php:1570
+#: includes/class-ai.php:1571
 msgid "Too many attempts. Please try again in an hour."
 msgstr "Troppi tentativi. Riprova tra un’ora."
 
-#: includes/class-ai.php:1571
+#: includes/class-ai.php:1572
 msgid "The AI assistant cannot be reached right now. Please try again later."
 msgstr "L’assistente IA non è raggiungibile ora. Riprova più tardi."
 
@@ -4632,7 +4633,7 @@ msgstr ""
 "richieste sono promettenti, quali aspettano una risposta e cosa è stato "
 "vinto"
 
-#: includes/class-ai.php:794
+#: includes/class-ai.php:795
 msgid ""
 "This message insults or threatens. The AI assistant writes no answer to it –"
 " you decide whether and how to answer."
@@ -4640,99 +4641,99 @@ msgstr ""
 "Questo messaggio insulta o minaccia. L’assistente IA non scrive una "
 "risposta: decidi tu se e come rispondere."
 
-#: includes/class-ai.php:888
+#: includes/class-ai.php:889
 msgid "German"
 msgstr "tedesco"
 
-#: includes/class-ai.php:889
+#: includes/class-ai.php:890
 msgid "English"
 msgstr "inglese"
 
-#: includes/class-ai.php:890
+#: includes/class-ai.php:891
 msgid "French"
 msgstr "francese"
 
-#: includes/class-ai.php:891
+#: includes/class-ai.php:892
 msgid "Spanish"
 msgstr "spagnolo"
 
-#: includes/class-ai.php:892
+#: includes/class-ai.php:893
 msgid "Italian"
 msgstr "italiano"
 
-#: includes/class-ai.php:893
+#: includes/class-ai.php:894
 msgid "Dutch"
 msgstr "olandese"
 
-#: includes/class-ai.php:894
+#: includes/class-ai.php:895
 msgid "Polish"
 msgstr "polacco"
 
-#: includes/class-ai.php:895
+#: includes/class-ai.php:896
 msgid "Ukrainian"
 msgstr "ucraino"
 
-#: includes/class-ai.php:896
+#: includes/class-ai.php:897
 msgid "Russian"
 msgstr "russo"
 
-#: includes/class-ai.php:897
+#: includes/class-ai.php:898
 msgid "Portuguese"
 msgstr "portoghese"
 
-#: includes/class-ai.php:898
+#: includes/class-ai.php:899
 msgid "Czech"
 msgstr "ceco"
 
-#: includes/class-ai.php:899
+#: includes/class-ai.php:900
 msgid "Swedish"
 msgstr "svedese"
 
-#: includes/class-ai.php:900
+#: includes/class-ai.php:901
 msgid "Danish"
 msgstr "danese"
 
-#: includes/class-ai.php:901
+#: includes/class-ai.php:902
 msgid "Turkish"
 msgstr "turco"
 
-#: includes/class-ai.php:902
+#: includes/class-ai.php:903
 msgid "Arabic"
 msgstr "arabo"
 
-#: includes/class-ai.php:903
+#: includes/class-ai.php:904
 msgid "Romanian"
 msgstr "rumeno"
 
-#: includes/class-ai.php:904
+#: includes/class-ai.php:905
 msgid "Greek"
 msgstr "greco"
 
-#: includes/class-ai.php:905
+#: includes/class-ai.php:906
 msgid "Hungarian"
 msgstr "ungherese"
 
-#: includes/class-ai.php:906
+#: includes/class-ai.php:907
 msgid "Bulgarian"
 msgstr "bulgaro"
 
-#: includes/class-ai.php:907
+#: includes/class-ai.php:908
 msgid "Croatian"
 msgstr "croato"
 
-#: includes/class-ai.php:908
+#: includes/class-ai.php:909
 msgid "Serbian"
 msgstr "serbo"
 
-#: includes/class-ai.php:909
+#: includes/class-ai.php:910
 msgid "Persian"
 msgstr "persiano"
 
-#: includes/class-ai.php:910
+#: includes/class-ai.php:911
 msgid "Chinese"
 msgstr "cinese"
 
-#: includes/class-ai.php:911
+#: includes/class-ai.php:912
 msgid "Vietnamese"
 msgstr "vietnamita"
 
@@ -4913,16 +4914,16 @@ msgstr ""
 msgid "Voice messages: %1$s of %2$s."
 msgstr "Messaggi vocali: %1$s su %2$s."
 
-#: includes/admin/class-ai-view.php:279 includes/class-ai.php:1572
+#: includes/admin/class-ai-view.php:279 includes/class-ai.php:1573
 #: includes/class-telegram-assistant.php:78
 msgid "Voice messages can be up to two minutes long."
 msgstr "I messaggi vocali possono durare fino a due minuti."
 
-#: includes/class-ai.php:1573
+#: includes/class-ai.php:1574
 msgid "This voice message could not be read. Please record it again."
 msgstr "Questo messaggio vocale non è leggibile. Registralo di nuovo."
 
-#: includes/class-ai.php:1574
+#: includes/class-ai.php:1575
 msgid ""
 "Voice messages are not available yet. Please type your message instead."
 msgstr ""
@@ -5222,11 +5223,11 @@ msgstr ""
 msgid "Check and use this key"
 msgstr "Verifica e usa questa chiave"
 
-#: includes/class-ai.php:736
+#: includes/class-ai.php:737
 msgid "Your own AI model needs Dealroot Pro with an active license."
 msgstr "Il tuo modello di IA richiede Dealroot Pro con licenza attiva."
 
-#: includes/class-ai.php:737
+#: includes/class-ai.php:738
 msgid ""
 "The provider did not accept this key or model. Check both, and the credit of"
 " your account there."
@@ -5535,7 +5536,7 @@ msgid "Which devices did visitors use this month?"
 msgstr "Con quali dispositivi sono arrivati i visitatori questo mese?"
 
 #. translators: %s: date
-#: includes/class-ai.php:1522
+#: includes/class-ai.php:1523
 #, php-format
 msgid ""
 "The fast answers of this month are used up; until %s a slower model answers."
@@ -5544,13 +5545,13 @@ msgstr ""
 "modello più lento."
 
 #. translators: %s: date
-#: includes/class-ai.php:1524
+#: includes/class-ai.php:1525
 #, php-format
 msgid "The answers of this month are used up. Renewed on %s."
 msgstr "Le risposte di questo mese sono esaurite. Rinnovate il %s."
 
 #. translators: 1: answers left, 2: answers a month, 3: date
-#: includes/class-ai.php:1529
+#: includes/class-ai.php:1530
 #, php-format
 msgid "%1$s of %2$s fast answer left this month, renewed on %3$s."
 msgid_plural "%1$s of %2$s fast answers left this month, renewed on %3$s."
@@ -6025,7 +6026,7 @@ msgstr ""
 "è andato a buon fine. Un buon momento per farsi sentire."
 
 #. translators: %s: number of earlier tries
-#: includes/class-orders.php:546
+#: includes/class-orders.php:600
 #, php-format
 msgid "Merged %s earlier try of the same checkout."
 msgid_plural "Merged %s earlier tries of the same checkout."
@@ -6468,13 +6469,13 @@ msgstr ""
 "contattato»."
 
 #. translators: %s: products
-#: includes/class-ai.php:1050
+#: includes/class-ai.php:1051
 #, php-format
 msgid "Order: %s"
 msgstr "Ordine: %s"
 
 #. translators: %s: order number
-#: includes/class-orders.php:228
+#: includes/class-orders.php:229
 #, php-format
 msgid "Order %s, paid, reported by the shop."
 msgstr "Ordine %s, pagato, segnalato dal negozio."

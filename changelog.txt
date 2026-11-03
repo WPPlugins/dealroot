@@ -2,6 +2,9 @@
 
 Every version of Dealroot, the newest first.
 
+= 0.31.4 =
+* A checkout form that an order wins gets the order number and the products, and its summary and topics are the products: the checkout of a shop holds the address but not the cart, so the assistant could not tell what was bought.
+
 = 0.31.3 =
 * The icons of the sources show again in the reports: newer WordPress versions remove images embedded in style attributes, so the script now paints the icons, and the letter stays where an icon cannot be shown.
 
