@@ -121,6 +121,7 @@ class Leads_Page {
 
 			<?php
 			$this->filters( $state, $filters, $view );
+			$this->earlier( $filters, $view );
 
 			if ( 'board' === $view ) {
 				$this->board( $filters );
@@ -138,6 +139,59 @@ class Leads_Page {
 
 		Shell::won_dialog();
 		Shell::close();
+	}
+
+	/**
+	 * Points out new leads from before the chosen period, which the list and the board leave out
+	 * although the menu counts them, e.g. after choosing "Today" on the overview.
+	 *
+	 * @param array  $filters Current filters.
+	 * @param string $view    list or board.
+	 */
+	private function earlier( array $filters, $view ) {
+		if ( '' === (string) ( $filters['from'] ?? '' ) ) {
+			return;
+		}
+
+		$earlier = Leads::query(
+			array_merge(
+				$filters,
+				array(
+					'status'   => 'new',
+					'from'     => '',
+					'to'       => $filters['from'],
+					'per_page' => 1,
+				)
+			)
+		)['total'];
+
+		if ( ! $earlier ) {
+			return;
+		}
+
+		$args = array_merge(
+			Report_State::url_args(),
+			self::extra_args(),
+			array(
+				'period' => 'all',
+				'view'   => $view,
+			)
+		);
+
+		if ( 'list' === $view ) {
+			$args['status'] = 'new';
+		}
+
+		$url = add_query_arg( $args, admin_url( 'admin.php' ) );
+		?>
+		<p class="dealroot-leads__earlier">
+			<?php
+			/* translators: %s: number of leads */
+			echo esc_html( sprintf( _n( '%s new lead from before this period is waiting for an answer.', '%s new leads from before this period are waiting for an answer.', $earlier, 'dealroot' ), number_format_i18n( $earlier ) ) );
+			?>
+			<a href="<?php echo esc_url( $url ); ?>"><?php esc_html_e( 'Show all periods', 'dealroot' ); ?></a>
+		</p>
+		<?php
 	}
 
 	/**

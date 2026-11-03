@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Dealroot 0.31.1\n"
+"Project-Id-Version: Dealroot 0.31.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dealroot\n"
-"POT-Creation-Date: 2026-11-02T23:32:51+00:00\n"
+"POT-Creation-Date: 2026-11-03T02:33:57+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -46,7 +46,7 @@ msgstr ""
 #: includes/admin/class-leads-page.php:102
 #: includes/admin/class-overview-page.php:247
 #: includes/admin/class-overview-page.php:338
-#: includes/admin/class-overview-page.php:1024
+#: includes/admin/class-overview-page.php:1032
 #: includes/admin/class-shell.php:51 includes/class-abilities.php:39
 #: includes/class-ai-ask.php:516 includes/class-digest.php:217
 #: includes/class-digest.php:258
@@ -68,7 +68,7 @@ msgstr ""
 #: includes/admin/class-admin.php:159 includes/admin/class-ask-page.php:66
 #: includes/admin/class-lead-view.php:66
 #: includes/admin/class-lead-view.php:196
-#: includes/admin/class-overview-page.php:885 includes/class-inbox.php:523
+#: includes/admin/class-overview-page.php:893 includes/class-inbox.php:523
 msgid "All leads"
 msgstr ""
 
@@ -88,7 +88,7 @@ msgid "Ask"
 msgstr ""
 
 #: includes/admin/class-admin.php:162 includes/admin/class-forms-page.php:303
-#: includes/admin/class-overview-page.php:1250
+#: includes/admin/class-overview-page.php:1258
 #: includes/admin/class-report-page.php:175
 #: includes/admin/class-settings-page.php:107
 #: includes/admin/class-setup-page.php:77 includes/admin/class-shell.php:70
@@ -111,7 +111,7 @@ msgstr ""
 
 #: includes/admin/class-admin.php:360
 #: includes/admin/class-overview-page.php:417
-#: includes/admin/class-overview-page.php:1022
+#: includes/admin/class-overview-page.php:1030
 #: includes/admin/class-report-page.php:345
 #: includes/admin/class-report-page.php:656
 #: includes/admin/class-settings-page.php:59
@@ -123,7 +123,7 @@ msgstr ""
 #: includes/admin/class-dashboard-widget.php:49
 #: includes/admin/class-lead-view.php:903
 #: includes/admin/class-overview-page.php:344
-#: includes/admin/class-overview-page.php:1028 includes/class-digest.php:228
+#: includes/admin/class-overview-page.php:1036 includes/class-digest.php:228
 #: includes/class-digest.php:259 includes/class-leads.php:36
 msgid "Won"
 msgstr ""
@@ -516,7 +516,7 @@ msgstr ""
 #: includes/admin/class-dashboard-widget.php:50
 #: includes/admin/class-overview-page.php:355
 #: includes/admin/class-overview-page.php:455
-#: includes/admin/class-overview-page.php:1030
+#: includes/admin/class-overview-page.php:1038
 #: includes/admin/class-report-page.php:344
 #: includes/admin/class-report-page.php:403
 #: includes/admin/class-report-page.php:406
@@ -1034,7 +1034,7 @@ msgid "Last month: %s by this day"
 msgstr ""
 
 #: includes/admin/class-charts.php:865
-#: includes/admin/class-overview-page.php:1310
+#: includes/admin/class-overview-page.php:1318
 msgid "Show the numbers"
 msgstr ""
 
@@ -1045,7 +1045,7 @@ msgstr ""
 #: includes/admin/class-dashboard-widget.php:51
 #: includes/admin/class-overview-page.php:399
 #: includes/admin/class-overview-page.php:420
-#: includes/admin/class-overview-page.php:1043
+#: includes/admin/class-overview-page.php:1051
 #: includes/admin/class-settings-page.php:93 includes/class-ai-ask.php:525
 #: includes/class-digest.php:247 includes/class-digest.php:261
 msgid "Contact clicks"
@@ -1056,7 +1056,7 @@ msgid "Top channels"
 msgstr ""
 
 #: includes/admin/class-dashboard-widget.php:67
-#: includes/admin/class-overview-page.php:884
+#: includes/admin/class-overview-page.php:892
 msgid "Latest leads"
 msgstr ""
 
@@ -1095,7 +1095,7 @@ msgstr ""
 #: includes/admin/class-forms-page.php:446
 #: includes/admin/class-lead-view.php:816
 #: includes/admin/class-leads-table.php:88
-#: includes/admin/class-overview-page.php:1258 includes/class-ai-ask.php:1106
+#: includes/admin/class-overview-page.php:1266 includes/class-ai-ask.php:1106
 #: includes/class-messages.php:627 includes/class-notifier.php:197
 #: includes/class-notifier.php:371 includes/class-privacy.php:73
 #: includes/class-reports.php:55
@@ -1924,89 +1924,101 @@ msgstr ""
 msgid "Lead deleted."
 msgstr ""
 
-#: includes/admin/class-leads-page.php:199
+#. translators: %s: number of leads
+#: includes/admin/class-leads-page.php:190
+#, php-format
+msgid "%s new lead from before this period is waiting for an answer."
+msgid_plural "%s new leads from before this period are waiting for an answer."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/admin/class-leads-page.php:192
+msgid "Show all periods"
+msgstr ""
+
+#: includes/admin/class-leads-page.php:253
 msgid "Search leads"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:200
+#: includes/admin/class-leads-page.php:254
 msgid "Search by name, email, phone or message"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:202
+#: includes/admin/class-leads-page.php:256
 msgid "Search"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:204
+#: includes/admin/class-leads-page.php:258
 #: includes/admin/class-overview-page.php:303
 #: includes/admin/class-reports-page.php:138
 msgid "Period"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:211
+#: includes/admin/class-leads-page.php:265
 msgid "Filter by channel"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:213
+#: includes/admin/class-leads-page.php:267
 msgid "All channels"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:226
-#: includes/admin/class-leads-page.php:462
+#: includes/admin/class-leads-page.php:280
+#: includes/admin/class-leads-page.php:516
 #: includes/admin/class-overview-page.php:309
 #: includes/admin/class-reports-page.php:144
 msgid "Apply"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:229
+#: includes/admin/class-leads-page.php:283
 msgid "View"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:232
+#: includes/admin/class-leads-page.php:286
 msgid "List"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:236
+#: includes/admin/class-leads-page.php:290
 msgid "Board"
 msgstr ""
 
 #. translators: 1: dimension name, 2: value.
-#: includes/admin/class-leads-page.php:261
+#: includes/admin/class-leads-page.php:315
 #, php-format
 msgid "Showing leads where %1$s is “%2$s”."
 msgstr ""
 
-#: includes/admin/class-leads-page.php:267
+#: includes/admin/class-leads-page.php:321
 msgid "Show all leads"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:282
+#: includes/admin/class-leads-page.php:336
 msgid "Export"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:284
+#: includes/admin/class-leads-page.php:338
 msgid "Leads as CSV"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:285
+#: includes/admin/class-leads-page.php:339
 msgid "Report as PDF"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:286
+#: includes/admin/class-leads-page.php:340
 msgid "Won deals for the ad platforms"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:296
+#: includes/admin/class-leads-page.php:350
 msgid "Won leads, ready to upload as offline conversions."
 msgstr ""
 
 #. translators: %s: number of days
-#: includes/admin/class-leads-page.php:350
+#: includes/admin/class-leads-page.php:404
 #, php-format
 msgid "Closed in the last %s days"
 msgstr ""
 
 #. translators: %s: number of leads
-#: includes/admin/class-leads-page.php:356
+#: includes/admin/class-leads-page.php:410
 #, php-format
 msgid "%s earlier one in the list"
 msgid_plural "%s earlier ones in the list"
@@ -2014,33 +2026,33 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of leads
-#: includes/admin/class-leads-page.php:363
+#: includes/admin/class-leads-page.php:417
 #, php-format
 msgid "Show all %s in the list"
 msgstr ""
 
 #. translators: %s: number of leads
-#: includes/admin/class-leads-page.php:387
+#: includes/admin/class-leads-page.php:441
 #, php-format
 msgid "%s enquiry was put into spam – show it"
 msgid_plural "%s enquiries were put into spam – show them"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-leads-page.php:419
+#: includes/admin/class-leads-page.php:473
 #: includes/admin/class-leads-table.php:320
 msgid "New message"
 msgstr ""
 
 #. translators: %s: human-readable time difference.
 #. translators: %s: time, e.g. "3 hours"
-#: includes/admin/class-leads-page.php:427
+#: includes/admin/class-leads-page.php:481
 #: includes/admin/class-leads-table.php:439 includes/class-inbox.php:580
 #, php-format
 msgid "%s ago"
 msgstr ""
 
-#: includes/admin/class-leads-page.php:456
+#: includes/admin/class-leads-page.php:510
 msgid "Leads per page"
 msgstr ""
 
@@ -2257,7 +2269,7 @@ msgstr ""
 #: includes/admin/class-onboarding.php:102
 #: includes/admin/class-onboarding.php:107
 #: includes/admin/class-overview-page.php:586
-#: includes/admin/class-overview-page.php:806
+#: includes/admin/class-overview-page.php:814
 msgid "Open settings"
 msgstr ""
 
@@ -2512,7 +2524,7 @@ msgid "Leads per visit"
 msgstr ""
 
 #: includes/admin/class-overview-page.php:388
-#: includes/admin/class-overview-page.php:1026
+#: includes/admin/class-overview-page.php:1034
 msgid "Conversion rate"
 msgstr ""
 
@@ -2539,7 +2551,7 @@ msgstr ""
 #: includes/admin/class-overview-page.php:428
 #: includes/admin/class-overview-page.php:429
 #: includes/admin/class-overview-page.php:434
-#: includes/admin/class-overview-page.php:1036
+#: includes/admin/class-overview-page.php:1044
 msgid "Cost per lead"
 msgstr ""
 
@@ -2563,7 +2575,7 @@ msgstr ""
 #: includes/admin/class-overview-page.php:453
 #: includes/admin/class-overview-page.php:457
 #: includes/admin/class-overview-page.php:466
-#: includes/admin/class-overview-page.php:1032
+#: includes/admin/class-overview-page.php:1040
 msgid "Gross profit"
 msgstr ""
 
@@ -2674,71 +2686,71 @@ msgstr[1] ""
 msgid "All from the last 24 hours. A quick reply wins more deals."
 msgstr ""
 
-#: includes/admin/class-overview-page.php:610
-#: includes/admin/class-overview-page.php:778
+#: includes/admin/class-overview-page.php:617
+#: includes/admin/class-overview-page.php:786
 #: includes/class-privacy-requests.php:272
 msgid "Open"
 msgstr ""
 
 #. translators: %s: number of deals
-#: includes/admin/class-overview-page.php:627
+#: includes/admin/class-overview-page.php:634
 #, php-format
 msgid "%s won deal without an amount"
 msgid_plural "%s won deals without an amount"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-overview-page.php:628
+#: includes/admin/class-overview-page.php:635
 msgid "Add the amounts so that revenue and the return on ad spend are right."
 msgstr ""
 
-#: includes/admin/class-overview-page.php:636
+#: includes/admin/class-overview-page.php:644
 msgid "Add amounts"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:655
+#: includes/admin/class-overview-page.php:663
 msgid "Needs your attention"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:662
+#: includes/admin/class-overview-page.php:670
 msgid "All caught up"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:663
+#: includes/admin/class-overview-page.php:671
 msgid "Every lead has an answer and tracking works."
 msgstr ""
 
 #. translators: %s: number of items
-#: includes/admin/class-overview-page.php:675
+#: includes/admin/class-overview-page.php:683
 #, php-format
 msgid "%s more"
 msgid_plural "%s more"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-overview-page.php:699 includes/class-impact.php:178
+#: includes/admin/class-overview-page.php:707 includes/class-impact.php:178
 msgid "What Dealroot did in the last 30 days"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:722
+#: includes/admin/class-overview-page.php:730
 msgid "Your week in short"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:723
+#: includes/admin/class-overview-page.php:731
 msgid "Last 7 days compared with the 7 before"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:729 includes/class-digest.php:201
+#: includes/admin/class-overview-page.php:737 includes/class-digest.php:201
 #: includes/class-insights.php:460
 msgid "Worth doing next"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:834
+#: includes/admin/class-overview-page.php:842
 msgid "Pipeline"
 msgstr ""
 
 #. translators: %s: number of leads
-#: includes/admin/class-overview-page.php:850
+#: includes/admin/class-overview-page.php:858
 #, php-format
 msgid "%s lead in this period."
 msgid_plural "%s leads in this period."
@@ -2746,7 +2758,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of submissions
-#: includes/admin/class-overview-page.php:859
+#: includes/admin/class-overview-page.php:867
 #, php-format
 msgid "%s more marked as spam"
 msgid_plural "%s more marked as spam"
@@ -2754,195 +2766,195 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: channel such as "Organic search", 2: time such as "2 hours"
-#: includes/admin/class-overview-page.php:900
+#: includes/admin/class-overview-page.php:908
 #, php-format
 msgid "%1$s, %2$s ago"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:929
+#: includes/admin/class-overview-page.php:937
 msgid "Where your leads come from"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:931
+#: includes/admin/class-overview-page.php:939
 msgid "Group by"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:937
+#: includes/admin/class-overview-page.php:945
 msgid "Attribution"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:938
+#: includes/admin/class-overview-page.php:946
 msgid "Credit the way the visitor first found you"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:938
+#: includes/admin/class-overview-page.php:946
 msgid "How they first came"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:939
+#: includes/admin/class-overview-page.php:947
 msgid "Credit the visit right before the enquiry"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:939
+#: includes/admin/class-overview-page.php:947
 msgid "Just before writing"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:942
+#: includes/admin/class-overview-page.php:950
 #: includes/admin/class-reports-page.php:56
 msgid "PDF report"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:950
+#: includes/admin/class-overview-page.php:958
 msgid ""
 "Each lead counts for the way it first found you, e.g. the ad clicked two "
 "weeks ago, also when the person came back later by typing your address."
 msgstr ""
 
-#: includes/admin/class-overview-page.php:951
+#: includes/admin/class-overview-page.php:959
 msgid ""
 "Each lead counts for the visit right before it wrote, e.g. a typed address, "
 "also when an ad brought the person the first time."
 msgstr ""
 
-#: includes/admin/class-overview-page.php:969
+#: includes/admin/class-overview-page.php:977
 msgid "No leads or contact clicks in this period."
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1022
+#: includes/admin/class-overview-page.php:1030
 msgid "Visits to your site in the period, also those that sent nothing"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1026
+#: includes/admin/class-overview-page.php:1034
 msgid ""
 "The share of the visits that sent an enquiry. Point at a number to see how "
 "many of how many."
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1028
+#: includes/admin/class-overview-page.php:1036
 msgid "Leads that became customers"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1029
+#: includes/admin/class-overview-page.php:1037
 msgid ""
 "The share of the leads that became customers. Point at a number to see how "
 "many of how many."
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1029
+#: includes/admin/class-overview-page.php:1037
 msgid "Win rate"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1030
+#: includes/admin/class-overview-page.php:1038
 msgid "Value of the deals won from these leads"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1035
+#: includes/admin/class-overview-page.php:1043
 msgid "What the ads cost in the period, as the ad platforms report it"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1035 includes/class-digest.php:235
+#: includes/admin/class-overview-page.php:1043 includes/class-digest.php:235
 msgid "Ad spend"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1036
+#: includes/admin/class-overview-page.php:1044
 msgid "Ad spend divided by the leads"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1037
+#: includes/admin/class-overview-page.php:1045
 msgid ""
 "Return on ad spend: revenue from won deals divided by ad spend. 3× means 3 "
 "back for each 1 spent."
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1037
+#: includes/admin/class-overview-page.php:1045
 #: includes/admin/class-report-page.php:550
 msgid "ROAS"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1039
+#: includes/admin/class-overview-page.php:1047
 msgid "Profit on ad spend: gross profit from won deals divided by ad spend"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1039
+#: includes/admin/class-overview-page.php:1047
 msgid "POAS"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1043
+#: includes/admin/class-overview-page.php:1051
 msgid "Clicks on your phone number, WhatsApp, email address or map"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1057
+#: includes/admin/class-overview-page.php:1065
 msgid "Without a campaign"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1058
+#: includes/admin/class-overview-page.php:1066
 msgid ""
 "Visits and leads whose link named no campaign, by the channel they came "
 "through"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1065
+#: includes/admin/class-overview-page.php:1073
 #: includes/admin/class-report-page.php:569
 msgid "Channel not known"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1075
-#: includes/admin/class-overview-page.php:1084 includes/class-ai-ask.php:622
+#: includes/admin/class-overview-page.php:1083
+#: includes/admin/class-overview-page.php:1092 includes/class-ai-ask.php:622
 msgid "Show these leads"
 msgstr ""
 
 #. translators: 1: number of leads, 2: number of visits
-#: includes/admin/class-overview-page.php:1101
+#: includes/admin/class-overview-page.php:1109
 #, php-format
 msgid "%1$s of %2$s visits sent an enquiry"
 msgstr ""
 
 #. translators: 1: number of customers, 2: number of leads
-#: includes/admin/class-overview-page.php:1108
+#: includes/admin/class-overview-page.php:1116
 #, php-format
 msgid "%1$s of %2$s leads became customers"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1142
+#: includes/admin/class-overview-page.php:1150
 msgid ""
 "Visits count per campaign only when the link of the ad names the campaign. "
 "In Google Ads, add this under Admin → Account settings → Tracking → Final "
 "URL suffix:"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1144
+#: includes/admin/class-overview-page.php:1152
 msgid ""
 "Dealroot shows the name of the campaign for its ID. For Meta ads, use "
 "utm_campaign={{campaign.name}} in the URL parameters of the ad."
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1164
+#: includes/admin/class-overview-page.php:1172
 msgid "Show website icons"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1165
+#: includes/admin/class-overview-page.php:1173
 msgid ""
 "Your server loads each icon once from the website itself. Nothing about you "
 "or your visitors is sent."
 msgstr ""
 
 #. translators: 1: number of rows shown, 2: number of all rows
-#: includes/admin/class-overview-page.php:1174
+#: includes/admin/class-overview-page.php:1182
 #, php-format
 msgid "%1$s of %2$s rows are listed: those with the most leads and visits."
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1183
+#: includes/admin/class-overview-page.php:1191
 msgid "Pages of the report"
 msgstr ""
 
 #. translators: %s: recorded values such as "ig, instagram"
-#: includes/admin/class-overview-page.php:1207
+#: includes/admin/class-overview-page.php:1215
 #, php-format
 msgid "Recorded as %s"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1211
+#: includes/admin/class-overview-page.php:1219
 msgid ""
 "Visits without a referring website or campaign parameters: a typed address, "
 "a bookmark, or a link in an app or email program that hides where it came "
@@ -2950,64 +2962,64 @@ msgid ""
 "and the click ID is lost."
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1251
+#: includes/admin/class-overview-page.php:1259
 msgid ""
 "Visitors who started a form in this period, how many sent it, and the field "
 "they were at when they gave up."
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1259
+#: includes/admin/class-overview-page.php:1267
 msgid "Started"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1260
+#: includes/admin/class-overview-page.php:1268
 msgid "Sent"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1261
+#: includes/admin/class-overview-page.php:1269
 msgid "Completion rate"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1262
+#: includes/admin/class-overview-page.php:1270
 msgid "Most often left at"
 msgstr ""
 
 #. translators: 1: field label, 2: share such as "40%"
-#: includes/admin/class-overview-page.php:1278
+#: includes/admin/class-overview-page.php:1286
 #, php-format
 msgid "%1$s (%2$s of those who left)"
 msgstr ""
 
 #. translators: 1: visitors who started the form, 2: visitors who sent it, 3:
 #. share such as 13%
-#: includes/admin/class-overview-page.php:1324
+#: includes/admin/class-overview-page.php:1332
 #, php-format
 msgid "%1$s started · %2$s sent · %3$s"
 msgstr ""
 
 #. translators: %s: name of the form
-#: includes/admin/class-overview-page.php:1335
+#: includes/admin/class-overview-page.php:1343
 #, php-format
 msgid "Where visitors left “%s”"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1338
+#: includes/admin/class-overview-page.php:1346
 msgid "Left at the field"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1339
+#: includes/admin/class-overview-page.php:1347
 msgid "Visitors"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1340
+#: includes/admin/class-overview-page.php:1348
 msgid "Of those who left"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1356
+#: includes/admin/class-overview-page.php:1364
 msgid "A field without a label, or after the last field"
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1371
+#: includes/admin/class-overview-page.php:1379
 msgid ""
 "Every visitor counts, also without consent to cookies: only the form, the "
 "label of the field and whether it was sent are recorded, never what was "
@@ -3015,14 +3027,14 @@ msgid ""
 msgstr ""
 
 #. translators: %s: date
-#: includes/admin/class-overview-page.php:1394
+#: includes/admin/class-overview-page.php:1402
 #, php-format
 msgid ""
 "Counted so since %s; the days before are left out, as they missed visitors "
 "without consent and forms sent by script."
 msgstr ""
 
-#: includes/admin/class-overview-page.php:1435
+#: includes/admin/class-overview-page.php:1443
 msgid ""
 "Clicks counted by the ad platform. The links of this campaign carry no "
 "campaign name, so their visits are counted under Without a campaign, by "
@@ -3031,7 +3043,7 @@ msgid ""
 msgstr ""
 
 #. translators: %s: number of clicks
-#: includes/admin/class-overview-page.php:1437
+#: includes/admin/class-overview-page.php:1445
 #, php-format
 msgid "%s click"
 msgid_plural "%s clicks"

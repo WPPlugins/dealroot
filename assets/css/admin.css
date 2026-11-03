@@ -7225,3 +7225,21 @@ body.dealroot-screen #screen-meta-links {
 	margin: 10px 0 0;
 	font-size: 12px;
 }
+
+.dealroot-leads__earlier {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 12px;
+	margin: 0 0 16px;
+	padding: 10px 14px;
+	border-radius: var(--dr-radius-small);
+	background: var(--dr-marker-soft);
+	color: var(--dr-ink);
+	font-size: 13px;
+}
+
+.dealroot-leads__earlier a {
+	color: var(--dr-forest);
+	font-weight: 600;
+}

@@ -606,7 +606,14 @@ class Overview_Page {
 					/* translators: %s: number of leads */
 					? sprintf( _n( '%s of them has been waiting for more than a day.', '%s of them have been waiting for more than a day.', $waiting, 'dealroot' ), number_format_i18n( $waiting ) )
 					: __( 'All from the last 24 hours. A quick reply wins more deals.', 'dealroot' ),
-				'url'    => Shell::url( Admin::LEADS_PAGE, array( 'status' => 'new' ) ),
+				// Counted over all time, so the list opens without the period chosen for the reports.
+				'url'    => Shell::url(
+					Admin::LEADS_PAGE,
+					array(
+						'status' => 'new',
+						'period' => 'all',
+					)
+				),
 				'action' => __( 'Open', 'dealroot' ),
 			);
 		}
@@ -631,6 +638,7 @@ class Overview_Page {
 					array(
 						'status' => 'won',
 						'value'  => 'missing',
+						'period' => 'all',
 					)
 				),
 				'action' => __( 'Add amounts', 'dealroot' ),

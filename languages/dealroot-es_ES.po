@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Dealroot 0.31.1\n"
+"Project-Id-Version: Dealroot 0.31.2\n"
 "Report-Msgid-Bugs-To: https://dealroot.net/support/\n"
 "PO-Revision-Date: 2026-10-08 12:00+0000\n"
 "Language-Team: Spanish (Spain)\n"
@@ -20,7 +20,7 @@ msgstr ""
 #: includes/admin/class-leads-page.php:102
 #: includes/admin/class-overview-page.php:247
 #: includes/admin/class-overview-page.php:338
-#: includes/admin/class-overview-page.php:1024
+#: includes/admin/class-overview-page.php:1032
 #: includes/admin/class-shell.php:51 includes/class-abilities.php:39
 #: includes/class-ai-ask.php:516 includes/class-digest.php:217
 #: includes/class-digest.php:258
@@ -177,12 +177,12 @@ msgstr "%s respecto a la semana anterior"
 #: includes/admin/class-dashboard-widget.php:49
 #: includes/admin/class-lead-view.php:903
 #: includes/admin/class-overview-page.php:344
-#: includes/admin/class-overview-page.php:1028 includes/class-digest.php:228
+#: includes/admin/class-overview-page.php:1036 includes/class-digest.php:228
 #: includes/class-digest.php:259 includes/class-leads.php:36
 msgid "Won"
 msgstr "Ganado"
 
-#: includes/admin/class-overview-page.php:1035 includes/class-digest.php:235
+#: includes/admin/class-overview-page.php:1043 includes/class-digest.php:235
 msgid "Ad spend"
 msgstr "Gasto publicitario"
 
@@ -195,7 +195,7 @@ msgstr "ROAS %s"
 #: includes/admin/class-dashboard-widget.php:51
 #: includes/admin/class-overview-page.php:399
 #: includes/admin/class-overview-page.php:420
-#: includes/admin/class-overview-page.php:1043
+#: includes/admin/class-overview-page.php:1051
 #: includes/admin/class-settings-page.php:93 includes/class-ai-ask.php:525
 #: includes/class-digest.php:247 includes/class-digest.php:261
 msgid "Contact clicks"
@@ -345,7 +345,7 @@ msgstr "Nuevo contacto en %s"
 #: includes/admin/class-forms-page.php:446
 #: includes/admin/class-lead-view.php:816
 #: includes/admin/class-leads-table.php:88
-#: includes/admin/class-overview-page.php:1258 includes/class-ai-ask.php:1106
+#: includes/admin/class-overview-page.php:1266 includes/class-ai-ask.php:1106
 #: includes/class-messages.php:627 includes/class-notifier.php:197
 #: includes/class-notifier.php:371 includes/class-privacy.php:73
 #: includes/class-reports.php:55
@@ -462,12 +462,12 @@ msgstr "El endpoint respondió con HTTP %d."
 #: includes/admin/class-admin.php:159 includes/admin/class-ask-page.php:66
 #: includes/admin/class-lead-view.php:66
 #: includes/admin/class-lead-view.php:196
-#: includes/admin/class-overview-page.php:885 includes/class-inbox.php:523
+#: includes/admin/class-overview-page.php:893 includes/class-inbox.php:523
 msgid "All leads"
 msgstr "Todos los contactos"
 
 #: includes/admin/class-admin.php:162 includes/admin/class-forms-page.php:303
-#: includes/admin/class-overview-page.php:1250
+#: includes/admin/class-overview-page.php:1258
 #: includes/admin/class-report-page.php:175
 #: includes/admin/class-settings-page.php:107
 #: includes/admin/class-setup-page.php:77 includes/admin/class-shell.php:70
@@ -554,7 +554,7 @@ msgstr "Contactos – últimos 7 días"
 #: includes/admin/class-dashboard-widget.php:50
 #: includes/admin/class-overview-page.php:355
 #: includes/admin/class-overview-page.php:455
-#: includes/admin/class-overview-page.php:1030
+#: includes/admin/class-overview-page.php:1038
 #: includes/admin/class-report-page.php:344
 #: includes/admin/class-report-page.php:403
 #: includes/admin/class-report-page.php:406
@@ -574,7 +574,7 @@ msgid "Top channels"
 msgstr "Canales principales"
 
 #: includes/admin/class-dashboard-widget.php:67
-#: includes/admin/class-overview-page.php:884
+#: includes/admin/class-overview-page.php:892
 msgid "Latest leads"
 msgstr "Últimos contactos"
 
@@ -972,15 +972,15 @@ msgstr "Formulario del sitio"
 msgid "Custom form"
 msgstr "Formulario personalizado"
 
-#: includes/admin/class-leads-page.php:296
+#: includes/admin/class-leads-page.php:350
 msgid "Won leads, ready to upload as offline conversions."
 msgstr "Contactos ganados, listos para subir como conversiones sin conexión."
 
-#: includes/admin/class-leads-page.php:199
+#: includes/admin/class-leads-page.php:253
 msgid "Search leads"
 msgstr "Buscar contactos"
 
-#: includes/admin/class-overview-page.php:1251
+#: includes/admin/class-overview-page.php:1259
 msgid ""
 "Visitors who started a form in this period, how many sent it, and the field "
 "they were at when they gave up."
@@ -988,24 +988,24 @@ msgstr ""
 "Visitantes que empezaron un formulario en este periodo, cuántos lo enviaron "
 "y en qué campo abandonaron los demás."
 
-#: includes/admin/class-overview-page.php:1259
+#: includes/admin/class-overview-page.php:1267
 msgid "Started"
 msgstr "Empezados"
 
-#: includes/admin/class-overview-page.php:1260
+#: includes/admin/class-overview-page.php:1268
 msgid "Sent"
 msgstr "Enviados"
 
-#: includes/admin/class-overview-page.php:1261
+#: includes/admin/class-overview-page.php:1269
 msgid "Completion rate"
 msgstr "Tasa de finalización"
 
-#: includes/admin/class-overview-page.php:1262
+#: includes/admin/class-overview-page.php:1270
 msgid "Most often left at"
 msgstr "Abandono más frecuente en"
 
 #. translators: 1: field label, 2: share such as "40%"
-#: includes/admin/class-overview-page.php:1278
+#: includes/admin/class-overview-page.php:1286
 #, php-format
 msgid "%1$s (%2$s of those who left)"
 msgstr "%1$s (%2$s de los abandonos)"
@@ -1014,42 +1014,42 @@ msgstr "%1$s (%2$s de los abandonos)"
 #: includes/admin/class-onboarding.php:102
 #: includes/admin/class-onboarding.php:107
 #: includes/admin/class-overview-page.php:586
-#: includes/admin/class-overview-page.php:806
+#: includes/admin/class-overview-page.php:814
 msgid "Open settings"
 msgstr "Abrir ajustes"
 
-#: includes/admin/class-leads-page.php:204
+#: includes/admin/class-leads-page.php:258
 #: includes/admin/class-overview-page.php:303
 #: includes/admin/class-reports-page.php:138
 msgid "Period"
 msgstr "Periodo"
 
-#: includes/admin/class-leads-page.php:226
-#: includes/admin/class-leads-page.php:462
+#: includes/admin/class-leads-page.php:280
+#: includes/admin/class-leads-page.php:516
 #: includes/admin/class-overview-page.php:309
 #: includes/admin/class-reports-page.php:144
 msgid "Apply"
 msgstr "Aplicar"
 
-#: includes/admin/class-overview-page.php:931
+#: includes/admin/class-overview-page.php:939
 msgid "Group by"
 msgstr "Agrupar por"
 
-#: includes/admin/class-overview-page.php:937
+#: includes/admin/class-overview-page.php:945
 msgid "Attribution"
 msgstr "Atribución"
 
-#: includes/admin/class-overview-page.php:938
+#: includes/admin/class-overview-page.php:946
 msgid "Credit the way the visitor first found you"
 msgstr "Atribuir a la forma en que el visitante te encontró por primera vez"
 
-#: includes/admin/class-overview-page.php:939
+#: includes/admin/class-overview-page.php:947
 msgid "Credit the visit right before the enquiry"
 msgstr "Atribuir a la visita justo antes de la consulta"
 
 #: includes/admin/class-admin.php:360
 #: includes/admin/class-overview-page.php:417
-#: includes/admin/class-overview-page.php:1022
+#: includes/admin/class-overview-page.php:1030
 #: includes/admin/class-report-page.php:345
 #: includes/admin/class-report-page.php:656
 #: includes/admin/class-settings-page.php:59
@@ -1065,7 +1065,7 @@ msgstr "Contactos por visita"
 #: includes/admin/class-overview-page.php:453
 #: includes/admin/class-overview-page.php:457
 #: includes/admin/class-overview-page.php:466
-#: includes/admin/class-overview-page.php:1032
+#: includes/admin/class-overview-page.php:1040
 msgid "Gross profit"
 msgstr "Beneficio bruto"
 
@@ -1092,23 +1092,23 @@ msgstr "Tiempo medio desde la consulta hasta el primer cambio de estado"
 msgid "Response time"
 msgstr "Tiempo de respuesta"
 
-#: includes/admin/class-overview-page.php:969
+#: includes/admin/class-overview-page.php:977
 msgid "No leads or contact clicks in this period."
 msgstr "No hay contactos ni clics de contacto en este periodo."
 
 #: includes/admin/class-overview-page.php:388
-#: includes/admin/class-overview-page.php:1026
+#: includes/admin/class-overview-page.php:1034
 msgid "Conversion rate"
 msgstr "Tasa de conversión"
 
-#: includes/admin/class-overview-page.php:1029
+#: includes/admin/class-overview-page.php:1037
 msgid "Win rate"
 msgstr "Tasa de cierre"
 
 #: includes/admin/class-overview-page.php:428
 #: includes/admin/class-overview-page.php:429
 #: includes/admin/class-overview-page.php:434
-#: includes/admin/class-overview-page.php:1036
+#: includes/admin/class-overview-page.php:1044
 msgid "Cost per lead"
 msgstr "Coste por contacto"
 
@@ -1118,28 +1118,28 @@ msgstr ""
 "Retorno de la inversión publicitaria: ingresos de las ventas ganadas "
 "divididos entre el gasto publicitario"
 
-#: includes/admin/class-overview-page.php:1037
+#: includes/admin/class-overview-page.php:1045
 #: includes/admin/class-report-page.php:550
 msgid "ROAS"
 msgstr "ROAS"
 
-#: includes/admin/class-overview-page.php:1039
+#: includes/admin/class-overview-page.php:1047
 msgid "Profit on ad spend: gross profit from won deals divided by ad spend"
 msgstr ""
 "Beneficio sobre la inversión publicitaria: beneficio bruto de las ventas "
 "ganadas dividido entre el gasto publicitario"
 
-#: includes/admin/class-overview-page.php:1039
+#: includes/admin/class-overview-page.php:1047
 msgid "POAS"
 msgstr "POAS"
 
 #. translators: 1: dimension name, 2: value.
-#: includes/admin/class-leads-page.php:261
+#: includes/admin/class-leads-page.php:315
 #, php-format
 msgid "Showing leads where %1$s is “%2$s”."
 msgstr "Contactos cuyo %1$s es «%2$s»."
 
-#: includes/admin/class-leads-page.php:267
+#: includes/admin/class-leads-page.php:321
 msgid "Show all leads"
 msgstr "Mostrar todos los contactos"
 
@@ -1161,11 +1161,11 @@ msgstr "Eliminar permanentemente"
 msgid "All"
 msgstr "Todos"
 
-#: includes/admin/class-leads-page.php:211
+#: includes/admin/class-leads-page.php:265
 msgid "Filter by channel"
 msgstr "Filtrar por canal"
 
-#: includes/admin/class-leads-page.php:213
+#: includes/admin/class-leads-page.php:267
 msgid "All channels"
 msgstr "Todos los canales"
 
@@ -1177,15 +1177,15 @@ msgid_plural "%d enquiries from this email address"
 msgstr[0] "%d consulta desde este correo electrónico"
 msgstr[1] "%d consultas desde este correo electrónico"
 
-#: includes/admin/class-overview-page.php:610
-#: includes/admin/class-overview-page.php:778
+#: includes/admin/class-overview-page.php:617
+#: includes/admin/class-overview-page.php:786
 #: includes/class-privacy-requests.php:272
 msgid "Open"
 msgstr "Abrir"
 
 #. translators: %s: human-readable time difference.
 #. translators: %s: time, e.g. "3 hours"
-#: includes/admin/class-leads-page.php:427
+#: includes/admin/class-leads-page.php:481
 #: includes/admin/class-leads-table.php:439 includes/class-inbox.php:580
 #, php-format
 msgid "%s ago"
@@ -1879,45 +1879,45 @@ msgstr ""
 "medida que haces el seguimiento e introduce el importe cuando cierres la "
 "venta."
 
-#: includes/admin/class-leads-page.php:200
+#: includes/admin/class-leads-page.php:254
 msgid "Search by name, email, phone or message"
 msgstr "Buscar por nombre, correo electrónico, teléfono o mensaje"
 
-#: includes/admin/class-leads-page.php:202
+#: includes/admin/class-leads-page.php:256
 msgid "Search"
 msgstr "Buscar"
 
-#: includes/admin/class-leads-page.php:229
+#: includes/admin/class-leads-page.php:283
 msgid "View"
 msgstr "Vista"
 
-#: includes/admin/class-leads-page.php:232
+#: includes/admin/class-leads-page.php:286
 msgid "List"
 msgstr "Lista"
 
-#: includes/admin/class-leads-page.php:236
+#: includes/admin/class-leads-page.php:290
 msgid "Board"
 msgstr "Tablero"
 
-#: includes/admin/class-leads-page.php:282
+#: includes/admin/class-leads-page.php:336
 msgid "Export"
 msgstr "Exportar"
 
-#: includes/admin/class-leads-page.php:284
+#: includes/admin/class-leads-page.php:338
 msgid "Leads as CSV"
 msgstr "Contactos en CSV"
 
-#: includes/admin/class-leads-page.php:286
+#: includes/admin/class-leads-page.php:340
 msgid "Won deals for the ad platforms"
 msgstr "Ventas ganadas para las plataformas publicitarias"
 
 #. translators: %s: number of leads
-#: includes/admin/class-leads-page.php:363
+#: includes/admin/class-leads-page.php:417
 #, php-format
 msgid "Show all %s in the list"
 msgstr "Mostrar los %s en la lista"
 
-#: includes/admin/class-leads-page.php:456
+#: includes/admin/class-leads-page.php:510
 msgid "Leads per page"
 msgstr "Contactos por página"
 
@@ -2022,41 +2022,41 @@ msgstr ""
 "Todos de las últimas 24 horas. Una respuesta rápida consigue más ventas."
 
 #. translators: %s: number of deals
-#: includes/admin/class-overview-page.php:627
+#: includes/admin/class-overview-page.php:634
 #, php-format
 msgid "%s won deal without an amount"
 msgid_plural "%s won deals without an amount"
 msgstr[0] "%s venta ganada sin importe"
 msgstr[1] "%s ventas ganadas sin importe"
 
-#: includes/admin/class-overview-page.php:628
+#: includes/admin/class-overview-page.php:635
 msgid "Add the amounts so that revenue and the return on ad spend are right."
 msgstr ""
 "Añade los importes para que los ingresos y el retorno de la inversión "
 "publicitaria sean correctos."
 
-#: includes/admin/class-overview-page.php:636
+#: includes/admin/class-overview-page.php:644
 msgid "Add amounts"
 msgstr "Añadir importes"
 
-#: includes/admin/class-overview-page.php:655
+#: includes/admin/class-overview-page.php:663
 msgid "Needs your attention"
 msgstr "Requiere tu atención"
 
-#: includes/admin/class-overview-page.php:662
+#: includes/admin/class-overview-page.php:670
 msgid "All caught up"
 msgstr "Todo al día"
 
-#: includes/admin/class-overview-page.php:663
+#: includes/admin/class-overview-page.php:671
 msgid "Every lead has an answer and tracking works."
 msgstr "Todos los contactos tienen respuesta y el seguimiento funciona."
 
-#: includes/admin/class-overview-page.php:834
+#: includes/admin/class-overview-page.php:842
 msgid "Pipeline"
 msgstr "Embudo"
 
 #. translators: %s: number of leads
-#: includes/admin/class-overview-page.php:850
+#: includes/admin/class-overview-page.php:858
 #, php-format
 msgid "%s lead in this period."
 msgid_plural "%s leads in this period."
@@ -2064,7 +2064,7 @@ msgstr[0] "%s contacto en este periodo."
 msgstr[1] "%s contactos en este periodo."
 
 #. translators: %s: number of submissions
-#: includes/admin/class-overview-page.php:859
+#: includes/admin/class-overview-page.php:867
 #, php-format
 msgid "%s more marked as spam"
 msgid_plural "%s more marked as spam"
@@ -2072,17 +2072,17 @@ msgstr[0] "%s más marcado como spam"
 msgstr[1] "%s más marcados como spam"
 
 #. translators: 1: channel such as "Organic search", 2: time such as "2 hours"
-#: includes/admin/class-overview-page.php:900
+#: includes/admin/class-overview-page.php:908
 #, php-format
 msgid "%1$s, %2$s ago"
 msgstr "%1$s, hace %2$s"
 
-#: includes/admin/class-overview-page.php:929
+#: includes/admin/class-overview-page.php:937
 msgid "Where your leads come from"
 msgstr "De dónde vienen tus contactos"
 
-#: includes/admin/class-overview-page.php:1075
-#: includes/admin/class-overview-page.php:1084 includes/class-ai-ask.php:622
+#: includes/admin/class-overview-page.php:1083
+#: includes/admin/class-overview-page.php:1092 includes/class-ai-ask.php:622
 msgid "Show these leads"
 msgstr "Mostrar estos contactos"
 
@@ -2272,11 +2272,11 @@ msgstr "Página anterior"
 msgid "Next page"
 msgstr "Página siguiente"
 
-#: includes/admin/class-overview-page.php:1164
+#: includes/admin/class-overview-page.php:1172
 msgid "Show website icons"
 msgstr "Mostrar iconos de sitios web"
 
-#: includes/admin/class-overview-page.php:1165
+#: includes/admin/class-overview-page.php:1173
 msgid ""
 "Your server loads each icon once from the website itself. Nothing about you "
 "or your visitors is sent."
@@ -2284,12 +2284,12 @@ msgstr ""
 "Tu servidor carga cada icono una vez desde el propio sitio. No se envía nada"
 " sobre ti ni tus visitantes."
 
-#: includes/admin/class-overview-page.php:1183
+#: includes/admin/class-overview-page.php:1191
 msgid "Pages of the report"
 msgstr "Páginas del informe"
 
 #. translators: %s: recorded values such as "ig, instagram"
-#: includes/admin/class-overview-page.php:1207
+#: includes/admin/class-overview-page.php:1215
 #, php-format
 msgid "Recorded as %s"
 msgstr "Registrado como %s"
@@ -2365,7 +2365,7 @@ msgid "No source recorded"
 msgstr "Sin fuente registrada"
 
 #. translators: 1: number of rows shown, 2: number of all rows
-#: includes/admin/class-overview-page.php:1174
+#: includes/admin/class-overview-page.php:1182
 #, php-format
 msgid "%1$s of %2$s rows are listed: those with the most leads and visits."
 msgstr ""
@@ -2376,7 +2376,7 @@ msgstr ""
 msgid "Lost deal, not counted in revenue"
 msgstr "Venta perdida, no cuenta en los ingresos"
 
-#: includes/admin/class-overview-page.php:1211
+#: includes/admin/class-overview-page.php:1219
 msgid ""
 "Visits without a referring website or campaign parameters: a typed address, "
 "a bookmark, or a link in an app or email program that hides where it came "
@@ -3566,11 +3566,11 @@ msgstr "Enviar por WhatsApp"
 msgid "Copy text"
 msgstr "Copiar texto"
 
-#: includes/admin/class-overview-page.php:722
+#: includes/admin/class-overview-page.php:730
 msgid "Your week in short"
 msgstr "Tu semana en breve"
 
-#: includes/admin/class-overview-page.php:723
+#: includes/admin/class-overview-page.php:731
 msgid "Last 7 days compared with the 7 before"
 msgstr "Últimos 7 días frente a los 7 anteriores"
 
@@ -4251,7 +4251,7 @@ msgstr ""
 "Tomado del presupuesto indicado en la consulta. Cámbialo por el importe real"
 " cuando ganes el trato."
 
-#: includes/admin/class-overview-page.php:729 includes/class-digest.php:201
+#: includes/admin/class-overview-page.php:737 includes/class-digest.php:201
 #: includes/class-insights.php:460
 msgid "Worth doing next"
 msgstr "Vale la pena hacer ahora"
@@ -4468,7 +4468,7 @@ msgstr "Consultas similares"
 msgid "Enquiries of the last year about the same topic. Only you see this."
 msgstr "Consultas del último año sobre el mismo tema. Solo tú lo ves."
 
-#: includes/admin/class-overview-page.php:699 includes/class-impact.php:178
+#: includes/admin/class-overview-page.php:707 includes/class-impact.php:178
 msgid "What Dealroot did in the last 30 days"
 msgstr "Lo que hizo Dealroot en los últimos 30 días"
 
@@ -5803,7 +5803,7 @@ msgid "Advice"
 msgstr "Consejos"
 
 #. translators: %s: number of items
-#: includes/admin/class-overview-page.php:675
+#: includes/admin/class-overview-page.php:683
 #, php-format
 msgid "%s more"
 msgid_plural "%s more"
@@ -6095,7 +6095,7 @@ msgstr "Adjuntar fotos o documentos"
 msgid "Write in my email program"
 msgstr "Escribir en mi programa de correo"
 
-#: includes/admin/class-leads-page.php:419
+#: includes/admin/class-leads-page.php:473
 #: includes/admin/class-leads-table.php:320
 msgid "New message"
 msgstr "Mensaje nuevo"
@@ -6205,11 +6205,11 @@ msgstr ""
 msgid "%1$s wrote again – %2$s"
 msgstr "%1$s ha vuelto a escribir – %2$s"
 
-#: includes/admin/class-leads-page.php:285
+#: includes/admin/class-leads-page.php:339
 msgid "Report as PDF"
 msgstr "Informe en PDF"
 
-#: includes/admin/class-overview-page.php:942
+#: includes/admin/class-overview-page.php:950
 #: includes/admin/class-reports-page.php:56
 msgid "PDF report"
 msgstr "Informe PDF"
@@ -6428,13 +6428,13 @@ msgid "Order %s"
 msgstr "Pedido %s"
 
 #. translators: %s: number of days
-#: includes/admin/class-leads-page.php:350
+#: includes/admin/class-leads-page.php:404
 #, php-format
 msgid "Closed in the last %s days"
 msgstr "Cerradas en los últimos %s días"
 
 #. translators: %s: number of leads
-#: includes/admin/class-leads-page.php:356
+#: includes/admin/class-leads-page.php:410
 #, php-format
 msgid "%s earlier one in the list"
 msgid_plural "%s earlier ones in the list"
@@ -6569,15 +6569,15 @@ msgstr ""
 msgid "Prefer your own email program?"
 msgstr "¿Prefiere su propio programa de correo?"
 
-#: includes/admin/class-overview-page.php:938
+#: includes/admin/class-overview-page.php:946
 msgid "How they first came"
 msgstr "Cómo llegaron primero"
 
-#: includes/admin/class-overview-page.php:939
+#: includes/admin/class-overview-page.php:947
 msgid "Just before writing"
 msgstr "Justo antes de escribir"
 
-#: includes/admin/class-overview-page.php:950
+#: includes/admin/class-overview-page.php:958
 msgid ""
 "Each lead counts for the way it first found you, e.g. the ad clicked two "
 "weeks ago, also when the person came back later by typing your address."
@@ -6586,7 +6586,7 @@ msgstr ""
 "ej. el anuncio de hace dos semanas, aunque la persona volviera después "
 "escribiendo su dirección."
 
-#: includes/admin/class-overview-page.php:951
+#: includes/admin/class-overview-page.php:959
 msgid ""
 "Each lead counts for the visit right before it wrote, e.g. a typed address, "
 "also when an ad brought the person the first time."
@@ -6594,27 +6594,27 @@ msgstr ""
 "Cada contacto cuenta para la visita justo antes de escribir, p. ej. la "
 "dirección escrita, aunque la primera vez la trajera un anuncio."
 
-#: includes/admin/class-overview-page.php:1022
+#: includes/admin/class-overview-page.php:1030
 msgid "Visits to your site in the period, also those that sent nothing"
 msgstr "Visitas a tu sitio en el periodo, también las que no enviaron nada"
 
-#: includes/admin/class-overview-page.php:1028
+#: includes/admin/class-overview-page.php:1036
 msgid "Leads that became customers"
 msgstr "Contactos que se hicieron clientes"
 
-#: includes/admin/class-overview-page.php:1030
+#: includes/admin/class-overview-page.php:1038
 msgid "Value of the deals won from these leads"
 msgstr "Valor de los tratos ganados con estos contactos"
 
-#: includes/admin/class-overview-page.php:1035
+#: includes/admin/class-overview-page.php:1043
 msgid "What the ads cost in the period, as the ad platforms report it"
 msgstr "Lo que costaron los anuncios en el periodo, según las plataformas"
 
-#: includes/admin/class-overview-page.php:1036
+#: includes/admin/class-overview-page.php:1044
 msgid "Ad spend divided by the leads"
 msgstr "Inversión publicitaria dividida entre los contactos"
 
-#: includes/admin/class-overview-page.php:1037
+#: includes/admin/class-overview-page.php:1045
 msgid ""
 "Return on ad spend: revenue from won deals divided by ad spend. 3× means 3 "
 "back for each 1 spent."
@@ -6622,15 +6622,15 @@ msgstr ""
 "Retorno de la inversión publicitaria: facturación de los tratos ganados "
 "dividida por la inversión. 3× significa 3 por cada 1 gastado."
 
-#: includes/admin/class-overview-page.php:1043
+#: includes/admin/class-overview-page.php:1051
 msgid "Clicks on your phone number, WhatsApp, email address or map"
 msgstr "Clics en tu teléfono, WhatsApp, correo o mapa"
 
-#: includes/admin/class-overview-page.php:1057
+#: includes/admin/class-overview-page.php:1065
 msgid "Without a campaign"
 msgstr "Sin campaña"
 
-#: includes/admin/class-overview-page.php:1058
+#: includes/admin/class-overview-page.php:1066
 msgid ""
 "Visits and leads whose link named no campaign, by the channel they came "
 "through"
@@ -6638,7 +6638,7 @@ msgstr ""
 "Visitas y contactos cuyo enlace no nombraba campaña, por el canal por el que"
 " llegaron"
 
-#: includes/admin/class-overview-page.php:1065
+#: includes/admin/class-overview-page.php:1073
 #: includes/admin/class-report-page.php:569
 msgid "Channel not known"
 msgstr "Canal desconocido"
@@ -6759,7 +6759,7 @@ msgstr ""
 msgid "Not sent? Remove"
 msgstr "¿No enviado? Quitar"
 
-#: includes/admin/class-overview-page.php:1142
+#: includes/admin/class-overview-page.php:1150
 msgid ""
 "Visits count per campaign only when the link of the ad names the campaign. "
 "In Google Ads, add this under Admin → Account settings → Tracking → Final "
@@ -6769,7 +6769,7 @@ msgstr ""
 "campaña. En Google Ads, añada esto en Administración → Configuración de la "
 "cuenta → Seguimiento → Sufijo de URL final:"
 
-#: includes/admin/class-overview-page.php:1144
+#: includes/admin/class-overview-page.php:1152
 msgid ""
 "Dealroot shows the name of the campaign for its ID. For Meta ads, use "
 "utm_campaign={{campaign.name}} in the URL parameters of the ad."
@@ -6778,7 +6778,7 @@ msgstr ""
 " Meta, use utm_campaign={{campaign.name}} en los parámetros de URL del "
 "anuncio."
 
-#: includes/admin/class-overview-page.php:1435
+#: includes/admin/class-overview-page.php:1443
 msgid ""
 "Clicks counted by the ad platform. The links of this campaign carry no "
 "campaign name, so their visits are counted under Without a campaign, by "
@@ -6791,14 +6791,14 @@ msgstr ""
 " clic se trata."
 
 #. translators: %s: number of clicks
-#: includes/admin/class-overview-page.php:1437
+#: includes/admin/class-overview-page.php:1445
 #, php-format
 msgid "%s click"
 msgid_plural "%s clicks"
 msgstr[0] "%s clic"
 msgstr[1] "%s clics"
 
-#: includes/admin/class-overview-page.php:1026
+#: includes/admin/class-overview-page.php:1034
 msgid ""
 "The share of the visits that sent an enquiry. Point at a number to see how "
 "many of how many."
@@ -6806,7 +6806,7 @@ msgstr ""
 "La parte de las visitas que enviaron una solicitud. Pase el ratón por un "
 "número para ver cuántas de cuántas."
 
-#: includes/admin/class-overview-page.php:1029
+#: includes/admin/class-overview-page.php:1037
 msgid ""
 "The share of the leads that became customers. Point at a number to see how "
 "many of how many."
@@ -6815,13 +6815,13 @@ msgstr ""
 "número para ver cuántos de cuántos."
 
 #. translators: 1: number of leads, 2: number of visits
-#: includes/admin/class-overview-page.php:1101
+#: includes/admin/class-overview-page.php:1109
 #, php-format
 msgid "%1$s of %2$s visits sent an enquiry"
 msgstr "%1$s de %2$s visitas enviaron una solicitud"
 
 #. translators: 1: number of customers, 2: number of leads
-#: includes/admin/class-overview-page.php:1108
+#: includes/admin/class-overview-page.php:1116
 #, php-format
 msgid "%1$s of %2$s leads became customers"
 msgstr "%1$s de %2$s contactos se hicieron clientes"
@@ -6932,7 +6932,7 @@ msgid "Last month: %s by this day"
 msgstr "Mes pasado: %s hasta este día"
 
 #: includes/admin/class-charts.php:865
-#: includes/admin/class-overview-page.php:1310
+#: includes/admin/class-overview-page.php:1318
 msgid "Show the numbers"
 msgstr "Mostrar las cifras"
 
@@ -7566,7 +7566,7 @@ msgid "Below 1× the ads cost more than they earn."
 msgstr "Por debajo de 1×, los anuncios cuestan más de lo que generan."
 
 #. translators: %s: number of leads
-#: includes/admin/class-leads-page.php:387
+#: includes/admin/class-leads-page.php:441
 #, php-format
 msgid "%s enquiry was put into spam – show it"
 msgid_plural "%s enquiries were put into spam – show them"
@@ -7617,34 +7617,34 @@ msgstr "Tantos como el día anterior"
 
 #. translators: 1: visitors who started the form, 2: visitors who sent it, 3:
 #. share such as 13%
-#: includes/admin/class-overview-page.php:1324
+#: includes/admin/class-overview-page.php:1332
 #, php-format
 msgid "%1$s started · %2$s sent · %3$s"
 msgstr "%1$s empezados · %2$s enviados · %3$s"
 
 #. translators: %s: name of the form
-#: includes/admin/class-overview-page.php:1335
+#: includes/admin/class-overview-page.php:1343
 #, php-format
 msgid "Where visitors left “%s”"
 msgstr "Dónde abandonaron los visitantes «%s»"
 
-#: includes/admin/class-overview-page.php:1338
+#: includes/admin/class-overview-page.php:1346
 msgid "Left at the field"
 msgstr "Abandonado en el campo"
 
-#: includes/admin/class-overview-page.php:1339
+#: includes/admin/class-overview-page.php:1347
 msgid "Visitors"
 msgstr "Visitantes"
 
-#: includes/admin/class-overview-page.php:1340
+#: includes/admin/class-overview-page.php:1348
 msgid "Of those who left"
 msgstr "De los que abandonaron"
 
-#: includes/admin/class-overview-page.php:1356
+#: includes/admin/class-overview-page.php:1364
 msgid "A field without a label, or after the last field"
 msgstr "Un campo sin etiqueta, o después del último campo"
 
-#: includes/admin/class-overview-page.php:1371
+#: includes/admin/class-overview-page.php:1379
 msgid ""
 "Every visitor counts, also without consent to cookies: only the form, the "
 "label of the field and whether it was sent are recorded, never what was "
@@ -7675,7 +7675,7 @@ msgid "Yesterday"
 msgstr "Ayer"
 
 #. translators: %s: date
-#: includes/admin/class-overview-page.php:1394
+#: includes/admin/class-overview-page.php:1402
 #, php-format
 msgid ""
 "Counted so since %s; the days before are left out, as they missed visitors "
@@ -7683,3 +7683,15 @@ msgid ""
 msgstr ""
 "Contado así desde el %s; los días anteriores se omiten, porque les faltaban "
 "los visitantes sin consentimiento y los formularios enviados por script."
+
+#. translators: %s: number of leads
+#: includes/admin/class-leads-page.php:190
+#, php-format
+msgid "%s new lead from before this period is waiting for an answer."
+msgid_plural "%s new leads from before this period are waiting for an answer."
+msgstr[0] "%s lead nuevo de antes de este periodo espera respuesta."
+msgstr[1] "%s leads nuevos de antes de este periodo esperan respuesta."
+
+#: includes/admin/class-leads-page.php:192
+msgid "Show all periods"
+msgstr "Mostrar todos los periodos"
