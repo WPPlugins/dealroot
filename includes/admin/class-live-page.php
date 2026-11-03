@@ -192,28 +192,38 @@ class Live_Page {
 			$country = Geo::code( $row->country );
 			$point   = Geo::point( $row->lat, $row->lon );
 
-			$visitors[] = array(
-				'id'      => (string) $row->ref,
-				'nudge'   => (string) $row->nudge,
-				'nudged'  => (string) $row->nudge_state,
-				'page'    => (string) $row->page,
-				'title'   => '' !== $row->title ? html_entity_decode( (string) $row->title, ENT_QUOTES, 'UTF-8' ) : (string) $row->page,
-				'form'    => (string) $row->form,
-				'state'   => (string) $row->state,
-				'pages'   => (int) $row->pages,
-				'since'   => max( 0, $now - (int) strtotime( $row->started . ' UTC' ) ),
-				'channel' => (string) $row->channel,
-				'way'     => '(direct)' === $row->source || '' === $row->source ? Attribution::channel_label( $row->channel ) : Sources::label( $row->source ),
-				'paid'    => in_array( $row->channel, Sources::PAID_CHANNELS, true ),
-				'device'  => (string) $row->device,
-				'kind'    => Devices::type_label( (string) $row->device ),
-				'browser' => Devices::browser_label( (string) $row->browser ),
-				'c'       => $country,
-				'city'    => (string) $row->city,
-				'place'   => Geo::place( $country, (string) $row->city ),
-				'where'   => '' !== $row->city ? (string) $row->city : Geo::country_name( $country ),
-				'lat'     => $point[0],
-				'lon'     => $point[1],
+			/**
+			 * Filters what the live screen gets about a visitor, e.g. that a recording runs.
+			 *
+			 * @param array  $visitor Visitor as the screen shows it.
+			 * @param object $row     Row of the live table.
+			 */
+			$visitors[] = (array) apply_filters(
+				'dealroot_live_visitor',
+				array(
+					'id'      => (string) $row->ref,
+					'nudge'   => (string) $row->nudge,
+					'nudged'  => (string) $row->nudge_state,
+					'page'    => (string) $row->page,
+					'title'   => '' !== $row->title ? html_entity_decode( (string) $row->title, ENT_QUOTES, 'UTF-8' ) : (string) $row->page,
+					'form'    => (string) $row->form,
+					'state'   => (string) $row->state,
+					'pages'   => (int) $row->pages,
+					'since'   => max( 0, $now - (int) strtotime( $row->started . ' UTC' ) ),
+					'channel' => (string) $row->channel,
+					'way'     => '(direct)' === $row->source || '' === $row->source ? Attribution::channel_label( $row->channel ) : Sources::label( $row->source ),
+					'paid'    => in_array( $row->channel, Sources::PAID_CHANNELS, true ),
+					'device'  => (string) $row->device,
+					'kind'    => Devices::type_label( (string) $row->device ),
+					'browser' => Devices::browser_label( (string) $row->browser ),
+					'c'       => $country,
+					'city'    => (string) $row->city,
+					'place'   => Geo::place( $country, (string) $row->city ),
+					'where'   => '' !== $row->city ? (string) $row->city : Geo::country_name( $country ),
+					'lat'     => $point[0],
+					'lon'     => $point[1],
+				),
+				$row
 			);
 		}
 

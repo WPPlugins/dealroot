@@ -185,6 +185,9 @@
 			}
 
 			list.appendChild( item );
+
+			// Add-ons add their own actions to a visitor, e.g. watching the recording.
+			document.dispatchEvent( new CustomEvent( 'dealroot:live-visitor', { detail: { item: item, visitor: visitor } } ) );
 		} );
 	}
 

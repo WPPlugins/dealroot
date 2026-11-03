@@ -251,6 +251,10 @@
 		done = true;
 		track();
 		startLive();
+
+		try {
+			document.dispatchEvent( new CustomEvent( 'dealroot:tracking' ) );
+		} catch ( e ) {}
 	}
 
 	/*
@@ -409,6 +413,14 @@
 	}
 
 	window.dealroot = window.dealroot || {};
+
+	// For add-ons, e.g. the recordings of Dealroot Pro: whether the tracking runs, and the random
+	// key of this browser tab that the live view knows it by.
+	window.dealroot.tracking = function () {
+		return done;
+	};
+	window.dealroot.tabKey = liveKey;
+
 	window.dealroot.grantConsent = function () {
 		window.dealrootConsent = true;
 		run();

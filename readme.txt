@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.32.0
+Stable tag: 0.33.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -194,6 +194,9 @@ The outlines of the countries and the towns on the maps come from [Natural Earth
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 0.33.0 =
+* For add-ons: the tracker tells whether it runs and the key of the browser tab, and fires dealroot:tracking when it starts; the live screen lets add-ons add actions to a visitor; deleting leads fires dealroot_leads_deleted. Dealroot Pro 1.23.0 uses them for the recordings of visits.
 
 = 0.32.0 =
 * Google Tag Manager: a new setting adds a generate_lead event to the dataLayer when a visitor sends a form, with lead_source and the form, source, medium, campaign, keyword, click ID and landing page, so tags in Google Tag Manager can use it. Works alongside GTM4WP. The source is only added once the visitor agreed to the tracking.

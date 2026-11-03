@@ -301,6 +301,7 @@ class Settings_Page {
 			'forms'                 => 'basics',
 			'sales'                 => 'basics',
 			'dealroot_pro_profit'   => 'basics',
+			'dealroot_pro_replays'  => 'basics',
 			'ai'                    => 'ai',
 			'replies'               => 'ai',
 			'dealroot_pro_prices'   => 'ai',

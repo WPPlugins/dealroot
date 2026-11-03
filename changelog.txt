@@ -2,6 +2,9 @@
 
 Every version of Dealroot, the newest first.
 
+= 0.33.0 =
+* For add-ons: the tracker tells whether it runs and the key of the browser tab, and fires dealroot:tracking when it starts; the live screen lets add-ons add actions to a visitor; deleting leads fires dealroot_leads_deleted. Dealroot Pro 1.23.0 uses them for the recordings of visits.
+
 = 0.32.0 =
 * Google Tag Manager: a new setting adds a generate_lead event to the dataLayer when a visitor sends a form, with lead_source and the form, source, medium, campaign, keyword, click ID and landing page, so tags in Google Tag Manager can use it. Works alongside GTM4WP. The source is only added once the visitor agreed to the tracking.
 * "Wait for my cookie banner" now also reads Google Consent Mode v2 (ad_storage), Cookiebot, CookieYes and Complianz directly, not only the WP Consent API, and starts the moment the visitor accepts.

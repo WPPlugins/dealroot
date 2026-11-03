@@ -263,6 +263,13 @@ class Leads {
 
 		Messages::delete_for( $ids );
 
+		/**
+		 * Fires before leads are deleted, so add-ons delete what belongs to them, e.g. recordings.
+		 *
+		 * @param int[] $ids Lead IDs.
+		 */
+		do_action( 'dealroot_leads_deleted', $ids );
+
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
 		return (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE id IN (' . implode( ',', array_fill( 0, count( $ids ), '%d' ) ) . ')', array_merge( array( Installer::table() ), $ids ) ) );
 	}
