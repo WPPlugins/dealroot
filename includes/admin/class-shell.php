@@ -44,14 +44,14 @@ class Shell {
 				'label'      => __( 'Live', 'dealroot' ),
 				'page'       => Live_Page::PAGE,
 				'capability' => Admin::capability(),
-				'order'      => 15,
+				'order'      => 16,
 				'live'       => Live::count(),
 			),
 			'leads'    => array(
 				'label'      => __( 'Leads', 'dealroot' ),
 				'page'       => Admin::LEADS_PAGE,
 				'capability' => Admin::capability(),
-				'order'      => 20,
+				'order'      => 12,
 				'count'      => Leads::status_counts()['new'],
 			),
 			'ask'      => array(
@@ -64,7 +64,7 @@ class Shell {
 				'label'      => __( 'Reports', 'dealroot' ),
 				'page'       => Reports_Page::PAGE,
 				'capability' => Admin::capability(),
-				'order'      => 25,
+				'order'      => 14,
 			),
 			'forms'    => array(
 				'label'      => __( 'Forms', 'dealroot' ),

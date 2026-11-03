@@ -2,6 +2,9 @@
 
 Every version of Dealroot, the newest first.
 
+= 0.33.1 =
+* The menu and the bar of the Dealroot screens: Overview, Leads, Reports, Live, then the rest.
+
 = 0.33.0 =
 * For add-ons: the tracker tells whether it runs and the key of the browser tab, and fires dealroot:tracking when it starts; the live screen lets add-ons add actions to a visitor; deleting leads fires dealroot_leads_deleted. Dealroot Pro 1.23.0 uses them for the recordings of visits.
 

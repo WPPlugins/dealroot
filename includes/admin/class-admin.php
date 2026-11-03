@@ -155,9 +155,9 @@ class Admin {
 		);
 
 		add_submenu_page( self::PAGE, __( 'Overview', 'dealroot' ), __( 'Overview', 'dealroot' ), self::capability(), self::PAGE, array( $this, 'render_overview' ) );
-		$this->live_hook     = (string) add_submenu_page( self::PAGE, __( 'Live', 'dealroot' ), __( 'Live', 'dealroot' ), self::capability(), Live_Page::PAGE, array( new Live_Page(), 'render' ) );
 		$this->leads_hook    = (string) add_submenu_page( self::PAGE, __( 'Leads', 'dealroot' ), __( 'All leads', 'dealroot' ), self::capability(), self::LEADS_PAGE, array( $this, 'render_leads' ) );
 		$this->reports_hook  = (string) add_submenu_page( self::PAGE, __( 'Reports', 'dealroot' ), __( 'Reports', 'dealroot' ), self::capability(), Reports_Page::PAGE, array( new Reports_Page(), 'render' ) );
+		$this->live_hook     = (string) add_submenu_page( self::PAGE, __( 'Live', 'dealroot' ), __( 'Live', 'dealroot' ), self::capability(), Live_Page::PAGE, array( new Live_Page(), 'render' ) );
 		$this->ask_hook      = (string) add_submenu_page( self::PAGE, __( 'Ask about your leads', 'dealroot' ), __( 'Ask', 'dealroot' ), self::capability(), Ask_Page::PAGE, array( new Ask_Page(), 'render' ) );
 		$this->forms_hook    = (string) add_submenu_page( self::PAGE, __( 'Forms', 'dealroot' ), __( 'Forms', 'dealroot' ), 'manage_options', Forms_Page::PAGE, array( new Forms_Page(), 'render' ) );
 		$this->settings_hook = (string) add_submenu_page( self::PAGE, __( 'Dealroot settings', 'dealroot' ), __( 'Settings', 'dealroot' ), 'manage_options', self::SETTINGS_PAGE, array( new Settings_Page(), 'render' ) );
