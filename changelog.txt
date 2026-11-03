@@ -2,6 +2,9 @@
 
 Every version of Dealroot, the newest first.
 
+= 0.31.3 =
+* The icons of the sources show again in the reports: newer WordPress versions remove images embedded in style attributes, so the script now paints the icons, and the letter stays where an icon cannot be shown.
+
 = 0.31.2 =
 * Leads: when a period such as Today hides new leads from before it, the list and the board say so, with a link to all periods. "Needs your attention" on the overview opens the new leads and the won deals without an amount over all periods, as it counts them.
 

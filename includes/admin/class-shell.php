@@ -348,14 +348,20 @@ class Shell {
 		$letter = mb_strtoupper( mb_substr( (string) preg_replace( '/^[^\p{L}\p{N}]+/u', '', $label ), 0, 1 ) );
 		$icon   = '' !== $host && Site_Icons::enabled() ? Site_Icons::cached( $host ) : null;
 
+		// A cached icon goes in a data attribute and the script paints it: wp_kses() takes data
+		// URIs out of style attributes, and the letter stays if the image cannot be shown.
 		if ( is_string( $icon ) && '' !== $icon && ! $lazy ) {
-			return '<span class="dealroot-source-icon has-image" style="background-image: url(' . esc_attr( $icon ) . ')" aria-hidden="true"></span>';
+			$data = ' data-dealroot-image="' . esc_attr( $icon ) . '"';
+		} elseif ( '' !== $host && '' !== $icon ) {
+			$data = ' data-dealroot-icon="' . esc_attr( $host ) . '"';
+		} else {
+			$data = '';
 		}
 
 		return sprintf(
 			'<span class="dealroot-source-icon dealroot-avatar--%1$d"%2$s aria-hidden="true">%3$s</span>',
 			self::tone( $label ),
-			'' !== $host && '' !== $icon ? ' data-dealroot-icon="' . esc_attr( $host ) . '"' : '',
+			$data,
 			esc_html( '' !== $letter ? $letter : '?' )
 		);
 	}

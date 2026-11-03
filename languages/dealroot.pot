@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Dealroot 0.31.2\n"
+"Project-Id-Version: Dealroot 0.31.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dealroot\n"
-"POT-Creation-Date: 2026-11-03T02:33:57+00:00\n"
+"POT-Creation-Date: 2026-11-03T03:01:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"

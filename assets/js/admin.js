@@ -352,6 +352,14 @@
 		image.src = src;
 	}
 
+	// Icons the server had in its cache.
+	document.querySelectorAll( '[data-dealroot-image]' ).forEach( function ( tile ) {
+		var src = tile.getAttribute( 'data-dealroot-image' );
+
+		tile.removeAttribute( 'data-dealroot-image' );
+		showIcon( tile, 0 === src.indexOf( 'data:image/' ) ? src : '' );
+	} );
+
 	function loadIcons( attempt ) {
 		if ( ! settings.icons ) {
 			return;

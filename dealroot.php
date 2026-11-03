@@ -3,7 +3,7 @@
  * Plugin Name:       Dealroot
  * Plugin URI:        https://dealroot.net/docs/
  * Description:       See where every lead comes from, follow it to a sale, and get notified the moment it arrives.
- * Version:           0.31.2
+ * Version:           0.31.3
  * Requires at least: 6.8
  * Requires PHP:      7.4
  * Author:            Dealroot
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DEALROOT_VERSION', '0.31.2' );
+define( 'DEALROOT_VERSION', '0.31.3' );
 define( 'DEALROOT_FILE', __FILE__ );
 define( 'DEALROOT_DIR', plugin_dir_path( __FILE__ ) );
 define( 'DEALROOT_URL', plugin_dir_url( __FILE__ ) );
