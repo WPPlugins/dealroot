@@ -41,6 +41,7 @@ class Settings {
 				'capture_selector'    => '',
 				'track_clicks'        => 1,
 				'count_visits'        => 1,
+				'data_layer'          => 0,
 				'geo_cities'          => 0,
 				'maxmind_account'     => '',
 				'maxmind_key'         => '',
@@ -135,6 +136,7 @@ class Settings {
 		$out['capture_selector']    = mb_substr( trim( wp_strip_all_tags( $input['capture_selector'] ?? '' ) ), 0, 500 );
 		$out['track_clicks']        = empty( $input['track_clicks'] ) ? 0 : 1;
 		$out['count_visits']        = empty( $input['count_visits'] ) ? 0 : 1;
+		$out['data_layer']          = empty( $input['data_layer'] ) ? 0 : 1;
 		$out['geo_cities']          = empty( $input['geo_cities'] ) ? 0 : 1;
 		$out['maxmind_account']     = (string) preg_replace( '/\D/', '', (string) ( $input['maxmind_account'] ?? $current['maxmind_account'] ) );
 		$out['live_view']           = empty( $input['live_view'] ) ? 0 : 1;

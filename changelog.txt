@@ -2,6 +2,11 @@
 
 Every version of Dealroot, the newest first.
 
+= 0.32.0 =
+* Google Tag Manager: a new setting adds a generate_lead event to the dataLayer when a visitor sends a form, with lead_source and the form, source, medium, campaign, keyword, click ID and landing page, so tags in Google Tag Manager can use it. Works alongside GTM4WP. The source is only added once the visitor agreed to the tracking.
+* "Wait for my cookie banner" now also reads Google Consent Mode v2 (ad_storage), Cookiebot, CookieYes and Complianz directly, not only the WP Consent API, and starts the moment the visitor accepts.
+* The setup recommends waiting for the banner for every cookie banner it finds; the health check only warns when no banner is found.
+
 = 0.31.4 =
 * A checkout form that an order wins gets the order number and the products, and its summary and topics are the products: the checkout of a shop holds the address but not the cart, so the assistant could not tell what was bought.
 

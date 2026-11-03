@@ -169,12 +169,55 @@
 	function hasConsent() {
 		switch ( config.consent ) {
 			case 'wp_consent_api':
-				return 'function' === typeof window.wp_has_consent && window.wp_has_consent( 'marketing' );
+				return bannerConsent();
 			case 'custom':
 				return true === window.dealrootConsent;
 			default:
 				return true;
 		}
+	}
+
+	// Marketing consent from the cookie banner, however it tells: the WP Consent API, Cookiebot,
+	// CookieYes, Complianz, or Google Consent Mode v2 set by any banner, e.g. through Google Tag
+	// Manager.
+	function bannerConsent() {
+		if ( 'function' === typeof window.wp_has_consent && window.wp_has_consent( 'marketing' ) ) {
+			return true;
+		}
+
+		if ( window.Cookiebot && window.Cookiebot.consent && true === window.Cookiebot.consent.marketing ) {
+			return true;
+		}
+
+		try {
+			var cky = 'function' === typeof window.getCkyConsent ? window.getCkyConsent() : null;
+
+			if ( cky && cky.categories && true === cky.categories.advertisement ) {
+				return true;
+			}
+		} catch ( e ) {}
+
+		if ( /(?:^|;\s*)cookieyes-consent=[^;]*advertisement:yes/.test( document.cookie ) || /(?:^|;\s*)cmplz_marketing=allow/.test( document.cookie ) ) {
+			return true;
+		}
+
+		return 'granted' === googleConsent();
+	}
+
+	// The last ad_storage a banner set with gtag( 'consent', 'default' or 'update', … ).
+	function googleConsent() {
+		var layer = window.dataLayer || [];
+		var state = '';
+
+		for ( var i = 0; i < layer.length; i++ ) {
+			var entry = layer[ i ];
+
+			if ( entry && 'consent' === entry[ 0 ] && ( 'default' === entry[ 1 ] || 'update' === entry[ 1 ] ) && entry[ 2 ] && entry[ 2 ].ad_storage ) {
+				state = String( entry[ 2 ].ad_storage );
+			}
+		}
+
+		return state;
 	}
 
 	/*
@@ -377,6 +420,27 @@
 		}
 	} );
 	document.addEventListener( 'dealroot:consent', window.dealroot.grantConsent );
+
+	// The banners' own events, and Google Consent Mode, which only shows in the dataLayer.
+	if ( 'wp_consent_api' === config.consent ) {
+		[ 'CookiebotOnAccept', 'CookiebotOnConsentReady' ].forEach( function ( type ) {
+			window.addEventListener( type, run );
+		} );
+		[ 'cookieyes_consent_update', 'cmplz_status_change', 'cmplz_enable_category' ].forEach( function ( type ) {
+			document.addEventListener( type, function () {
+				window.setTimeout( run, 0 );
+			} );
+		} );
+
+		var checks = 0;
+		var watching = window.setInterval( function () {
+			run();
+
+			if ( done || ++checks >= 300 ) {
+				window.clearInterval( watching );
+			}
+		}, 1000 );
+	}
 
 	run();
 
@@ -1459,7 +1523,7 @@
 	// Counting forms needs no consent: only the form's name, the label of the field and whether
 	// it was sent are sent, without cookies or an ID of the visitor.
 	function counting() {
-		return done || !! config.stats;
+		return done || !! config.stats || !! config.dataLayer;
 	}
 
 	function isLeadForm( form ) {
@@ -1571,10 +1635,47 @@
 
 		state.reported = true;
 		clarityMark( 'dealroot_form_sent' );
+		pushLead( form );
 
 		if ( config.stats ) {
 			report( form, { sent: true } );
 		}
+	}
+
+	/*
+	 * Tag managers: a sent enquiry form as the generate_lead event of Google Analytics 4 in the
+	 * dataLayer, with where the visitor came from, so Google Tag Manager can start any tag with
+	 * it. The source is only added once the visitor agreed to the tracking.
+	 */
+	function pushLead( form ) {
+		if ( ! config.dataLayer ) {
+			return;
+		}
+
+		var stored = done ? readCookie( COOKIE ) : null;
+		var first = stored && stored.f ? stored.f : {};
+		var last = stored && stored.l ? stored.l : first;
+		var click = [ 'gclid', 'gbraid', 'wbraid', 'msclkid', 'fbclid', 'ttclid', 'li_fat_id' ].filter( function ( key ) {
+			return last[ key ] || first[ key ];
+		} )[ 0 ] || '';
+		var referrer = last.ref ? String( last.ref ).replace( /^https?:\/\//, '' ).split( '/' )[ 0 ] : '';
+		var layer = window.dataLayer = window.dataLayer || [];
+
+		layer.push( {
+			event: 'generate_lead',
+			lead_source: done ? ( last.utm_source || referrer || 'direct' ) : '',
+			dealroot: {
+				form: trim( formName( form ), 191 ),
+				form_id: formSource( form ),
+				source: last.utm_source || referrer,
+				medium: last.utm_medium || '',
+				campaign: last.utm_campaign || '',
+				keyword: last.utm_term || '',
+				click_id: click,
+				first_source: first.utm_source || ( first.ref ? String( first.ref ).replace( /^https?:\/\//, '' ).split( '/' )[ 0 ] : '' ),
+				landing_page: first.lp || '',
+			},
+		} );
 	}
 
 	// Contact Form 7 reports separately whether the submission passed validation.

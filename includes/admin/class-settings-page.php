@@ -100,6 +100,18 @@ class Settings_Page {
 			)
 		);
 
+		add_settings_field(
+			'data_layer',
+			__( 'Tag managers', 'dealroot' ),
+			array( $this, 'field_checkbox' ),
+			$page,
+			'tracking',
+			array(
+				'key'   => 'data_layer',
+				'label' => __( 'Add a generate_lead event to the dataLayer when a visitor sends a form, with the source, campaign and keyword, so Google Tag Manager can start your own tags with it (works with GTM4WP)', 'dealroot' ),
+			)
+		);
+
 		add_settings_section( 'ai', __( 'AI assistant', 'dealroot' ), '__return_false', $page );
 		add_settings_field( 'ai_enabled', __( 'AI assistant', 'dealroot' ), array( $this, 'field_ai' ), $page, 'ai' );
 		add_settings_field( 'team_lang', __( 'Languages', 'dealroot' ), array( $this, 'field_languages' ), $page, 'ai' );
@@ -693,7 +705,7 @@ class Settings_Page {
 		$current = Settings::get( 'consent_mode' );
 		$options = array(
 			'none'           => __( 'Track without waiting for consent', 'dealroot' ),
-			'wp_consent_api' => __( 'Wait for marketing consent via the WP Consent API (Complianz, CookieYes, Cookiebot and others)', 'dealroot' ),
+			'wp_consent_api' => __( 'Wait for marketing consent from my cookie banner: Google Consent Mode v2, Cookiebot, CookieYes, Complianz, or any banner with the WP Consent API', 'dealroot' ),
 			'custom'         => __( 'Wait until my consent tool calls dealroot.grantConsent()', 'dealroot' ),
 		);
 

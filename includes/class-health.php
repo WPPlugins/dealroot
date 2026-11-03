@@ -60,11 +60,11 @@ class Health {
 			);
 		}
 
-		if ( 'wp_consent_api' === $settings['consent_mode'] && ! class_exists( '\WP_CONSENT_API' ) && ! function_exists( 'wp_has_consent' ) ) {
+		if ( 'wp_consent_api' === $settings['consent_mode'] && ! class_exists( '\WP_CONSENT_API' ) && ! function_exists( 'wp_has_consent' ) && ! Admin\Setup_Page::consent_plugins() ) {
 			$issues['consent_api_missing'] = array(
-				'severity'    => 'critical',
-				'label'       => __( 'Tracking waits for a consent plugin that is not installed', 'dealroot' ),
-				'description' => __( 'Dealroot is set to wait for marketing consent through the WP Consent API, but no plugin provides it. Visitors are never tracked. Install a compatible consent plugin such as Complianz or CookieYes, or change the consent setting.', 'dealroot' ),
+				'severity'    => 'recommended',
+				'label'       => __( 'Tracking waits for a cookie banner Dealroot does not find', 'dealroot' ),
+				'description' => __( 'Dealroot is set to wait for marketing consent from your cookie banner, but no known banner plugin is active. Unless your banner sets Google Consent Mode, e.g. through Google Tag Manager, visitors are never tracked. Install a banner such as Complianz, CookieYes or Cookiebot, or change the consent setting.', 'dealroot' ),
 				'url'         => $url,
 			);
 		}

@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Dealroot 0.31.4\n"
+"Project-Id-Version: Dealroot 0.32.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dealroot\n"
-"POT-Creation-Date: 2026-11-03T06:35:49+00:00\n"
+"POT-Creation-Date: 2026-11-03T09:17:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -90,7 +90,7 @@ msgstr ""
 #: includes/admin/class-admin.php:162 includes/admin/class-forms-page.php:303
 #: includes/admin/class-overview-page.php:1258
 #: includes/admin/class-report-page.php:175
-#: includes/admin/class-settings-page.php:107
+#: includes/admin/class-settings-page.php:119
 #: includes/admin/class-setup-page.php:77 includes/admin/class-shell.php:70
 msgid "Forms"
 msgstr ""
@@ -100,7 +100,7 @@ msgid "Dealroot settings"
 msgstr ""
 
 #: includes/admin/class-admin.php:163 includes/admin/class-admin.php:766
-#: includes/admin/class-settings-page.php:344
+#: includes/admin/class-settings-page.php:356
 #: includes/admin/class-shell.php:76
 msgid "Settings"
 msgstr ""
@@ -161,7 +161,7 @@ msgid "Could not save. Please reload the page."
 msgstr ""
 
 #: includes/admin/class-admin.php:389
-#: includes/admin/class-settings-page.php:390
+#: includes/admin/class-settings-page.php:402
 msgid "You have changes that are not saved yet."
 msgstr ""
 
@@ -219,7 +219,7 @@ msgid "Something went wrong. Please reload the page and try again."
 msgstr ""
 
 #: includes/admin/class-admin.php:412
-#: includes/admin/class-settings-page.php:770
+#: includes/admin/class-settings-page.php:782
 msgid "Copied"
 msgstr ""
 
@@ -300,8 +300,8 @@ msgstr ""
 
 #: includes/admin/class-admin.php:556 includes/admin/class-export.php:69
 #: includes/admin/class-lead-view.php:618
-#: includes/admin/class-settings-page.php:1035
-#: includes/admin/class-settings-page.php:1208 includes/class-orders.php:404
+#: includes/admin/class-settings-page.php:1047
+#: includes/admin/class-settings-page.php:1220 includes/class-orders.php:404
 #: includes/class-telegram-assistant.php:560
 #: includes/forms/class-beaver-builder.php:62
 #: includes/forms/class-thrive.php:60
@@ -311,7 +311,7 @@ msgstr ""
 #: includes/admin/class-admin.php:557 includes/admin/class-export.php:70
 #: includes/admin/class-lead-view.php:619
 #: includes/admin/class-lead-view.php:660
-#: includes/admin/class-settings-page.php:236
+#: includes/admin/class-settings-page.php:248
 #: includes/class-attribution.php:502 includes/class-notifier.php:195
 #: includes/class-orders.php:405 includes/class-sources.php:314
 #: includes/class-sources.php:384 includes/class-telegram-assistant.php:561
@@ -1705,12 +1705,12 @@ msgid "Edit replies"
 msgstr ""
 
 #: includes/admin/class-lead-view.php:710
-#: includes/admin/class-settings-page.php:247
+#: includes/admin/class-settings-page.php:259
 msgid "Quick replies"
 msgstr ""
 
 #: includes/admin/class-lead-view.php:726
-#: includes/admin/class-settings-page.php:1039
+#: includes/admin/class-settings-page.php:1051
 msgid "Email subject"
 msgstr ""
 
@@ -2317,7 +2317,7 @@ msgid "First steps"
 msgstr ""
 
 #: includes/admin/class-onboarding.php:57
-#: includes/admin/class-settings-page.php:347
+#: includes/admin/class-settings-page.php:359
 msgid "Setup assistant"
 msgstr ""
 
@@ -2406,8 +2406,8 @@ msgstr ""
 #: includes/admin/class-onboarding.php:105
 #: includes/admin/class-settings-page.php:56
 #: includes/admin/class-setup-page.php:81
-#: includes/admin/class-setup-page.php:902
-#: includes/admin/class-setup-page.php:914
+#: includes/admin/class-setup-page.php:901
+#: includes/admin/class-setup-page.php:913
 msgid "Cookie consent"
 msgstr ""
 
@@ -2464,7 +2464,7 @@ msgid "Visits only"
 msgstr ""
 
 #: includes/admin/class-overview-page.php:248
-#: includes/admin/class-settings-page.php:157
+#: includes/admin/class-settings-page.php:169
 msgid "Sales"
 msgstr ""
 
@@ -3561,21 +3561,32 @@ msgid ""
 "links by channel"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:103
-#: includes/admin/class-settings-page.php:104
+#: includes/admin/class-settings-page.php:105
+msgid "Tag managers"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:111
+msgid ""
+"Add a generate_lead event to the dataLayer when a visitor sends a form, with"
+" the source, campaign and keyword, so Google Tag Manager can start your own "
+"tags with it (works with GTM4WP)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:115
+#: includes/admin/class-settings-page.php:116
 #: includes/admin/class-setup-page.php:736 includes/class-sources.php:381
 msgid "AI assistant"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:105
+#: includes/admin/class-settings-page.php:117
 msgid "Languages"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:110
+#: includes/admin/class-settings-page.php:122
 msgid "Forms the scan misses"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:116
+#: includes/admin/class-settings-page.php:128
 msgid ""
 "Save a form with an email address, phone number or message field as soon as "
 "a visitor sends it, also when the scan did not find it, e.g. a checkout or a"
@@ -3583,22 +3594,22 @@ msgid ""
 " off. Newsletter sign-ups are only listed."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:121
+#: includes/admin/class-settings-page.php:133
 msgid "Alarm"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:127
+#: includes/admin/class-settings-page.php:139
 msgid ""
 "Tell me at once when a form seems broken: no enquiry for days while visitors"
 " come as usual, forms that are sent but never arrive, or a site that cannot "
 "send emails – in Telegram, otherwise by email"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:132
+#: includes/admin/class-settings-page.php:144
 msgid "Hints in forms"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:138
+#: includes/admin/class-settings-page.php:150
 msgid ""
 "While a visitor writes a message, show a short hint below it when something "
 "your enquiries usually lack is missing, e.g. “Mention the date – you get an "
@@ -3606,27 +3617,27 @@ msgid ""
 " the browser, nothing is sent."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:141
+#: includes/admin/class-settings-page.php:153
 msgid "Other forms"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:142
+#: includes/admin/class-settings-page.php:154
 msgid "Notification emails"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:152
+#: includes/admin/class-settings-page.php:164
 msgid "Save every order as a lead and mark it as won when it is paid"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:158
+#: includes/admin/class-settings-page.php:170
 msgid "Default currency"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:161
+#: includes/admin/class-settings-page.php:173
 msgid "Orders"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:167
+#: includes/admin/class-settings-page.php:179
 msgid ""
 "Save the orders your shop reports to Google Analytics or Google Ads as a "
 "purchase as won deals, with order number and amount. If the visitor sent the"
@@ -3634,210 +3645,210 @@ msgid ""
 " saved by its own integration."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:170
+#: includes/admin/class-settings-page.php:182
 msgid "Won deals in Google Ads and Microsoft Advertising"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:171
+#: includes/admin/class-settings-page.php:183
 msgid "Phone numbers"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:173
+#: includes/admin/class-settings-page.php:185
 msgid "Telegram notifications"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:176
+#: includes/admin/class-settings-page.php:188
 msgid "Notify"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:182
+#: includes/admin/class-settings-page.php:194
 msgid "Send a Telegram message for every new lead"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:187
+#: includes/admin/class-settings-page.php:199
 msgid "Weekly"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:193
+#: includes/admin/class-settings-page.php:205
 msgid ""
 "Every Monday morning, send the week in a few sentences: how many leads came,"
 " from where, and what changed"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:198
+#: includes/admin/class-settings-page.php:210
 msgid "Mornings"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:204
+#: includes/admin/class-settings-page.php:216
 msgid ""
 "Every morning at 8:00, send what came in since the day before, which "
 "enquiries look promising, which still wait for an answer and what was won"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:209
+#: includes/admin/class-settings-page.php:221
 msgid "Reminder"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:215
+#: includes/admin/class-settings-page.php:227
 msgid ""
 "Remind me when a promising enquiry – urgent, an order, with a budget or from"
 " a customer who bought before – has waited 30 minutes for an answer"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:218
+#: includes/admin/class-settings-page.php:230
 #: includes/admin/class-setup-page.php:844
 msgid "Bot token"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:219
+#: includes/admin/class-settings-page.php:231
 #: includes/admin/class-setup-page.php:850
 msgid "Chat ID"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:221 includes/class-events.php:26
+#: includes/admin/class-settings-page.php:233 includes/class-events.php:26
 msgid "Emails"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:222
+#: includes/admin/class-settings-page.php:234
 msgid "Sender"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:223
+#: includes/admin/class-settings-page.php:235
 msgid "Look"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:224
+#: includes/admin/class-settings-page.php:236
 msgid "Emails for you"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:226
+#: includes/admin/class-settings-page.php:238
 msgid "Away"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:227
+#: includes/admin/class-settings-page.php:239
 msgid "Holiday"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:229
+#: includes/admin/class-settings-page.php:241
 msgid "Webhook"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:230
+#: includes/admin/class-settings-page.php:242
 msgid "Endpoint URL"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:231
+#: includes/admin/class-settings-page.php:243
 msgid "Signing secret"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:233
+#: includes/admin/class-settings-page.php:245
 msgid "Weekly summary"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:242
+#: includes/admin/class-settings-page.php:254
 msgid "Send a summary of leads, deals and contact clicks every Monday morning"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:245
+#: includes/admin/class-settings-page.php:257
 msgid "Now"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:248
+#: includes/admin/class-settings-page.php:260
 msgid "Replies"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:250
+#: includes/admin/class-settings-page.php:262
 msgid "Privacy"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:251
+#: includes/admin/class-settings-page.php:263
 msgid "Delete leads after"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:252
+#: includes/admin/class-settings-page.php:264
 msgid "Website icons"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:255
+#: includes/admin/class-settings-page.php:267
 msgid "Uninstall"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:261
+#: includes/admin/class-settings-page.php:273
 msgid "Delete all leads and settings when the plugin is deleted"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:273
+#: includes/admin/class-settings-page.php:285
 msgid "Leads and sales"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:274
+#: includes/admin/class-settings-page.php:286
 msgid "Answers"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:275
+#: includes/admin/class-settings-page.php:287
 #: includes/admin/class-setup-page.php:80
 msgid "Notifications"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:276
+#: includes/admin/class-settings-page.php:288
 msgid "Team, spam and privacy"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:346
+#: includes/admin/class-settings-page.php:358
 msgid ""
 "How Dealroot records where visitors come from, which forms it saves and who "
 "hears about new leads."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:355
+#: includes/admin/class-settings-page.php:367
 msgid "Sections"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:391
+#: includes/admin/class-settings-page.php:403
 msgid "Save changes"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:445
+#: includes/admin/class-settings-page.php:457
 msgid "Summary sent."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:447
+#: includes/admin/class-settings-page.php:459
 msgid "The summary could not be sent. Check that your site can send email."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:453
+#: includes/admin/class-settings-page.php:465
 msgid "Test lead sent to the webhook."
 msgstr ""
 
 #. translators: %s: error message.
-#: includes/admin/class-settings-page.php:460
+#: includes/admin/class-settings-page.php:472
 #, php-format
 msgid "The webhook could not be delivered: %s"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:466
+#: includes/admin/class-settings-page.php:478
 msgid "Test message sent. Check your Telegram chat."
 msgstr ""
 
 #. translators: %s: error message from Telegram.
-#: includes/admin/class-settings-page.php:473
+#: includes/admin/class-settings-page.php:485
 #, php-format
 msgid "Telegram returned an error: %s"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:481
+#: includes/admin/class-settings-page.php:493
 msgid ""
 "Dealroot stores the first and the most recent way each visitor reached your "
 "site in a first-party cookie. Nothing is sent to external servers."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:488
+#: includes/admin/class-settings-page.php:500
 msgid ""
 "Create a bot with @BotFather, add it to a chat or group, then paste the "
 "token and the chat ID here. @userinfobot shows your personal chat ID."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:489
+#: includes/admin/class-settings-page.php:501
 msgid ""
 "With the AI assistant on, the bot also works for you: tell it about a call "
 "in a voice message and it becomes a lead, linked to the click on your phone "
@@ -3846,11 +3857,11 @@ msgid ""
 "it becomes a lead. Send /help to the bot for examples."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:517
+#: includes/admin/class-settings-page.php:529
 msgid "Show the city of each visit and lead, not only the country"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:520
+#: includes/admin/class-settings-page.php:532
 msgid ""
 "The country comes from the time zone of the visitor’s browser or from your "
 "CDN. For cities, your server downloads the free DB-IP Lite database once a "
@@ -3858,34 +3869,34 @@ msgid ""
 "addresses are not sent anywhere and not stored, only the city and country."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:520
+#: includes/admin/class-settings-page.php:532
 msgid "IP Geolocation by DB-IP"
 msgstr ""
 
 #. translators: 1: month of the database, 2: file size
-#: includes/admin/class-settings-page.php:529
+#: includes/admin/class-settings-page.php:541
 #, php-format
 msgid "Database of %1$s ready (%2$s)."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:538
+#: includes/admin/class-settings-page.php:550
 msgid ""
 "The database is being downloaded in the background. Cities appear for visits"
 " from then on."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:549
+#: includes/admin/class-settings-page.php:561
 msgid "Download now"
 msgstr ""
 
 #. translators: 1: city and country, 2: shortened IP address
-#: includes/admin/class-settings-page.php:567
+#: includes/admin/class-settings-page.php:579
 #, php-format
 msgid "Test: your own visit is found in %1$s (address %2$s)."
 msgstr ""
 
 #. translators: %s: shortened IP address
-#: includes/admin/class-settings-page.php:570
+#: includes/admin/class-settings-page.php:582
 #, php-format
 msgid ""
 "Test: your server only sees the address %s of a private network, not the one"
@@ -3894,32 +3905,32 @@ msgid ""
 msgstr ""
 
 #. translators: %s: shortened IP address
-#: includes/admin/class-settings-page.php:573
+#: includes/admin/class-settings-page.php:585
 #, php-format
 msgid ""
 "Test: the database has no city for your address %s. Mobile networks and some"
 " providers are only known by country."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:581
+#: includes/admin/class-settings-page.php:593
 msgid "not known"
 msgstr ""
 
 #. translators: 1: city and country, 2: kilometres
-#: includes/admin/class-settings-page.php:585
+#: includes/admin/class-settings-page.php:597
 #, php-format
 msgid "%1$s, within about %2$s km"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:593
+#: includes/admin/class-settings-page.php:605
 msgid "used"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:608
+#: includes/admin/class-settings-page.php:620
 msgid "More exact cities with MaxMind (optional)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:610
+#: includes/admin/class-settings-page.php:622
 msgid ""
 "The place of an internet connection is often off: a provider may route a "
 "whole region through one town, a phone through a city far away. MaxMind "
@@ -3928,43 +3939,43 @@ msgid ""
 "week and asks it first."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:611
+#: includes/admin/class-settings-page.php:623
 msgid "Create a free MaxMind account"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:615
+#: includes/admin/class-settings-page.php:627
 msgid "Account ID"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:619
+#: includes/admin/class-settings-page.php:631
 msgid "License key"
 msgstr ""
 
 #. translators: %s: date
-#: includes/admin/class-settings-page.php:627
+#: includes/admin/class-settings-page.php:639
 #, php-format
 msgid "MaxMind database of %s ready. It is asked first."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:633
+#: includes/admin/class-settings-page.php:645
 msgid "The MaxMind database is being downloaded in the background."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:640
+#: includes/admin/class-settings-page.php:652
 msgid ""
 "This product includes GeoLite2 data created by MaxMind, available from "
 "https://www.maxmind.com."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:652
+#: includes/admin/class-settings-page.php:664
 msgid "failed"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:652
+#: includes/admin/class-settings-page.php:664
 msgid "coming"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:655
+#: includes/admin/class-settings-page.php:667
 msgid ""
 "Leads and orders that give a postcode or a town are placed there instead, "
 "which is exact to the town. For this, your server downloads the free "
@@ -3972,94 +3983,94 @@ msgid ""
 msgstr ""
 
 #. translators: %s: list of countries
-#: includes/admin/class-settings-page.php:659
+#: includes/admin/class-settings-page.php:671
 #, php-format
 msgid "Postcode lists: %s."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:671
+#: includes/admin/class-settings-page.php:683
 msgid ""
 "Show the icons of search engines, social networks and other websites in the "
 "reports"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:673
+#: includes/admin/class-settings-page.php:685
 msgid ""
 "Your server loads each icon once from the website itself and keeps it for a "
 "month. Nothing about you, your site or your visitors is sent."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:684
-#: includes/admin/class-settings-page.php:1069
+#: includes/admin/class-settings-page.php:696
+#: includes/admin/class-settings-page.php:1081
 msgid "days"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:685
+#: includes/admin/class-settings-page.php:697
 msgid "Google Ads accepts offline conversions for clicks up to 90 days old."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:695
+#: includes/admin/class-settings-page.php:707
 msgid "Track without waiting for consent"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:696
+#: includes/admin/class-settings-page.php:708
 msgid ""
-"Wait for marketing consent via the WP Consent API (Complianz, CookieYes, "
-"Cookiebot and others)"
+"Wait for marketing consent from my cookie banner: Google Consent Mode v2, "
+"Cookiebot, CookieYes, Complianz, or any banner with the WP Consent API"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:697
+#: includes/admin/class-settings-page.php:709
 msgid "Wait until my consent tool calls dealroot.grantConsent()"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:710
+#: includes/admin/class-settings-page.php:722
 msgid ""
 "In the EU, campaign tracking usually requires prior consent. Ask your legal "
 "advisor which option fits your site."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:721
+#: includes/admin/class-settings-page.php:733
 msgid "Three-letter code such as EUR, USD, GBP, PLN or UAH."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:735
+#: includes/admin/class-settings-page.php:747
 msgid ""
 "Open Goals → Conversions in Google Ads and click “New conversion action”."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:736
+#: includes/admin/class-settings-page.php:748
 msgid ""
 "Choose Import, then “Other data sources or CRMs” and “Track conversions from"
 " clicks”."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:737
+#: includes/admin/class-settings-page.php:749
 msgid ""
 "Paste the name below, choose the category “Purchase” and “Use different "
 "values for each conversion”."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:738
+#: includes/admin/class-settings-page.php:750
 msgid ""
 "Set it as a secondary action. Your existing conversions and bidding stay as "
 "they are; you can make it primary later."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:746
+#: includes/admin/class-settings-page.php:758
 msgid ""
 "Open Conversions → Conversion goals in Microsoft Advertising and create a "
 "new goal."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:747
+#: includes/admin/class-settings-page.php:759
 msgid "Choose the category “Purchase” and the type “Offline conversions”."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:748
+#: includes/admin/class-settings-page.php:760
 msgid "Paste the name below and choose “Conversion values may vary”."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:754
+#: includes/admin/class-settings-page.php:766
 msgid ""
 "Your existing conversions, for example form submissions counted by the "
 "Google tag, cannot receive uploaded sales. Won deals need one extra "
@@ -4067,86 +4078,86 @@ msgid ""
 "Export on the Leads screen and upload it there."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:767
+#: includes/admin/class-settings-page.php:779
 msgid "Name of the conversion"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:770
+#: includes/admin/class-settings-page.php:782
 msgid "Copy"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:773
+#: includes/admin/class-settings-page.php:785
 msgid ""
 "Keep this name unless you already have an import conversion you want to use;"
 " then enter its exact name."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:775
+#: includes/admin/class-settings-page.php:787
 msgid "Download won deals"
 msgstr ""
 
 #. translators: %s: Google Ads or Microsoft Advertising
-#: includes/admin/class-settings-page.php:776
+#: includes/admin/class-settings-page.php:788
 #, php-format
 msgid "Open %s"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:778
+#: includes/admin/class-settings-page.php:790
 msgid ""
 "The file holds the won deals of the last 90 days that came from an ad click."
 " Upload it again whenever new deals are won; the ad platform recognises "
 "deals it already has."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:784
+#: includes/admin/class-settings-page.php:796
 msgid ""
 "Dealroot Pro sends won deals to Google Ads, Microsoft Advertising and Meta "
 "by itself, without files."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:784
+#: includes/admin/class-settings-page.php:796
 msgid "About Dealroot Pro"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:814
+#: includes/admin/class-settings-page.php:826
 #: includes/admin/class-setup-page.php:853
 msgid "Send test message"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:815
+#: includes/admin/class-settings-page.php:827
 msgid "Send this week now"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:829
+#: includes/admin/class-settings-page.php:841
 msgid "Dealroot writes to you and your team in"
 msgstr ""
 
 #. translators: %s: language, e.g. German
-#: includes/admin/class-settings-page.php:832
+#: includes/admin/class-settings-page.php:844
 #, php-format
 msgid "The language of the owner's profile (%s)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:838
+#: includes/admin/class-settings-page.php:850
 msgid ""
 "Summaries, topics, the week in short, advice, alerts and reports. The "
 "screens of Dealroot follow the language of each user's profile."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:839
+#: includes/admin/class-settings-page.php:851
 msgid ""
 "Customers are always answered in the language of their enquiry, otherwise in"
 " the language of the site: replies, drafts, confirmations and offers."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:853
+#: includes/admin/class-settings-page.php:865
 msgid ""
 "Let the AI assistant read each enquiry: a summary in one sentence, its "
 "topics, whether it is urgent or spam, and a first draft of your answer on "
 "request"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:856
+#: includes/admin/class-settings-page.php:868
 msgid ""
 "Works right away, without an account or key. The text of the enquiry goes to"
 " the AI service of Dealroot in the EU, without email addresses and phone "
@@ -4156,17 +4167,17 @@ msgid ""
 "answering."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:862
+#: includes/admin/class-settings-page.php:874
 msgid ""
 "Move enquiries the assistant sees as spam to Spam, without a notification"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:869
+#: includes/admin/class-settings-page.php:881
 msgid "Confirm each new enquiry by email within a minute"
 msgstr ""
 
 #. translators: %s: email address
-#: includes/admin/class-settings-page.php:875
+#: includes/admin/class-settings-page.php:887
 #, php-format
 msgid ""
 "The person gets a short personal email: thanks, what they asked for, and up "
@@ -4174,12 +4185,12 @@ msgid ""
 "date or the address. Nothing is promised in your name. Replies go to %s."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:884
+#: includes/admin/class-settings-page.php:896
 msgid "Write drafts in my style, learned from the answers I send"
 msgstr ""
 
 #. translators: %s: number of answers
-#: includes/admin/class-settings-page.php:892
+#: includes/admin/class-settings-page.php:904
 #, php-format
 msgid ""
 "Learned from %s answer you sent through Dealroot, also after you changed a "
@@ -4192,18 +4203,18 @@ msgid_plural ""
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-settings-page.php:893
+#: includes/admin/class-settings-page.php:905
 msgid ""
 "Each answer you send from a lead or from Telegram teaches the drafts how you"
 " greet, close and write. Kept on your site only, without names, email "
 "addresses and phone numbers."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:900
+#: includes/admin/class-settings-page.php:912
 msgid "Forget the answers learned so far"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:904
+#: includes/admin/class-settings-page.php:916
 msgid ""
 "With Telegram alerts, each message about a new lead gets a button: the "
 "assistant writes the answer, and you send it to the person from Telegram, or"
@@ -4212,7 +4223,7 @@ msgstr ""
 
 #. translators: 1: summaries used, 2: summaries allowed, 3: drafts used, 4:
 #. drafts allowed, 5: date
-#: includes/admin/class-settings-page.php:921
+#: includes/admin/class-settings-page.php:933
 #, php-format
 msgid ""
 "This month: %1$s of %2$s summaries and %3$s of %4$s drafts used. Renewed on "
@@ -4220,13 +4231,13 @@ msgid ""
 msgstr ""
 
 #. translators: 1: voice messages used, 2: voice messages allowed
-#: includes/admin/class-settings-page.php:929
+#: includes/admin/class-settings-page.php:941
 #, php-format
 msgid "Voice messages: %1$s of %2$s."
 msgstr ""
 
 #. translators: %s: date
-#: includes/admin/class-settings-page.php:942
+#: includes/admin/class-settings-page.php:954
 #, php-format
 msgid ""
 "The fast answers of this month are used up. Until %s a slower model on the "
@@ -4234,30 +4245,30 @@ msgid ""
 " longer."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:961
+#: includes/admin/class-settings-page.php:973
 msgid "Your own AI model"
 msgstr ""
 
 #. translators: 1: provider, 2: model
-#: includes/admin/class-settings-page.php:968
+#: includes/admin/class-settings-page.php:980
 #, php-format
 msgid ""
 "The assistant answers with your %1$s key, model %2$s. You pay %1$s directly;"
 " there is no allowance."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:975
+#: includes/admin/class-settings-page.php:987
 msgid "Use the Dealroot model again"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:977
+#: includes/admin/class-settings-page.php:989
 msgid ""
 "With Dealroot Pro you can use your own key of OpenAI, Google Gemini, "
 "Anthropic Claude or Mistral: the assistant answers with the model you "
 "choose, you pay the provider directly, and there is no monthly allowance."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:979
+#: includes/admin/class-settings-page.php:991
 msgid ""
 "Use your own key of OpenAI, Google Gemini, Anthropic Claude or Mistral: the "
 "assistant answers with the model you choose, you pay the provider directly, "
@@ -4265,30 +4276,30 @@ msgid ""
 "encrypted on the server of Dealroot, not on your site."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:981
+#: includes/admin/class-settings-page.php:993
 msgid "Provider"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:989
+#: includes/admin/class-settings-page.php:1001
 msgid "Model"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:993
+#: includes/admin/class-settings-page.php:1005
 msgid "API key"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:996
+#: includes/admin/class-settings-page.php:1008
 msgid ""
 "This provider processes the enquiries, without email addresses and phone "
 "numbers, in the USA. Conclude a data processing agreement with it and name "
 "it in your privacy policy."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:997
+#: includes/admin/class-settings-page.php:1009
 msgid "Check and use this key"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1007
+#: includes/admin/class-settings-page.php:1019
 msgid ""
 "Answers you send from a lead with one click, by email or WhatsApp. The name "
 "of the person and the form are filled in, and a new lead is marked as "
@@ -4296,111 +4307,111 @@ msgid ""
 msgstr ""
 
 #. translators: %s: number of the reply
-#: includes/admin/class-settings-page.php:1031
+#: includes/admin/class-settings-page.php:1043
 #, php-format
 msgid "Reply %s"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1043
+#: includes/admin/class-settings-page.php:1055
 msgid "Text"
 msgstr ""
 
 #. translators: %s: list of placeholders such as {first_name}
-#: includes/admin/class-settings-page.php:1058
+#: includes/admin/class-settings-page.php:1070
 #, php-format
 msgid "Placeholders: %s. Leave the text empty to remove a reply."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1070
+#: includes/admin/class-settings-page.php:1082
 msgid "0 keeps leads until you delete them."
 msgstr ""
 
 #. translators: %s: list of form plugins
-#: includes/admin/class-settings-page.php:1083
+#: includes/admin/class-settings-page.php:1095
 #, php-format
 msgid "Captured automatically: %s."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1085
+#: includes/admin/class-settings-page.php:1097
 msgid ""
 "To see every form on your site, including forms built without a form plugin "
 "and forms embedded from other services, and to choose which ones count as "
 "leads, scan your site on the Forms screen."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1085
+#: includes/admin/class-settings-page.php:1097
 #: includes/admin/class-setup-page.php:676
 msgid "Open the Forms screen"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1096
+#: includes/admin/class-settings-page.php:1108
 msgid ""
 "For developers: CSS selectors of further forms to capture, separated by "
 "commas. To add one form, use \"Add a form by hand\" on the Forms screen "
 "instead, where it is listed with the others."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1114
+#: includes/admin/class-settings-page.php:1126
 msgid "Keep numbers as entered"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1125
+#: includes/admin/class-settings-page.php:1137
 msgid ""
 "Numbers entered without a country code are treated as numbers from this "
 "country, so you can call or message them on WhatsApp in one click."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1132
+#: includes/admin/class-settings-page.php:1144
 msgid ""
 "Send every new lead and every status change as JSON to Make, Zapier, n8n or "
 "your own system. From there you can forward leads to WhatsApp, Slack, "
 "Microsoft Teams, Google Sheets or any CRM."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1147
+#: includes/admin/class-settings-page.php:1159
 msgid "Send test lead"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1159
+#: includes/admin/class-settings-page.php:1171
 msgid ""
 "Optional. When set, each request carries an X-Dealroot-Signature header with"
 " an HMAC-SHA256 of the body."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1172
+#: includes/admin/class-settings-page.php:1184
 msgid ""
 "The weekly summary, the alarm about broken forms and other emails for you. "
 "Separate several addresses with commas; empty means the email address of the"
 " site admin."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1179
+#: includes/admin/class-settings-page.php:1191
 msgid "Email me each new enquiry"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1180
+#: includes/admin/class-settings-page.php:1192
 msgid ""
 "With what the AI assistant read, where the person came from and buttons to "
 "answer. Your form plugin usually sends its own email too; you can turn that "
 "one off then."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1189
+#: includes/admin/class-settings-page.php:1201
 msgid "Send summary now"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1196
+#: includes/admin/class-settings-page.php:1208
 msgid ""
 "The emails to the people who write to you – confirmations, answers, offers –"
 " and the emails for you."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1212
+#: includes/admin/class-settings-page.php:1224
 msgid "Address"
 msgstr ""
 
 #. translators: %s: domain of the site
-#: includes/admin/class-settings-page.php:1219
+#: includes/admin/class-settings-page.php:1231
 #, php-format
 msgid ""
 "This address is not on %s, so it is not used: Gmail and Outlook would treat "
@@ -4409,7 +4420,7 @@ msgid ""
 msgstr ""
 
 #. translators: %s: domain of the site
-#: includes/admin/class-settings-page.php:1226
+#: includes/admin/class-settings-page.php:1238
 #, php-format
 msgid ""
 "An address on %s. Empty means the address of WordPress. For emails that "
@@ -4417,73 +4428,73 @@ msgid ""
 "provider."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1230
+#: includes/admin/class-settings-page.php:1242
 msgid "Replies go to"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1233
+#: includes/admin/class-settings-page.php:1245
 msgid ""
 "When a customer clicks Reply, the answer goes here – any address you read, "
 "also Gmail."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1247
+#: includes/admin/class-settings-page.php:1259
 msgid "Send designed emails (HTML with a plain text part)"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1249
+#: includes/admin/class-settings-page.php:1261
 msgid "Logo"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1252
+#: includes/admin/class-settings-page.php:1264
 msgid ""
 "Address of an image. Empty means the logo or icon of your site, or its name."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1254
+#: includes/admin/class-settings-page.php:1266
 msgid "Color"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1258
+#: includes/admin/class-settings-page.php:1270
 msgid "Signature"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1259
+#: includes/admin/class-settings-page.php:1271
 msgid "Street 1, 30159 Hannover"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1259
+#: includes/admin/class-settings-page.php:1271
 msgid "Phone 0511 123456"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1261
+#: includes/admin/class-settings-page.php:1273
 msgid ""
 "Below every email to customers: name, address, phone. Your website is added "
 "by itself."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1263
+#: includes/admin/class-settings-page.php:1275
 msgid "Send me a test email"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1265
+#: includes/admin/class-settings-page.php:1277
 msgid "Sent. Look in your inbox."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1267 includes/class-inbox.php:319
+#: includes/admin/class-settings-page.php:1279 includes/class-inbox.php:319
 #: includes/class-messages.php:396 includes/class-telegram-bot.php:554
 msgid "The email could not be sent. Check the email settings of your site."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1272
+#: includes/admin/class-settings-page.php:1284
 msgid "Preview of an email to a customer"
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1273
+#: includes/admin/class-settings-page.php:1285
 msgid "Preview with the saved settings."
 msgstr ""
 
-#: includes/admin/class-settings-page.php:1284
+#: includes/admin/class-settings-page.php:1296
 msgid ""
 "Put these tags into the notification email of any form to see where the lead"
 " came from. They work with every form plugin."
@@ -4806,125 +4817,125 @@ msgstr ""
 msgid "Separate several addresses with commas."
 msgstr ""
 
-#: includes/admin/class-setup-page.php:889
+#: includes/admin/class-setup-page.php:888
 msgid "Do not wait for consent"
 msgstr ""
 
-#: includes/admin/class-setup-page.php:890
+#: includes/admin/class-setup-page.php:889
 msgid ""
 "For sites without visitors from the EU or the UK, or when your legal advisor"
 " says the tracking needs no consent."
 msgstr ""
 
-#: includes/admin/class-setup-page.php:893
+#: includes/admin/class-setup-page.php:892
 msgid "Wait for my cookie banner"
 msgstr ""
 
-#: includes/admin/class-setup-page.php:894
+#: includes/admin/class-setup-page.php:893
 msgid ""
-"Dealroot starts once the visitor accepts marketing cookies in a banner that "
-"works with the WP Consent API, such as Complianz, CookieYes, Cookiebot or "
-"Real Cookie Banner."
+"Dealroot starts once the visitor accepts marketing cookies: in Cookiebot, "
+"CookieYes or Complianz, in a banner with the WP Consent API such as Real "
+"Cookie Banner, or in any banner that sets Google Consent Mode v2."
 msgstr ""
 
-#: includes/admin/class-setup-page.php:897
+#: includes/admin/class-setup-page.php:896
 msgid "My banner starts Dealroot itself"
 msgstr ""
 
-#: includes/admin/class-setup-page.php:898
+#: includes/admin/class-setup-page.php:897
 msgid ""
 "For other banners: Dealroot waits until the banner runs "
 "dealroot.grantConsent() after the visitor agrees."
 msgstr ""
 
-#: includes/admin/class-setup-page.php:903
+#: includes/admin/class-setup-page.php:902
 msgid ""
 "In the EU, remembering how a visitor arrived usually needs their consent. "
 "Until it is given, Dealroot still saves enquiries, without the source."
 msgstr ""
 
 #. translators: %s: names of cookie banner plugins
-#: includes/admin/class-setup-page.php:909
+#: includes/admin/class-setup-page.php:908
 #, php-format
 msgid "Found on your site: %s."
 msgstr ""
 
-#: includes/admin/class-setup-page.php:922
+#: includes/admin/class-setup-page.php:921
 msgid "Fits your site"
 msgstr ""
 
-#: includes/admin/class-setup-page.php:933
+#: includes/admin/class-setup-page.php:932
 msgid ""
 "Your banner talks to other plugins through the free WP Consent API plugin. "
 "Install it as well, or Dealroot keeps waiting."
 msgstr ""
 
-#: includes/admin/class-setup-page.php:934
+#: includes/admin/class-setup-page.php:933
 msgid "Install WP Consent API"
 msgstr ""
 
-#: includes/admin/class-setup-page.php:938
+#: includes/admin/class-setup-page.php:937
 msgid ""
 "This is not legal advice. Ask your legal advisor which option fits your "
 "site."
 msgstr ""
 
 #. translators: %s: number of forms
-#: includes/admin/class-setup-page.php:953
+#: includes/admin/class-setup-page.php:952
 #, php-format
 msgid "%s form is saved as leads."
 msgid_plural "%s forms are saved as leads."
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/admin/class-setup-page.php:954
+#: includes/admin/class-setup-page.php:953
 msgid "Forms are saved as soon as a visitor sends one."
 msgstr ""
 
-#: includes/admin/class-setup-page.php:958
+#: includes/admin/class-setup-page.php:957
 msgid "The test enquiry arrived."
 msgstr ""
 
-#: includes/admin/class-setup-page.php:958
+#: includes/admin/class-setup-page.php:957
 msgid "No test enquiry yet."
 msgstr ""
 
-#: includes/admin/class-setup-page.php:962
+#: includes/admin/class-setup-page.php:961
 msgid "New leads go to Telegram."
 msgstr ""
 
-#: includes/admin/class-setup-page.php:962
+#: includes/admin/class-setup-page.php:961
 msgid "No Telegram messages. New leads are on the overview."
 msgstr ""
 
-#: includes/admin/class-setup-page.php:966
+#: includes/admin/class-setup-page.php:965
 msgid "Tracking waits for cookie consent."
 msgstr ""
 
-#: includes/admin/class-setup-page.php:966
+#: includes/admin/class-setup-page.php:965
 msgid "Tracking does not wait for cookie consent."
 msgstr ""
 
-#: includes/admin/class-setup-page.php:971
+#: includes/admin/class-setup-page.php:970
 msgid "Dealroot is set up"
 msgstr ""
 
-#: includes/admin/class-setup-page.php:972
+#: includes/admin/class-setup-page.php:971
 msgid ""
 "From now on every enquiry is saved with how the visitor found you. Mark a "
 "lead as won when it becomes a customer, and the reports show which channels "
 "bring you revenue."
 msgstr ""
 
-#: includes/admin/class-setup-page.php:979
+#: includes/admin/class-setup-page.php:978
 msgid "Go through it again"
 msgstr ""
 
-#: includes/admin/class-setup-page.php:982
+#: includes/admin/class-setup-page.php:981
 msgid "Open Live"
 msgstr ""
 
-#: includes/admin/class-setup-page.php:984
+#: includes/admin/class-setup-page.php:983
 msgid "Go to the overview"
 msgstr ""
 
@@ -5632,14 +5643,15 @@ msgid "New leads are saved without information about where they came from."
 msgstr ""
 
 #: includes/class-health.php:66
-msgid "Tracking waits for a consent plugin that is not installed"
+msgid "Tracking waits for a cookie banner Dealroot does not find"
 msgstr ""
 
 #: includes/class-health.php:67
 msgid ""
-"Dealroot is set to wait for marketing consent through the WP Consent API, "
-"but no plugin provides it. Visitors are never tracked. Install a compatible "
-"consent plugin such as Complianz or CookieYes, or change the consent "
+"Dealroot is set to wait for marketing consent from your cookie banner, but "
+"no known banner plugin is active. Unless your banner sets Google Consent "
+"Mode, e.g. through Google Tag Manager, visitors are never tracked. Install a"
+" banner such as Complianz, CookieYes or Cookiebot, or change the consent "
 "setting."
 msgstr ""
 

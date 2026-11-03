@@ -878,10 +878,9 @@ class Setup_Page {
 		$current = (string) Settings::get( 'consent_mode' );
 		$advice  = '';
 
-		if ( $plugins && in_array( true, $plugins, true ) ) {
+		// Banners without the WP Consent API mostly set Google Consent Mode, which Dealroot reads too.
+		if ( $plugins ) {
 			$advice = 'wp_consent_api';
-		} elseif ( $plugins ) {
-			$advice = 'custom';
 		}
 
 		$options = array(
@@ -891,7 +890,7 @@ class Setup_Page {
 			),
 			'wp_consent_api' => array(
 				__( 'Wait for my cookie banner', 'dealroot' ),
-				__( 'Dealroot starts once the visitor accepts marketing cookies in a banner that works with the WP Consent API, such as Complianz, CookieYes, Cookiebot or Real Cookie Banner.', 'dealroot' ),
+				__( 'Dealroot starts once the visitor accepts marketing cookies: in Cookiebot, CookieYes or Complianz, in a banner with the WP Consent API such as Real Cookie Banner, or in any banner that sets Google Consent Mode v2.', 'dealroot' ),
 			),
 			'custom'         => array(
 				__( 'My banner starts Dealroot itself', 'dealroot' ),

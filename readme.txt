@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.31.4
+Stable tag: 0.32.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -29,7 +29,8 @@ When someone sends one of your forms, Dealroot stores the enquiry with how that 
 * **Telegram and webhooks** – every new lead on your phone, or in Make, Zapier, n8n or your own system.
 * **WooCommerce and other shops** – paid orders become won deals with their source.
 * **Offline conversions** – won leads exported in the format Google Ads, Microsoft Advertising and Meta import.
-* **Privacy** – first-party cookie only, optional wait for cookie consent (WP Consent API or your own banner), data retention and the WordPress personal data tools.
+* **Google Tag Manager** – optionally a generate_lead event in the dataLayer for every sent form, with source, campaign and keyword, so your own tags can use it. Works alongside GTM4WP.
+* **Privacy** – first-party cookie only, optional wait for cookie consent (Google Consent Mode v2, Cookiebot, CookieYes, Complianz, the WP Consent API or your own banner), data retention and the WordPress personal data tools.
 
 = Dealroot Pro =
 
@@ -90,7 +91,11 @@ Yes. The tracking script runs in the visitor's browser, so cached pages are trac
 
 = Is it GDPR compliant? =
 
-Dealroot stores data only in your own WordPress database and sends nothing to third parties. Campaign tracking cookies usually require consent in the EU, so enable one of the consent options under Leads → Settings. Dealroot also suggests text for your privacy policy under Settings → Privacy.
+Dealroot stores data only in your own WordPress database and sends nothing to third parties. Campaign tracking cookies usually require consent in the EU, so enable one of the consent options under Leads → Settings. Dealroot reads the marketing consent of Cookiebot, CookieYes, Complianz, every banner with the WP Consent API, and Google Consent Mode v2 set by any other banner. It also suggests text for your privacy policy under Settings → Privacy.
+
+= Do I need Google Tag Manager? =
+
+No. Dealroot works without it. If you use Google Tag Manager, e.g. with GTM4WP, turn on Leads → Settings → Tracking → Tag managers: every sent form then adds a generate_lead event to the dataLayer, with lead_source and a dealroot object holding the form, source, medium, campaign, keyword, click ID and landing page. Dealroot also reads the purchase events of your shop from the dataLayer, so orders become won deals with their source.
 
 = How do I add the lead source to my notification email? =
 
@@ -189,6 +194,11 @@ The outlines of the countries and the towns on the maps come from [Natural Earth
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 0.32.0 =
+* Google Tag Manager: a new setting adds a generate_lead event to the dataLayer when a visitor sends a form, with lead_source and the form, source, medium, campaign, keyword, click ID and landing page, so tags in Google Tag Manager can use it. Works alongside GTM4WP. The source is only added once the visitor agreed to the tracking.
+* "Wait for my cookie banner" now also reads Google Consent Mode v2 (ad_storage), Cookiebot, CookieYes and Complianz directly, not only the WP Consent API, and starts the moment the visitor accepts.
+* The setup recommends waiting for the banner for every cookie banner it finds; the health check only warns when no banner is found.
 
 = 0.31.4 =
 * A checkout form that an order wins gets the order number and the products, and its summary and topics are the products: the checkout of a shop holds the address but not the cart, so the assistant could not tell what was bought.
