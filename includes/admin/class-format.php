@@ -202,4 +202,16 @@ class Format {
 
 		return number_format_i18n( $value, abs( $value - round( $value ) ) < 0.05 ? 0 : 1 ) . '%';
 	}
+
+	/**
+	 * A count, with one decimal when it is a share, e.g. half a lead under shared credit.
+	 *
+	 * @param int|float $count Count.
+	 * @return string
+	 */
+	public static function count( $count ) {
+		$count = round( (float) $count, 1 );
+
+		return number_format_i18n( $count, floor( $count ) === $count ? 0 : 1 );
+	}
 }

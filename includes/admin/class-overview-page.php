@@ -945,6 +945,10 @@ class Overview_Page {
 						<nav class="dealroot-segmented dealroot-segmented--small" aria-label="<?php esc_attr_e( 'Attribution', 'dealroot' ); ?>">
 							<a href="<?php echo esc_url( add_query_arg( array_merge( $base, array( 'model' => 'first' ) ), admin_url( 'admin.php' ) ) ); ?>"<?php echo 'first' === $state['model'] ? ' class="is-active" aria-current="true"' : ''; ?> title="<?php esc_attr_e( 'Credit the way the visitor first found you', 'dealroot' ); ?>"><?php esc_html_e( 'How they first came', 'dealroot' ); ?></a>
 							<a href="<?php echo esc_url( add_query_arg( array_merge( $base, array( 'model' => 'last' ) ), admin_url( 'admin.php' ) ) ); ?>"<?php echo 'last' === $state['model'] ? ' class="is-active" aria-current="true"' : ''; ?> title="<?php esc_attr_e( 'Credit the visit right before the enquiry', 'dealroot' ); ?>"><?php esc_html_e( 'Just before writing', 'dealroot' ); ?></a>
+							<a href="<?php echo esc_url( add_query_arg( array_merge( $base, array( 'model' => 'shared' ) ), admin_url( 'admin.php' ) ) ); ?>"<?php echo 'shared' === $state['model'] ? ' class="is-active" aria-current="true"' : ''; ?> title="<?php esc_attr_e( 'Half of each lead to the way the visitor first came, half to the visit before writing', 'dealroot' ); ?>"><?php esc_html_e( 'Both, half each', 'dealroot' ); ?></a>
+							<?php if ( 'channel' === $state['dimension'] ) : ?>
+								<a href="<?php echo esc_url( add_query_arg( array_merge( $base, array( 'model' => 'path' ) ), admin_url( 'admin.php' ) ) ); ?>"<?php echo 'path' === $state['model'] ? ' class="is-active" aria-current="true"' : ''; ?> title="<?php esc_attr_e( 'An equal share for every visit with a campaign or from another website on the way to the enquiry', 'dealroot' ); ?>"><?php esc_html_e( 'Every visit', 'dealroot' ); ?></a>
+							<?php endif; ?>
 						</nav>
 					<?php endif; ?>
 					<a class="dealroot-button dealroot-button--small" href="<?php echo esc_url( Report_Page::url( 'all' === $state['period'] ? 'last_month' : $state['period'] ) ); ?>" target="_blank" rel="noopener"><span class="dashicons dashicons-media-document" aria-hidden="true"></span><?php esc_html_e( 'PDF report', 'dealroot' ); ?></a>
@@ -954,9 +958,12 @@ class Overview_Page {
 				<p class="dealroot-report__how">
 					<?php
 					echo esc_html(
-						'first' === $state['model']
-							? __( 'Each lead counts for the way it first found you, e.g. the ad clicked two weeks ago, also when the person came back later by typing your address.', 'dealroot' )
-							: __( 'Each lead counts for the visit right before it wrote, e.g. a typed address, also when an ad brought the person the first time.', 'dealroot' )
+						array(
+							'first'  => __( 'Each lead counts for the way it first found you, e.g. the ad clicked two weeks ago, also when the person came back later by typing your address.', 'dealroot' ),
+							'last'   => __( 'Each lead counts for the visit right before it wrote, e.g. a typed address, also when an ad brought the person the first time.', 'dealroot' ),
+							'shared' => __( 'Each lead counts half for the way it first found you and half for the visit right before it wrote, so the ad that brought someone and the search that brought them back both get credit.', 'dealroot' ),
+							'path'   => __( 'Each lead is shared equally among the channels of all its visits with a campaign or from another website, up to the last seven, e.g. a third each for an ad, a search and a newsletter. Under source and campaign, it counts half for the first and half for the last.', 'dealroot' ),
+						)[ $state['model'] ]
 					);
 					?>
 				</p>
@@ -1101,7 +1108,7 @@ class Overview_Page {
 							<?php endif; ?>
 							<td class="dealroot-breakdown__bar-col">
 								<span class="dealroot-bar<?php echo $row['leads'] ? '' : ' is-empty'; ?>" style="--dealroot-bar: <?php echo esc_attr( (string) round( $row['leads'] / $max * 100 ) ); ?>%"></span>
-								<span class="dealroot-bar__value"><?php echo esc_html( number_format_i18n( $row['leads'] ) ); ?></span>
+								<span class="dealroot-bar__value"><?php echo esc_html( Format::count( $row['leads'] ) ); ?></span>
 							</td>
 							<?php if ( $has_visits ) : ?>
 								<?php if ( $row['visits'] >= $row['leads'] && $row['visits'] > 0 ) : ?>
@@ -1111,7 +1118,7 @@ class Overview_Page {
 									<td class="num">—</td>
 								<?php endif; ?>
 							<?php endif; ?>
-							<td class="num"><?php echo esc_html( number_format_i18n( $row['won'] ) ); ?></td>
+							<td class="num"><?php echo esc_html( Format::count( $row['won'] ) ); ?></td>
 							<?php /* translators: 1: number of customers, 2: number of leads */ ?>
 							<td class="num"<?php echo $row['leads'] ? ' title="' . esc_attr( sprintf( __( '%1$s of %2$s leads became customers', 'dealroot' ), number_format_i18n( $row['won'] ), number_format_i18n( $row['leads'] ) ) ) . '"' : ''; ?>><?php echo esc_html( Format::percent( $row['won'], $row['leads'] ) ); ?></td>
 							<td class="num"><span<?php echo array_sum( $row['revenue'] ) > 0 ? ' class="dealroot-underline"' : ''; ?>><?php echo esc_html( Format::money_list( $row['revenue'] ) ); ?></span></td>

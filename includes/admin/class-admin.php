@@ -123,6 +123,7 @@ class Admin {
 		add_action( 'wp_ajax_dealroot_quick_status', array( $this, 'ajax_quick_status' ) );
 		( new Live_Page() )->register();
 		( new Setup_Page() )->register();
+		( new Review_Ask() )->register();
 		( new Ai_View() )->register();
 
 		( new Dashboard_Widget() )->register();

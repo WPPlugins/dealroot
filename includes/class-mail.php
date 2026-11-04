@@ -215,7 +215,11 @@ class Mail {
 			add_action( 'phpmailer_init', $alternative );
 		}
 
-		$sent = wp_mail( $to, $subject, $use_html ? $html : $plain, $headers, $attachments );
+		$sent = Mail_Tags::own(
+			static function () use ( $to, $subject, $use_html, $html, $plain, $headers, $attachments ) {
+				return wp_mail( $to, $subject, $use_html ? $html : $plain, $headers, $attachments );
+			}
+		);
 
 		remove_filter( 'wp_mail_from_name', $name );
 		remove_filter( 'wp_mail_from', $address );

@@ -75,9 +75,11 @@ final class Plugin {
 		( new Webhook() )->register();
 		( new Rest_Api() )->register();
 		( new Mail_Tags() )->register();
+		( new Form_Fields() )->register();
 		( new Digest() )->register();
 		( new Health() )->register();
 		( new Abilities() )->register();
+		( new Mcp() )->register();
 		( new Privacy() )->register();
 		( new Geo() )->register();
 		( new Geo_Maxmind() )->register();

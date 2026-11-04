@@ -10,6 +10,7 @@ namespace Dealroot\Admin;
 use Dealroot\Ai;
 use Dealroot\Geo;
 use Dealroot\Geo_Maxmind;
+use Dealroot\Mcp;
 use Dealroot\Phone;
 use Dealroot\Postcodes;
 use Dealroot\Replies;
@@ -115,6 +116,9 @@ class Settings_Page {
 		add_settings_section( 'ai', __( 'AI assistant', 'dealroot' ), '__return_false', $page );
 		add_settings_field( 'ai_enabled', __( 'AI assistant', 'dealroot' ), array( $this, 'field_ai' ), $page, 'ai' );
 		add_settings_field( 'team_lang', __( 'Languages', 'dealroot' ), array( $this, 'field_languages' ), $page, 'ai' );
+		if ( Mcp::available() ) {
+			add_settings_field( 'mcp', __( 'Claude, ChatGPT and other assistants', 'dealroot' ), array( $this, 'field_mcp' ), $page, 'ai' );
+		}
 
 		add_settings_section( 'forms', __( 'Forms', 'dealroot' ), array( $this, 'forms_intro' ), $page );
 		add_settings_field(
@@ -151,7 +155,7 @@ class Settings_Page {
 			)
 		);
 		add_settings_field( 'capture_selector', __( 'Other forms', 'dealroot' ), array( $this, 'field_capture_selector' ), $page, 'forms' );
-		add_settings_field( 'mail_tags', __( 'Notification emails', 'dealroot' ), array( $this, 'field_mail_tags' ), $page, 'forms' );
+		add_settings_field( 'mail_tags', __( 'Source in your forms', 'dealroot' ), array( $this, 'field_mail_tags' ), $page, 'forms' );
 		if ( class_exists( '\\WooCommerce' ) ) {
 			add_settings_field(
 				'woocommerce_orders',
@@ -708,6 +712,7 @@ class Settings_Page {
 			'none'           => __( 'Track without waiting for consent', 'dealroot' ),
 			'wp_consent_api' => __( 'Wait for marketing consent from my cookie banner: Google Consent Mode v2, Cookiebot, CookieYes, Complianz, or any banner with the WP Consent API', 'dealroot' ),
 			'custom'         => __( 'Wait until my consent tool calls dealroot.grantConsent()', 'dealroot' ),
+			'cookieless'     => __( 'No cookies at all: only the page a form is sent from counts, with its campaign parameters and the website that linked to it. No banner needed for Dealroot, but no visits, live view or path before the enquiry.', 'dealroot' ),
 		);
 
 		foreach ( $options as $value => $label ) {
@@ -720,7 +725,7 @@ class Settings_Page {
 			);
 		}
 
-		echo '<p class="description">' . esc_html__( 'In the EU, campaign tracking usually requires prior consent. Ask your legal advisor which option fits your site.', 'dealroot' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'In the EU, campaign tracking usually requires prior consent. Ask your legal advisor which option fits your site. While a visitor has not agreed, a form sent from the landing page of an ad still gets its source, without anything stored on the device.', 'dealroot' ) . '</p>';
 	}
 
 	/**
@@ -1290,10 +1295,45 @@ class Settings_Page {
 	}
 
 	/**
-	 * How to add the lead source to form emails.
+	 * How to connect an AI assistant through MCP.
+	 */
+	public function field_mcp() {
+		$url = Mcp::url();
+
+		echo '<p>' . esc_html__( 'Ask your own AI assistant about your leads, e.g. "Which campaign brought the most customers last month?". It connects to this address with the Model Context Protocol (MCP):', 'dealroot' ) . '</p>';
+		echo '<p><input type="text" class="large-text code" readonly value="' . esc_attr( $url ) . '" aria-label="' . esc_attr__( 'MCP address', 'dealroot' ) . '"></p>';
+		echo '<p class="description">' . wp_kses(
+			sprintf(
+				/* translators: %s: link to the profile screen */
+				__( 'The assistant signs in as a WordPress user with an application password, which you create under %s, and sees what that user may see. For Claude Code, for example:', 'dealroot' ),
+				'<a href="' . esc_url( admin_url( 'profile.php#application-passwords-section' ) ) . '">' . esc_html__( 'Users → Profile → Application passwords', 'dealroot' ) . '</a>'
+			),
+			array( 'a' => array( 'href' => array() ) )
+		) . '</p>';
+		echo '<p><code>' . esc_html( 'claude mcp add --transport http dealroot ' . $url . ' --header "Authorization: Basic BASE64(user:application-password)"' ) . '</code></p>';
+		echo '<p class="description">' . esc_html__( 'Other assistants take the same address and header in their connector or MCP settings. Nothing is sent anywhere until an assistant asks.', 'dealroot' ) . '</p>';
+	}
+
+	/**
+	 * Where the lead came from in the emails and fields of the forms.
 	 */
 	public function field_mail_tags() {
-		echo '<p class="dealroot-tags"><code>{dealroot_attribution}</code> <code>{dealroot_channel}</code> <code>{dealroot_source}</code> <code>{dealroot_campaign}</code></p>';
-		echo '<p class="description">' . esc_html__( 'Put these tags into the notification email of any form to see where the lead came from. They work with every form plugin.', 'dealroot' ) . '</p>';
+		$this->field_checkbox(
+			array(
+				'key'   => 'mail_source',
+				'label' => __( 'Add where the lead came from below the notification emails of your forms, without changing them. Emails to the visitor stay as they are.', 'dealroot' ),
+			)
+		);
+
+		echo '<p class="description">' . esc_html__( 'Or put a tag where you want it in the email of any form plugin:', 'dealroot' ) . '</p>';
+		echo '<p class="dealroot-tags"><code>{dealroot_attribution}</code> <code>{dealroot_channel}</code> <code>{dealroot_source}</code> <code>{dealroot_campaign}</code> <code>{dealroot_keyword}</code> <code>{dealroot_click_id}</code> <code>{dealroot_landing_page}</code></p>';
+		echo '<p class="description">' . wp_kses(
+			sprintf(
+				/* translators: %s: example field names */
+				__( 'To pass the source on to your CRM through the form plugin itself, add a hidden field named %s or after any of the tags, e.g. dealroot_channel. Dealroot fills it when the form is sent, also on cached pages. In Gravity Forms and WPForms the field label or parameter name counts.', 'dealroot' ),
+				'<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_term</code>, <code>gclid</code>'
+			),
+			array( 'code' => array() )
+		) . '</p>';
 	}
 }

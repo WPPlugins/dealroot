@@ -7243,3 +7243,18 @@ body.dealroot-screen #screen-meta-links {
 	color: var(--dr-forest);
 	font-weight: 600;
 }
+
+.dealroot-review-ask {
+	border-left: 4px solid var(--dr-forest, #0e4a37);
+}
+
+.dealroot-review-ask__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 12px;
+}
+
+.dealroot-review-ask__form {
+	margin: 0;
+}

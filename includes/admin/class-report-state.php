@@ -68,7 +68,7 @@ class Report_State {
 		$state = array(
 			'period'      => array_key_exists( $period, Reports::periods() ) || preg_match( '/^\d{4}-\d{2}-\d{2}_\d{4}-\d{2}-\d{2}$/', $period ) ? $period : 'all',
 			'dimension'   => array_key_exists( $dimension, Reports::dimensions() ) ? $dimension : 'channel',
-			'model'       => 'last' === $model ? 'last' : 'first',
+			'model'       => in_array( $model, array( 'last', 'shared', 'path' ), true ) ? $model : 'first',
 			'group_value' => $value,
 		);
 

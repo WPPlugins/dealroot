@@ -131,7 +131,7 @@ class Attribution {
 	 */
 	public static function from_request() {
 		if ( empty( $_COOKIE[ self::COOKIE ] ) ) {
-			return null;
+			return self::from_form();
 		}
 
 		// Sanitized key by key in sanitize_touch().
@@ -150,6 +150,11 @@ class Attribution {
 			'last'  => $last,
 		);
 
+		$touches = self::touches( (array) ( $data['t'] ?? array() ) );
+		if ( $touches ) {
+			$attribution['touches'] = $touches;
+		}
+
 		$journey = self::journey_from_request();
 		if ( $journey ) {
 			$attribution['journey'] = $journey;
@@ -165,6 +170,117 @@ class Attribution {
 		$zone = isset( $data['z'] ) && is_string( $data['z'] ) ? mb_substr( sanitize_text_field( $data['z'] ), 0, 60 ) : '';
 		if ( preg_match( '#^[A-Za-z]+(?:/[A-Za-z0-9_+\-]+){1,2}$#', $zone ) ) {
 			$attribution['tz'] = $zone;
+		}
+
+		return $attribution;
+	}
+
+	/**
+	 * The later visits with a campaign or from another website, as the tracker keeps them in
+	 * short: source, medium, campaign, the website before and which click ID there was.
+	 *
+	 * @param array $raw Short touches.
+	 * @return array[] Touches with the keys of a touch, e.g. utm_source and gclid.
+	 */
+	private static function touches( array $raw ) {
+		$touches = array();
+
+		foreach ( array_slice( $raw, -6 ) as $short ) {
+			if ( ! is_array( $short ) ) {
+				continue;
+			}
+
+			$touch = array(
+				'utm_source'   => mb_substr( sanitize_text_field( (string) ( $short['s'] ?? '' ) ), 0, 60 ),
+				'utm_medium'   => mb_substr( sanitize_text_field( (string) ( $short['m'] ?? '' ) ), 0, 40 ),
+				'utm_campaign' => mb_substr( sanitize_text_field( (string) ( $short['c'] ?? '' ) ), 0, 60 ),
+				'ref'          => mb_substr( sanitize_text_field( (string) ( $short['r'] ?? '' ) ), 0, 60 ),
+				'ts'           => absint( $short['ts'] ?? 0 ),
+			);
+			$click = (string) ( $short['k'] ?? '' );
+
+			// Which click ID there was is enough for the channel; its value is not kept twice.
+			if ( isset( self::CLICK_IDS[ $click ] ) || 'fbclid' === $click ) {
+				$touch[ $click ] = '1';
+			}
+
+			$touches[] = array_filter( $touch );
+		}
+
+		return $touches;
+	}
+
+	/**
+	 * Source of the page a form was sent from, for visitors without the tracking cookie: the
+	 * tracker puts it into the form as dealroot_touch, or the browser sends it with a form it
+	 * posts to the REST API.
+	 *
+	 * @var string|null
+	 */
+	private static $posted = null;
+
+	/**
+	 * What the posted source is: the page of a form, or e.g. a phone call a call tracker reports.
+	 *
+	 * @var string
+	 */
+	private static $posted_as = 'page';
+
+	/**
+	 * Takes the source of a lead that comes without the tracking cookie: the page of a form
+	 * sent through the REST API, or a call reported by a call tracker.
+	 *
+	 * @param mixed  $touch JSON of the touch.
+	 * @param string $kind  page or call.
+	 */
+	public static function posted( $touch, $kind = 'page' ) {
+		self::$posted    = is_string( $touch ) ? $touch : null;
+		self::$posted_as = 'call' === $kind ? 'call' : 'page';
+	}
+
+	/**
+	 * Where the visitor came from by the page of the form alone: one visit, no journey.
+	 *
+	 * @return array|null
+	 */
+	private static function from_form() {
+		$raw = self::$posted;
+
+		// phpcs:disable WordPress.Security.NonceVerification.Missing -- Read only; sanitized key by key in sanitize_touch().
+		if ( null === $raw && isset( $_POST['dealroot_touch'] ) && is_string( $_POST['dealroot_touch'] ) ) {
+			$raw = wp_unslash( $_POST['dealroot_touch'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		}
+
+		// Fluent Forms sends the whole form as one encoded string.
+		$encoded = null === $raw && isset( $_POST['data'] ) && is_string( $_POST['data'] ) ? wp_unslash( $_POST['data'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+
+		if ( '' !== $encoded && false !== strpos( $encoded, 'dealroot_touch' ) ) {
+			parse_str( $encoded, $data );
+			$raw = isset( $data['dealroot_touch'] ) && is_string( $data['dealroot_touch'] ) ? $data['dealroot_touch'] : null;
+		}
+		// phpcs:enable WordPress.Security.NonceVerification.Missing
+
+		if ( null === $raw || strlen( $raw ) > 2000 || ! Settings::get( 'tracking_enabled' ) ) {
+			return null;
+		}
+
+		$touch = json_decode( $raw, true );
+		$touch = is_array( $touch ) ? self::sanitize_touch( $touch ) : array();
+
+		// Only a page with campaign parameters, a click ID or another website before it says anything.
+		if ( ! array_diff( array_keys( $touch ), array( 'lp', 'ts' ) ) ) {
+			return null;
+		}
+
+		$attribution = array(
+			'first'          => $touch,
+			'last'           => $touch,
+			self::$posted_as => true,
+		);
+
+		$device = Devices::from_request();
+		if ( $device ) {
+			$attribution['device'] = $device;
 		}
 
 		return $attribution;

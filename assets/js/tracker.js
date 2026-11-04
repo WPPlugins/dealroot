@@ -140,6 +140,7 @@
 		} else if ( current.isNew || ( zone && stored.z !== zone ) ) {
 			if ( current.isNew ) {
 				stored.l = current.touch;
+				stored.t = ( stored.t || [] ).concat( [ compact( current.touch ) ] ).slice( -6 );
 			}
 			stored.z = zone;
 			writeCookie( COOKIE, stored );
@@ -151,6 +152,35 @@
 		if ( config.visits && ( newSession || current.isNew ) && ! navigator.webdriver ) {
 			send( 'visit', { touch: current.isNew ? current.touch : { lp: current.touch.lp, ts: current.touch.ts }, tz: zone } );
 		}
+	}
+
+	// A later visit with a campaign or from another website, in a few bytes: enough to know its
+	// channel, so every visit on the way to an enquiry can get its share.
+	function compact( touch ) {
+		var short = { ts: touch.ts };
+
+		if ( touch.utm_source ) {
+			short.s = trim( touch.utm_source, 60 );
+		}
+		if ( touch.utm_medium ) {
+			short.m = trim( touch.utm_medium, 40 );
+		}
+		if ( touch.utm_campaign ) {
+			short.c = trim( touch.utm_campaign, 60 );
+		}
+		if ( touch.ref ) {
+			short.r = trim( String( touch.ref ).split( '/' )[ 0 ], 60 );
+		}
+
+		Object.keys( touch ).some( function ( key ) {
+			if ( ! /^(utm_|lp$|ref$|ts$)/.test( key ) ) {
+				short.k = key;
+				return true;
+			}
+			return false;
+		} );
+
+		return short;
 	}
 
 	// Number of visits, first visit and the last pages seen, so each lead shows its path to the enquiry.
@@ -172,6 +202,8 @@
 				return bannerConsent();
 			case 'custom':
 				return true === window.dealrootConsent;
+			case 'cookieless':
+				return false;
 			default:
 				return true;
 		}
@@ -255,6 +287,39 @@
 		try {
 			document.dispatchEvent( new CustomEvent( 'dealroot:tracking' ) );
 		} catch ( e ) {}
+	}
+
+	/*
+	 * Without consent, or with the setting for no cookies, nothing is kept on the visitor's
+	 * device. The source of the page the form is on, its campaign parameters and the website
+	 * that linked to it, then goes with the form itself, in a hidden field, so a form on the
+	 * landing page of an ad still knows the ad.
+	 */
+	function pageSource( form ) {
+		if ( done || ! form || 'FORM' !== form.tagName || form.querySelector( 'input[name="dealroot_touch"]' ) ) {
+			return;
+		}
+
+		var current = currentTouch();
+
+		if ( ! current.isNew ) {
+			return;
+		}
+
+		var input = document.createElement( 'input' );
+		input.type = 'hidden';
+		input.name = 'dealroot_touch';
+		input.value = JSON.stringify( current.touch );
+		form.appendChild( input );
+	}
+
+	if ( false !== config.pageSource ) {
+		document.addEventListener( 'focusin', function ( event ) {
+			pageSource( event.target && event.target.closest ? event.target.closest( 'form' ) : null );
+		}, true );
+		document.addEventListener( 'submit', function ( event ) {
+			pageSource( event.target );
+		}, true );
 	}
 
 	/*
@@ -574,7 +639,7 @@
 		var name = field.name || '';
 		var value = ( field.value || '' ).replace( /\s+/g, ' ' ).trim();
 
-		if ( /nonce|token|captcha|honeypot|secur|hash|sign|key|referr?er|redirect|action|submit|send|lang|utm_|clid|^wp|form_?id|post_?id|page_?id|_id$|^id$/i.test( name ) ) {
+		if ( /nonce|token|captcha|honeypot|secur|hash|sign|key|referr?er|redirect|action|submit|send|lang|utm_|clid|^wp|^dealroot_|form_?id|post_?id|page_?id|_id$|^id$/i.test( name ) ) {
 			return false;
 		}
 
@@ -761,7 +826,14 @@
 			return;
 		}
 
-		send( 'submit', { form: trim( formName( form ), 191 ), fields: fields, key: submissionKey() } );
+		var data = { form: trim( formName( form ), 191 ), fields: fields, key: submissionKey() };
+		var touch = form.querySelector( 'input[name="dealroot_touch"]' );
+
+		if ( touch && ! done ) {
+			data.touch = touch.value;
+		}
+
+		send( 'submit', data );
 	}
 
 	/*

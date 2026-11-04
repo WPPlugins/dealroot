@@ -350,6 +350,8 @@ class Rest_Api {
 			return new \WP_REST_Response( array( 'ok' => false ), 200 );
 		}
 
+		Attribution::posted( $request->get_param( 'touch' ) );
+
 		if ( isset( Forms\Registry::EMBEDS[ $embed ] ) ) {
 			$lead_id = Capture::submission( $embed, mb_substr( preg_replace( '/[^A-Za-z0-9_-]/', '', (string) $request->get_param( 'id' ) ), 0, 64 ), $form, $fields );
 		} else {

@@ -2,6 +2,21 @@
 
 Every version of Dealroot, the newest first.
 
+= 0.35.1 =
+* Formidable Forms: hidden fields whose field key or label is utm_source, gclid, dealroot_channel and the like are filled when the form is sent, as with the other form plugins.
+
+= 0.35.0 =
+* Reports: a fourth model, "Every visit", shares each lead equally among the channels of all its visits with a campaign or from another website, e.g. a third each for an ad, a search and a newsletter. The tracker now keeps the last six of those visits in short.
+* Once Dealroot has followed a first enquiry to a sale, or saved ten, the overview asks a single time for a review on WordPress.org. "Later" asks again in a month; under a white label it never asks.
+
+= 0.34.0 =
+* The source in your own forms: hidden fields named utm_source, utm_medium, utm_campaign, utm_term, gclid or dealroot_channel and the like are filled when a form is sent, on the server, so the source reaches any CRM your form plugin sends to. In Gravity Forms the parameter name or label counts, in WPForms the label.
+* Where the lead came from can be added below the notification emails of all your forms, without changing them; emails to the visitor stay as they are. New tags: {dealroot_keyword}, {dealroot_click_id}, {dealroot_landing_page} and more.
+* Without consent nothing is stored on the device, but a form sent from the landing page of an ad still gets its source from that page. New option: no cookies at all.
+* MCP: Claude, ChatGPT and other AI assistants can connect to your site with an application password and answer questions about your leads, with no further plugin.
+* Reports: a third model, "Both, half each", gives half of each lead to the way the visitor first came and half to the visit before the enquiry.
+* For add-ons: the source of a lead can be passed without a cookie, e.g. for phone calls from a call tracker in Dealroot Pro 1.26.0.
+
 = 0.33.1 =
 * The menu and the bar of the Dealroot screens: Overview, Leads, Reports, Live, then the rest.
 

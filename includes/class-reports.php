@@ -254,6 +254,16 @@ class Reports {
 	public static function breakdown( $period, $dimension, $model ) {
 		global $wpdb;
 
+		// Shared credit: half to the way the visitor first came, half to the visit before writing.
+		if ( 'shared' === $model || ( 'path' === $model && 'channel' !== $dimension ) ) {
+			return self::shared( self::breakdown( $period, $dimension, 'first' ), self::breakdown( $period, $dimension, 'last' ) );
+		}
+
+		// Every visit with a campaign or from another website on the way to the enquiry, equally.
+		if ( 'path' === $model ) {
+			return self::path( $period, self::breakdown( $period, $dimension, 'first' ) );
+		}
+
 		list( $from, $to ) = self::range( $period );
 
 		$column              = self::column( $dimension, $model );
@@ -509,6 +519,152 @@ class Reports {
 		}
 
 		return $a;
+	}
+
+	/**
+	 * Channels by every visit on the way to each enquiry: a lead that came by an ad, came back
+	 * from a search and wrote after a newsletter counts a third for each. Visits, clicks and costs
+	 * stay those of the channel.
+	 *
+	 * @param string $period Period key.
+	 * @param array  $first  Breakdown by the first visit, for visits, clicks and costs.
+	 * @return array
+	 */
+	private static function path( $period, array $first ) {
+		global $wpdb;
+
+		list( $from, $to )   = self::range( $period );
+		list( $start, $end ) = self::sql_range( $from, $to );
+		$margin              = self::default_margin();
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$leads = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT channel, last_channel, attribution, status, value, currency, margin FROM %i WHERE status <> 'spam' AND created_at >= %s AND created_at < %s",
+				Installer::table(),
+				$start,
+				$end
+			)
+		);
+
+		$result = array();
+
+		foreach ( array_keys( $first ) as $key ) {
+			$result[ $key ] = array_merge(
+				self::empty_row(),
+				array(
+					'visits' => $first[ $key ]['visits'],
+					'clicks' => $first[ $key ]['clicks'],
+					'cost'   => $first[ $key ]['cost'],
+				)
+			);
+		}
+
+		foreach ( (array) $leads as $lead ) {
+			$channels = self::path_channels( $lead );
+			$share    = 1 / count( $channels );
+
+			foreach ( $channels as $channel ) {
+				if ( ! isset( $result[ $channel ] ) ) {
+					$result[ $channel ] = self::empty_row();
+				}
+
+				$row           = &$result[ $channel ];
+				$row['leads'] += $share;
+				$won           = 'won' === $lead->status;
+				$row['won']   += $won ? $share : 0;
+				$value         = $won ? (float) $lead->value * $share : 0;
+				$currency      = '' !== (string) $lead->currency ? $lead->currency : Settings::get( 'currency' );
+
+				if ( $value > 0 ) {
+					$row['revenue'][ $currency ] = round( ( $row['revenue'][ $currency ] ?? 0 ) + $value, 2 );
+
+					if ( null !== $margin ) {
+						$row['profit'][ $currency ] = round( ( $row['profit'][ $currency ] ?? 0 ) + $value * ( null !== $lead->margin ? (float) $lead->margin : $margin ), 2 );
+					}
+				}
+
+				unset( $row );
+			}
+		}
+
+		foreach ( $result as $key => $row ) {
+			$result[ $key ]['leads'] = round( $row['leads'], 2 );
+			$result[ $key ]['won']   = round( $row['won'], 2 );
+		}
+
+		uasort(
+			$result,
+			static function ( $a, $b ) {
+				return $b['leads'] <=> $a['leads'];
+			}
+		);
+
+		return $result;
+	}
+
+	/**
+	 * Channels of the visits on the way to an enquiry, from the first to the last.
+	 *
+	 * @param object $lead Lead with channel, last_channel and attribution.
+	 * @return string[]
+	 */
+	private static function path_channels( $lead ) {
+		$attribution = json_decode( (string) $lead->attribution, true );
+		$channels    = array( (string) $lead->channel );
+
+		if ( ! empty( $attribution['touches'] ) && is_array( $attribution['touches'] ) ) {
+			foreach ( $attribution['touches'] as $touch ) {
+				if ( is_array( $touch ) ) {
+					$channels[] = Attribution::channel( $touch );
+				}
+			}
+		} elseif ( '' !== (string) $lead->last_channel && isset( $attribution['last']['ts'], $attribution['first']['ts'] ) && $attribution['last']['ts'] !== $attribution['first']['ts'] ) {
+			$channels[] = (string) $lead->last_channel;
+		}
+
+		return $channels;
+	}
+
+	/**
+	 * Two breakdowns, each counted half.
+	 *
+	 * @param array $first By the first visit.
+	 * @param array $last  By the visit before the enquiry.
+	 * @return array
+	 */
+	private static function shared( array $first, array $last ) {
+		$half = static function ( $a, $b ) use ( &$half ) {
+			if ( is_array( $a ) || is_array( $b ) ) {
+				$out = array();
+
+				foreach ( array_unique( array_merge( array_keys( (array) $a ), array_keys( (array) $b ) ) ) as $key ) {
+					$out[ $key ] = $half( $a[ $key ] ?? 0, $b[ $key ] ?? 0 );
+				}
+
+				return $out;
+			}
+
+			// Words, e.g. the spellings of a source, are kept as they are.
+			if ( is_string( $a ) || is_string( $b ) ) {
+				return is_string( $a ) && '' !== $a ? $a : $b;
+			}
+
+			return round( ( (float) $a + (float) $b ) / 2, 2 );
+		};
+
+		$result = array();
+
+		foreach ( array_unique( array_merge( array_keys( $first ), array_keys( $last ) ) ) as $key ) {
+			$row = $half( $first[ $key ] ?? self::empty_row(), $last[ $key ] ?? self::empty_row() );
+
+			// Ad costs belong to the campaign, not to a model: they stay whole.
+			$row['cost'] = ( $first[ $key ]['cost'] ?? array() ) ? $first[ $key ]['cost'] : ( $last[ $key ]['cost'] ?? array() );
+
+			$result[ $key ] = $row;
+		}
+
+		return $result;
 	}
 
 	/**

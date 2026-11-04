@@ -85,9 +85,9 @@ class Abilities {
 						),
 						'model'     => array(
 							'type'        => 'string',
-							'enum'        => array( 'first', 'last' ),
+							'enum'        => array( 'first', 'last', 'shared', 'path' ),
 							'default'     => 'first',
-							'description' => 'Credit the first visit or the visit right before the enquiry.',
+							'description' => 'Credit the first visit, the visit right before the enquiry, half each, or every visit equally (path, by channel only).',
 						),
 					),
 					'additionalProperties' => false,

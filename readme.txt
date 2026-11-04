@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.33.1
+Stable tag: 0.35.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -26,11 +26,13 @@ When someone sends one of your forms, Dealroot stores the enquiry with how that 
 * **Form analytics** – how many visitors start and send each form, and at which field the others give up. Only anonymous daily totals are stored.
 * **Live view and map** – who is on your site right now, and where your visitors and leads come from.
 * **AI assistant, one switch** – every enquiry summed up, sorted and checked for spam, drafts of your answers, a confirmation within a minute, and questions about your leads in plain words. Optional, see External services.
+* **The source in your own forms** – hidden fields such as utm_source, gclid or dealroot_channel are filled when a form is sent, so the source reaches any CRM your form plugin is connected to, and it can be added below the notification emails of every form.
 * **Telegram and webhooks** – every new lead on your phone, or in Make, Zapier, n8n or your own system.
 * **WooCommerce and other shops** – paid orders become won deals with their source.
 * **Offline conversions** – won leads exported in the format Google Ads, Microsoft Advertising and Meta import.
 * **Google Tag Manager** – optionally a generate_lead event in the dataLayer for every sent form, with source, campaign and keyword, so your own tags can use it. Works alongside GTM4WP.
-* **Privacy** – first-party cookie only, optional wait for cookie consent (Google Consent Mode v2, Cookiebot, CookieYes, Complianz, the WP Consent API or your own banner), data retention and the WordPress personal data tools.
+* **Ask your AI assistant** – Claude, ChatGPT and other assistants connect over MCP and answer questions such as "Which campaign brought the most customers last month?".
+* **Privacy** – first-party cookie only, or no cookie at all, optional wait for cookie consent (Google Consent Mode v2, Cookiebot, CookieYes, Complianz, the WP Consent API or your own banner), data retention and the WordPress personal data tools.
 
 = Dealroot Pro =
 
@@ -99,7 +101,11 @@ No. Dealroot works without it. If you use Google Tag Manager, e.g. with GTM4WP, 
 
 = How do I add the lead source to my notification email? =
 
-Add `{dealroot_attribution}` to the notification email of your form. It works with every form plugin. `{dealroot_channel}`, `{dealroot_source}` and `{dealroot_campaign}` insert single values. Contact Form 7 also offers `[_dealroot_attribution]` in its mail tag list.
+Turn on Leads → Settings → Forms → Source in your forms: the channel, source, campaign and landing page are then added below the notification emails of all your forms, without changing them; emails to the visitor stay as they are. Or put `{dealroot_attribution}` where you want it in the email of any form plugin. `{dealroot_channel}`, `{dealroot_source}`, `{dealroot_campaign}`, `{dealroot_keyword}`, `{dealroot_click_id}` and `{dealroot_landing_page}` insert single values.
+
+= How do I pass the source to my CRM through my form plugin? =
+
+Add hidden fields named `utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `gclid` or after any of the tags, e.g. `dealroot_channel`. Dealroot fills them when the form is sent, on the server, so cached pages and blocked scripts do not matter. The values are then stored in the form plugin's own entries and go wherever it sends them: its CRM add-ons, Zapier or Make. In Gravity Forms the parameter name or the label counts, in WPForms the label, in Formidable Forms the field key or the label.
 
 = Does it count calls and WhatsApp messages? =
 
@@ -194,6 +200,21 @@ The outlines of the countries and the towns on the maps come from [Natural Earth
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 0.35.1 =
+* Formidable Forms: hidden fields whose field key or label is utm_source, gclid, dealroot_channel and the like are filled when the form is sent, as with the other form plugins.
+
+= 0.35.0 =
+* Reports: a fourth model, "Every visit", shares each lead equally among the channels of all its visits with a campaign or from another website, e.g. a third each for an ad, a search and a newsletter. The tracker now keeps the last six of those visits in short.
+* Once Dealroot has followed a first enquiry to a sale, or saved ten, the overview asks a single time for a review on WordPress.org. "Later" asks again in a month; under a white label it never asks.
+
+= 0.34.0 =
+* The source in your own forms: hidden fields named utm_source, utm_medium, utm_campaign, utm_term, gclid or dealroot_channel and the like are filled when a form is sent, on the server, so the source reaches any CRM your form plugin sends to. In Gravity Forms the parameter name or label counts, in WPForms the label.
+* Where the lead came from can be added below the notification emails of all your forms, without changing them; emails to the visitor stay as they are. New tags: {dealroot_keyword}, {dealroot_click_id}, {dealroot_landing_page} and more.
+* Without consent nothing is stored on the device, but a form sent from the landing page of an ad still gets its source from that page. New option: no cookies at all.
+* MCP: Claude, ChatGPT and other AI assistants can connect to your site with an application password and answer questions about your leads, with no further plugin.
+* Reports: a third model, "Both, half each", gives half of each lead to the way the visitor first came and half to the visit before the enquiry.
+* For add-ons: the source of a lead can be passed without a cookie, e.g. for phone calls from a call tracker in Dealroot Pro 1.26.0.
 
 = 0.33.1 =
 * The menu and the bar of the Dealroot screens: Overview, Leads, Reports, Live, then the rest.

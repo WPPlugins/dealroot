@@ -962,7 +962,7 @@ class Setup_Page {
 			),
 			array(
 				'none' !== Settings::get( 'consent_mode' ),
-				'none' !== Settings::get( 'consent_mode' ) ? __( 'Tracking waits for cookie consent.', 'dealroot' ) : __( 'Tracking does not wait for cookie consent.', 'dealroot' ),
+				'cookieless' === Settings::get( 'consent_mode' ) ? __( 'Dealroot uses no cookies.', 'dealroot' ) : ( 'none' !== Settings::get( 'consent_mode' ) ? __( 'Tracking waits for cookie consent.', 'dealroot' ) : __( 'Tracking does not wait for cookie consent.', 'dealroot' ) ),
 			),
 		);
 		?>
