@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Dealroot 0.35.1\n"
+"Project-Id-Version: Dealroot 0.35.2\n"
 "Report-Msgid-Bugs-To: https://dealroot.net/support/\n"
 "PO-Revision-Date: 2026-10-08 12:00+0000\n"
 "Language-Team: Russian\n"
@@ -12,8 +12,8 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2);\n"
 "X-Domain: dealroot\n"
 
-#: includes/admin/class-admin.php:149 includes/admin/class-admin.php:150
-#: includes/admin/class-admin.php:159 includes/admin/class-admin.php:362
+#: includes/admin/class-admin.php:150 includes/admin/class-admin.php:151
+#: includes/admin/class-admin.php:160 includes/admin/class-admin.php:363
 #: includes/admin/class-ai-view.php:454
 #: includes/admin/class-dashboard-widget.php:48
 #: includes/admin/class-forms-page.php:449
@@ -109,7 +109,7 @@ msgstr "Органические соцсети"
 msgid "AI assistants"
 msgstr "AI-ассистенты"
 
-#: includes/admin/class-admin.php:558 includes/admin/class-export.php:70
+#: includes/admin/class-admin.php:559 includes/admin/class-export.php:70
 #: includes/admin/class-lead-view.php:619
 #: includes/admin/class-lead-view.php:660
 #: includes/admin/class-settings-page.php:252
@@ -171,7 +171,7 @@ msgstr "Последние 7 дней"
 msgid "%s vs. previous week"
 msgstr "%s по сравнению с прошлой неделей"
 
-#: includes/admin/class-admin.php:363 includes/admin/class-ai-view.php:455
+#: includes/admin/class-admin.php:364 includes/admin/class-ai-view.php:455
 #: includes/admin/class-dashboard-widget.php:49
 #: includes/admin/class-lead-view.php:903
 #: includes/admin/class-overview-page.php:344
@@ -440,14 +440,14 @@ msgstr "URL вебхука не указан."
 msgid "The endpoint answered with HTTP %d."
 msgstr "Сервер ответил кодом HTTP %d."
 
-#: includes/admin/class-admin.php:159 includes/admin/class-ask-page.php:66
+#: includes/admin/class-admin.php:160 includes/admin/class-ask-page.php:66
 #: includes/admin/class-lead-view.php:66
 #: includes/admin/class-lead-view.php:196
 #: includes/admin/class-overview-page.php:893 includes/class-inbox.php:523
 msgid "All leads"
 msgstr "Все лиды"
 
-#: includes/admin/class-admin.php:163 includes/admin/class-forms-page.php:303
+#: includes/admin/class-admin.php:164 includes/admin/class-forms-page.php:303
 #: includes/admin/class-overview-page.php:1265
 #: includes/admin/class-report-page.php:175
 #: includes/admin/class-settings-page.php:123
@@ -455,33 +455,33 @@ msgstr "Все лиды"
 msgid "Forms"
 msgstr "Формы"
 
-#: includes/admin/class-admin.php:164
+#: includes/admin/class-admin.php:165
 msgid "Dealroot settings"
 msgstr "Настройки Dealroot"
 
-#: includes/admin/class-admin.php:164 includes/admin/class-admin.php:767
+#: includes/admin/class-admin.php:165 includes/admin/class-admin.php:768
 #: includes/admin/class-settings-page.php:361
 #: includes/admin/class-shell.php:76
 msgid "Settings"
 msgstr "Настройки"
 
-#: includes/admin/class-admin.php:388
+#: includes/admin/class-admin.php:389
 msgid "Saved"
 msgstr "Сохранено"
 
-#: includes/admin/class-admin.php:389
+#: includes/admin/class-admin.php:390
 msgid "Could not save. Please reload the page."
 msgstr "Не удалось сохранить. Перезагрузите страницу."
 
-#: includes/admin/class-admin.php:449 includes/admin/class-admin.php:475
-#: includes/admin/class-admin.php:538 includes/admin/class-leads-table.php:140
+#: includes/admin/class-admin.php:450 includes/admin/class-admin.php:476
+#: includes/admin/class-admin.php:539 includes/admin/class-leads-table.php:140
 #: includes/admin/class-onboarding.php:121 includes/class-inbox.php:352
 #: includes/class-inbox.php:376 includes/class-inbox.php:403
 #: includes/class-lost-reasons.php:114 includes/class-messages.php:369
 msgid "You are not allowed to edit leads."
 msgstr "У вас нет прав редактировать лиды."
 
-#: includes/admin/class-admin.php:557 includes/admin/class-export.php:69
+#: includes/admin/class-admin.php:558 includes/admin/class-export.php:69
 #: includes/admin/class-lead-view.php:618
 #: includes/admin/class-settings-page.php:1053
 #: includes/admin/class-settings-page.php:1226 includes/class-orders.php:404
@@ -491,7 +491,7 @@ msgstr "У вас нет прав редактировать лиды."
 msgid "Name"
 msgstr "Имя"
 
-#: includes/admin/class-admin.php:559 includes/admin/class-export.php:71
+#: includes/admin/class-admin.php:560 includes/admin/class-export.php:71
 #: includes/admin/class-lead-view.php:620 includes/class-notifier.php:196
 #: includes/class-orders.php:406 includes/class-telegram-assistant.php:562
 #: includes/forms/class-beaver-builder.php:64
@@ -500,19 +500,19 @@ msgstr "Имя"
 msgid "Phone"
 msgstr "Телефон"
 
-#: includes/admin/class-admin.php:572 includes/admin/class-lead-view.php:236
+#: includes/admin/class-admin.php:573 includes/admin/class-lead-view.php:236
 #: includes/admin/class-lead-view.php:731
 #: includes/class-telegram-assistant.php:563
 #: includes/forms/class-beaver-builder.php:66
 msgid "Message"
 msgstr "Сообщение"
 
-#: includes/admin/class-admin.php:583
+#: includes/admin/class-admin.php:584
 msgid "Added manually"
 msgstr "Добавлен вручную"
 
-#: includes/admin/class-admin.php:679 includes/admin/class-admin.php:703
-#: includes/admin/class-admin.php:732 includes/admin/class-forms-page.php:180
+#: includes/admin/class-admin.php:680 includes/admin/class-admin.php:704
+#: includes/admin/class-admin.php:733 includes/admin/class-forms-page.php:180
 #: includes/admin/class-forms-page.php:237
 #: includes/admin/class-review-ask.php:129
 #: includes/admin/class-setup-page.php:187
@@ -521,7 +521,7 @@ msgid "You are not allowed to change these settings."
 msgstr "У вас нет прав изменять эти настройки."
 
 #. translators: %s: site name.
-#: includes/admin/class-admin.php:710 includes/admin/class-setup-page.php:472
+#: includes/admin/class-admin.php:711 includes/admin/class-setup-page.php:472
 #, php-format
 msgid "Dealroot is connected to %s. New leads will appear here."
 msgstr "Dealroot подключён к %s. Новые лиды будут появляться здесь."
@@ -1030,7 +1030,7 @@ msgstr "Засчитывать способ, которым посетитель
 msgid "Credit the visit right before the enquiry"
 msgstr "Засчитывать визит непосредственно перед обращением"
 
-#: includes/admin/class-admin.php:361
+#: includes/admin/class-admin.php:362
 #: includes/admin/class-overview-page.php:417
 #: includes/admin/class-overview-page.php:1037
 #: includes/admin/class-report-page.php:345
@@ -1516,7 +1516,7 @@ msgstr ""
 msgid "Name of the conversion"
 msgstr "Название конверсии"
 
-#: includes/admin/class-admin.php:413
+#: includes/admin/class-admin.php:414
 #: includes/admin/class-settings-page.php:788
 msgid "Copied"
 msgstr "Скопировано"
@@ -1704,14 +1704,14 @@ msgstr "https://dealroot.net/docs/"
 msgid "https://dealroot.net/"
 msgstr "https://dealroot.net/"
 
-#: includes/admin/class-admin.php:158 includes/admin/class-ask-page.php:94
+#: includes/admin/class-admin.php:159 includes/admin/class-ask-page.php:94
 #: includes/admin/class-ask-page.php:101
 #: includes/admin/class-overview-page.php:59
 #: includes/admin/class-setup-page.php:530 includes/admin/class-shell.php:38
 msgid "Overview"
 msgstr "Обзор"
 
-#: includes/admin/class-admin.php:390
+#: includes/admin/class-admin.php:391
 #: includes/admin/class-settings-page.php:407
 msgid "You have changes that are not saved yet."
 msgstr "У вас есть изменения, которые ещё не сохранены."
@@ -2204,22 +2204,22 @@ msgid ""
 msgstr "Обновление списка для этой версии Dealroot: страница %1$s из %2$s…"
 
 #. translators: 1: first row shown, 2: last row shown, 3: number of rows
-#: includes/admin/class-admin.php:394
+#: includes/admin/class-admin.php:395
 #, php-format
 msgid "%1$s–%2$s of %3$s"
 msgstr "%1$s–%2$s из %3$s"
 
 #. translators: %s: page number
-#: includes/admin/class-admin.php:396
+#: includes/admin/class-admin.php:397
 #, php-format
 msgid "Page %s"
 msgstr "Страница %s"
 
-#: includes/admin/class-admin.php:397
+#: includes/admin/class-admin.php:398
 msgid "Previous page"
 msgstr "Предыдущая страница"
 
-#: includes/admin/class-admin.php:398
+#: includes/admin/class-admin.php:399
 msgid "Next page"
 msgstr "Следующая страница"
 
@@ -2618,20 +2618,20 @@ msgstr ""
 " Они определяются на нашем собственном сервере по вашему IP-адресу или "
 "часовому поясу браузера; сам IP-адрес не сохраняется и никому не передаётся."
 
-#: includes/admin/class-admin.php:364
+#: includes/admin/class-admin.php:365
 msgid "The map could not be loaded."
 msgstr "Не удалось загрузить карту."
 
-#: includes/admin/class-admin.php:367
+#: includes/admin/class-admin.php:368
 msgid "Zoom in"
 msgstr "Приблизить"
 
-#: includes/admin/class-admin.php:368
+#: includes/admin/class-admin.php:369
 msgid "Zoom out"
 msgstr "Отдалить"
 
 #. translators: %s: name of a city or country
-#: includes/admin/class-admin.php:370
+#: includes/admin/class-admin.php:371
 #, php-format
 msgid "Show the leads from %s"
 msgstr "Показать лиды из %s"
@@ -2682,7 +2682,7 @@ msgstr ""
 msgid "Turn on cities"
 msgstr "Включите города"
 
-#: includes/admin/class-admin.php:161 includes/admin/class-live-page.php:109
+#: includes/admin/class-admin.php:162 includes/admin/class-live-page.php:109
 #: includes/admin/class-setup-page.php:734 includes/admin/class-shell.php:44
 msgid "Live"
 msgstr "Онлайн"
@@ -2872,7 +2872,7 @@ msgstr ""
 "некоторые провайдеры известны только по стране."
 
 #. translators: %s: countries with their visits, e.g. "Germany (3)"
-#: includes/admin/class-admin.php:366
+#: includes/admin/class-admin.php:367
 #, php-format
 msgid "Visits without a known city, not on the map: %s"
 msgstr "Визиты без известного города, не на карте: %s"
@@ -2930,11 +2930,11 @@ msgstr "Без кампании: %s"
 msgid "No campaign"
 msgstr "Без кампании"
 
-#: includes/admin/class-admin.php:167 includes/admin/class-setup-page.php:524
+#: includes/admin/class-admin.php:168 includes/admin/class-setup-page.php:524
 msgid "Set up Dealroot"
 msgstr "Настройка Dealroot"
 
-#: includes/admin/class-admin.php:771
+#: includes/admin/class-admin.php:772
 msgid "Set up"
 msgstr "Настроить"
 
@@ -3019,7 +3019,7 @@ msgstr "Открыть лид"
 msgid "Looking for your chat…"
 msgstr "Ищем ваш чат…"
 
-#: includes/admin/class-admin.php:423 includes/admin/class-setup-page.php:276
+#: includes/admin/class-admin.php:424 includes/admin/class-setup-page.php:276
 msgid "Sending…"
 msgstr "Отправка…"
 
@@ -3027,7 +3027,7 @@ msgstr "Отправка…"
 msgid "Sent. Check Telegram."
 msgstr "Отправлено. Проверьте Telegram."
 
-#: includes/admin/class-admin.php:408 includes/admin/class-setup-page.php:278
+#: includes/admin/class-admin.php:409 includes/admin/class-setup-page.php:278
 #: includes/class-ai.php:1582 includes/class-telegram-assistant.php:387
 #: includes/class-telegram-assistant.php:451
 msgid "Something went wrong. Please reload the page and try again."
@@ -3468,7 +3468,7 @@ msgstr ""
 "Сообщений боту не найдено. Напишите любое сообщение своему боту в Telegram и"
 " попробуйте ещё раз."
 
-#: includes/admin/class-admin.php:399
+#: includes/admin/class-admin.php:400
 msgid "Marked as contacted."
 msgstr "Отмечено как «Связались»."
 
@@ -3897,11 +3897,11 @@ msgstr "Не удалось сохранить список индексов."
 msgid "Postcode"
 msgstr "Почтовый индекс"
 
-#: includes/admin/class-admin.php:406
+#: includes/admin/class-admin.php:407
 msgid "The AI assistant is writing. This can take up to a minute…"
 msgstr "ИИ-помощник пишет. Это может занять до минуты…"
 
-#: includes/admin/class-admin.php:407
+#: includes/admin/class-admin.php:408
 msgid ""
 "Draft written. Read it and change what does not fit before you send it."
 msgstr ""
@@ -4058,7 +4058,7 @@ msgstr ""
 "используется для обучения модели."
 
 #. translators: %s: number or amount
-#: includes/admin/class-admin.php:405
+#: includes/admin/class-admin.php:406
 #, php-format
 msgid "In all: %s"
 msgstr "Всего: %s"
@@ -4171,7 +4171,7 @@ msgstr "Сколько обращений было в прошлом месяц�
 msgid "How fast did we answer in the last 30 days?"
 msgstr "Как быстро мы отвечали за последние 30 дней?"
 
-#: includes/admin/class-admin.php:162 includes/admin/class-ai-view.php:666
+#: includes/admin/class-admin.php:163 includes/admin/class-ai-view.php:666
 #: includes/admin/class-ask-page.php:32
 msgid "Ask about your leads"
 msgstr "Спросите о своих лидах"
@@ -4180,7 +4180,7 @@ msgstr "Спросите о своих лидах"
 msgid "Your question"
 msgstr "Ваш вопрос"
 
-#: includes/admin/class-admin.php:162 includes/admin/class-ai-view.php:686
+#: includes/admin/class-admin.php:163 includes/admin/class-ai-view.php:686
 #: includes/admin/class-shell.php:58
 msgid "Ask"
 msgstr "Спросить"
@@ -4500,11 +4500,11 @@ msgstr ""
 "У вас клиентами стали %1$s обращений, на которые ответили в течение часа, "
 "против %2$s тех, на которые ответили позже."
 
-#: includes/admin/class-admin.php:414
+#: includes/admin/class-admin.php:415
 msgid "The AI assistant is translating…"
 msgstr "ИИ-помощник переводит…"
 
-#: includes/admin/class-admin.php:415 includes/admin/class-lead-view.php:171
+#: includes/admin/class-admin.php:416 includes/admin/class-lead-view.php:171
 msgid "Open the privacy tools"
 msgstr "Открыть инструменты конфиденциальности"
 
@@ -4818,11 +4818,11 @@ msgstr "ИИ-помощник переводит. Сейчас будет."
 msgid "Enquiry of %1$s, translated from %2$s"
 msgstr "Обращение от %1$s, перевод с языка: %2$s"
 
-#: includes/admin/class-admin.php:416
+#: includes/admin/class-admin.php:417
 msgid "The AI assistant is reading…"
 msgstr "ИИ-помощник читает…"
 
-#: includes/admin/class-admin.php:417
+#: includes/admin/class-admin.php:418
 msgid "Filled in. Check the fields before you save."
 msgstr "Заполнено. Проверьте поля перед сохранением."
 
@@ -5044,11 +5044,11 @@ msgstr "Этот файл слишком большой."
 msgid "The file could not be fetched from Telegram. Please send it again."
 msgstr "Не удалось получить файл из Telegram. Отправьте его ещё раз."
 
-#: includes/admin/class-admin.php:420
+#: includes/admin/class-admin.php:421
 msgid "Writing down what you said…"
 msgstr "Записываю, что вы сказали…"
 
-#: includes/admin/class-admin.php:421
+#: includes/admin/class-admin.php:422
 msgid ""
 "The microphone could not be used. Allow it for this site in your browser."
 msgstr ""
@@ -5066,7 +5066,7 @@ msgstr ""
 "Отсеяно как спам без ИИ-помощника: в сообщении несколько ссылок или типичные"
 " слова массовой рекламы. Если это настоящее обращение, верните статус."
 
-#: includes/admin/class-admin.php:422
+#: includes/admin/class-admin.php:423
 msgid "Checking with the provider…"
 msgstr "Проверяем у провайдера…"
 
@@ -6033,16 +6033,16 @@ msgstr ""
 "Клиентам всегда отвечают на языке их обращения, иначе на языке сайта: "
 "ответы, черновики, подтверждения и предложения."
 
-#: includes/admin/class-admin.php:424
+#: includes/admin/class-admin.php:425
 msgid "Files for the email"
 msgstr "Файлы для письма"
 
-#: includes/admin/class-admin.php:425
+#: includes/admin/class-admin.php:426
 msgid "Attach"
 msgstr "Прикрепить"
 
 #. translators: %s: name of a file
-#: includes/admin/class-admin.php:427
+#: includes/admin/class-admin.php:428
 #, php-format
 msgid "Remove %s"
 msgstr "Убрать %s"
@@ -6484,7 +6484,7 @@ msgstr ""
 "✓ Ответ для %s написан. Откройте лид, чтобы прочитать его, добавить фото или"
 " документы и отправить."
 
-#: includes/admin/class-admin.php:403
+#: includes/admin/class-admin.php:404
 msgid "One moment…"
 msgstr "Минутку…"
 
@@ -6510,11 +6510,11 @@ msgstr ""
 msgid "Nothing in this time."
 msgstr "За это время ничего."
 
-#: includes/admin/class-admin.php:418
+#: includes/admin/class-admin.php:419
 msgid "Recording. Ask your question, then click Stop."
 msgstr "Идёт запись. Задайте вопрос, затем нажмите «Стоп»."
 
-#: includes/admin/class-admin.php:419
+#: includes/admin/class-admin.php:420
 msgid "Stop"
 msgstr "Стоп"
 
@@ -6685,14 +6685,14 @@ msgstr ""
 "делённые на заявки. ROAS: выручка на каждую 1, потраченную на рекламу, напр."
 " 3× — это 3 за 1."
 
-#: includes/admin/class-admin.php:428
+#: includes/admin/class-admin.php:429
 msgid ""
 "Did you send the message on WhatsApp? Only then it goes into the "
 "conversation."
 msgstr ""
 "Вы отправили сообщение в WhatsApp? Только тогда оно попадёт в переписку."
 
-#: includes/admin/class-admin.php:429
+#: includes/admin/class-admin.php:430
 msgid ""
 "Did you send the email from your email program? Only then it goes into the "
 "conversation."
@@ -6814,7 +6814,7 @@ msgstr ""
 "отправляется. Так мы видим, сколько людей сейчас на сайте; эти данные "
 "удаляются через десять минут после вашего ухода."
 
-#: includes/admin/class-admin.php:160 includes/admin/class-reports-page.php:53
+#: includes/admin/class-admin.php:161 includes/admin/class-reports-page.php:53
 #: includes/admin/class-shell.php:64
 msgid "Reports"
 msgstr "Отчёты"
@@ -7188,7 +7188,7 @@ msgstr ""
 msgid "Open the settings"
 msgstr "Открыть настройки"
 
-#: includes/admin/class-admin.php:402
+#: includes/admin/class-admin.php:403
 msgid "Change the name and the details, then press Ask."
 msgstr "Измените имя и детали, затем нажмите «Спросить»."
 

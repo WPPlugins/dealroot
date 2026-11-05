@@ -124,6 +124,7 @@ class Admin {
 		( new Live_Page() )->register();
 		( new Setup_Page() )->register();
 		( new Review_Ask() )->register();
+		add_action( 'in_admin_header', array( $this, 'quiet_notices' ), PHP_INT_MAX );
 		( new Ai_View() )->register();
 
 		( new Dashboard_Widget() )->register();
@@ -804,5 +805,69 @@ class Admin {
 		}
 
 		return is_numeric( $raw ) ? max( 0, (float) $raw ) : null;
+	}
+
+	/**
+	 * On Dealroot's screens, only Dealroot's own notices and those of WordPress itself, not the
+	 * advertising of other plugins and themes, as WooCommerce and others do on their screens.
+	 */
+	public function quiet_notices() {
+		global $wp_filter;
+
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+
+		/**
+		 * Filters whether notices of other plugins are hidden on Dealroot's screens.
+		 *
+		 * @param bool $quiet Hide them.
+		 */
+		if ( 0 !== strpos( $page, 'dealroot' ) || ! apply_filters( 'dealroot_quiet_notices', true ) ) {
+			return;
+		}
+
+		foreach ( array( 'admin_notices', 'all_admin_notices', 'network_admin_notices', 'user_admin_notices' ) as $hook ) {
+			if ( empty( $wp_filter[ $hook ] ) || ! is_object( $wp_filter[ $hook ] ) ) {
+				continue;
+			}
+
+			foreach ( $wp_filter[ $hook ]->callbacks as $priority => $callbacks ) {
+				foreach ( $callbacks as $callback ) {
+					if ( ! self::own_notice( $callback['function'] ) ) {
+						remove_action( $hook, $callback['function'], $priority );
+					}
+				}
+			}
+		}
+	}
+
+	/**
+	 * Whether a notice comes from WordPress or a Dealroot plugin, by the file of its code.
+	 *
+	 * @param callable $callback Callback.
+	 * @return bool
+	 */
+	private static function own_notice( $callback ) {
+		try {
+			if ( is_array( $callback ) ) {
+				$code = new \ReflectionMethod( $callback[0], $callback[1] );
+			} elseif ( is_string( $callback ) && false !== strpos( $callback, '::' ) ) {
+				$code = new \ReflectionMethod( $callback );
+			} else {
+				$code = new \ReflectionFunction( $callback );
+			}
+		} catch ( \ReflectionException $e ) {
+			return true;
+		}
+
+		$file = wp_normalize_path( (string) $code->getFileName() );
+
+		foreach ( array( ABSPATH . 'wp-admin/', ABSPATH . WPINC . '/', DEALROOT_DIR, defined( 'DEALROOT_PRO_DIR' ) ? DEALROOT_PRO_DIR : '' ) as $own ) {
+			if ( '' !== $own && 0 === strpos( $file, wp_normalize_path( $own ) ) ) {
+				return true;
+			}
+		}
+
+		// The real place of Dealroot when its folder is a link, e.g. on a development site.
+		return 1 === preg_match( '#/dealroot(-pro)?/includes/#', $file );
 	}
 }

@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Dealroot 0.35.1\n"
+"Project-Id-Version: Dealroot 0.35.2\n"
 "Report-Msgid-Bugs-To: https://dealroot.net/support/\n"
 "PO-Revision-Date: 2026-10-08 12:00+0000\n"
 "Language-Team: Dutch\n"
@@ -12,8 +12,8 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Domain: dealroot\n"
 
-#: includes/admin/class-admin.php:149 includes/admin/class-admin.php:150
-#: includes/admin/class-admin.php:159 includes/admin/class-admin.php:362
+#: includes/admin/class-admin.php:150 includes/admin/class-admin.php:151
+#: includes/admin/class-admin.php:160 includes/admin/class-admin.php:363
 #: includes/admin/class-ai-view.php:454
 #: includes/admin/class-dashboard-widget.php:48
 #: includes/admin/class-forms-page.php:449
@@ -111,7 +111,7 @@ msgstr "Organisch social"
 msgid "AI assistants"
 msgstr "AI-assistenten"
 
-#: includes/admin/class-admin.php:558 includes/admin/class-export.php:70
+#: includes/admin/class-admin.php:559 includes/admin/class-export.php:70
 #: includes/admin/class-lead-view.php:619
 #: includes/admin/class-lead-view.php:660
 #: includes/admin/class-settings-page.php:252
@@ -173,7 +173,7 @@ msgstr "Laatste 7 dagen"
 msgid "%s vs. previous week"
 msgstr "%s ten opzichte van vorige week"
 
-#: includes/admin/class-admin.php:363 includes/admin/class-ai-view.php:455
+#: includes/admin/class-admin.php:364 includes/admin/class-ai-view.php:455
 #: includes/admin/class-dashboard-widget.php:49
 #: includes/admin/class-lead-view.php:903
 #: includes/admin/class-overview-page.php:344
@@ -444,14 +444,14 @@ msgstr "Er is geen webhook-URL ingesteld."
 msgid "The endpoint answered with HTTP %d."
 msgstr "Het endpoint antwoordde met HTTP %d."
 
-#: includes/admin/class-admin.php:159 includes/admin/class-ask-page.php:66
+#: includes/admin/class-admin.php:160 includes/admin/class-ask-page.php:66
 #: includes/admin/class-lead-view.php:66
 #: includes/admin/class-lead-view.php:196
 #: includes/admin/class-overview-page.php:893 includes/class-inbox.php:523
 msgid "All leads"
 msgstr "Alle leads"
 
-#: includes/admin/class-admin.php:163 includes/admin/class-forms-page.php:303
+#: includes/admin/class-admin.php:164 includes/admin/class-forms-page.php:303
 #: includes/admin/class-overview-page.php:1265
 #: includes/admin/class-report-page.php:175
 #: includes/admin/class-settings-page.php:123
@@ -459,33 +459,33 @@ msgstr "Alle leads"
 msgid "Forms"
 msgstr "Formulieren"
 
-#: includes/admin/class-admin.php:164
+#: includes/admin/class-admin.php:165
 msgid "Dealroot settings"
 msgstr "Dealroot-instellingen"
 
-#: includes/admin/class-admin.php:164 includes/admin/class-admin.php:767
+#: includes/admin/class-admin.php:165 includes/admin/class-admin.php:768
 #: includes/admin/class-settings-page.php:361
 #: includes/admin/class-shell.php:76
 msgid "Settings"
 msgstr "Instellingen"
 
-#: includes/admin/class-admin.php:388
+#: includes/admin/class-admin.php:389
 msgid "Saved"
 msgstr "Opgeslagen"
 
-#: includes/admin/class-admin.php:389
+#: includes/admin/class-admin.php:390
 msgid "Could not save. Please reload the page."
 msgstr "Kon niet opslaan. Laad de pagina opnieuw."
 
-#: includes/admin/class-admin.php:449 includes/admin/class-admin.php:475
-#: includes/admin/class-admin.php:538 includes/admin/class-leads-table.php:140
+#: includes/admin/class-admin.php:450 includes/admin/class-admin.php:476
+#: includes/admin/class-admin.php:539 includes/admin/class-leads-table.php:140
 #: includes/admin/class-onboarding.php:121 includes/class-inbox.php:352
 #: includes/class-inbox.php:376 includes/class-inbox.php:403
 #: includes/class-lost-reasons.php:114 includes/class-messages.php:369
 msgid "You are not allowed to edit leads."
 msgstr "Je hebt geen toestemming om leads te bewerken."
 
-#: includes/admin/class-admin.php:557 includes/admin/class-export.php:69
+#: includes/admin/class-admin.php:558 includes/admin/class-export.php:69
 #: includes/admin/class-lead-view.php:618
 #: includes/admin/class-settings-page.php:1053
 #: includes/admin/class-settings-page.php:1226 includes/class-orders.php:404
@@ -495,7 +495,7 @@ msgstr "Je hebt geen toestemming om leads te bewerken."
 msgid "Name"
 msgstr "Naam"
 
-#: includes/admin/class-admin.php:559 includes/admin/class-export.php:71
+#: includes/admin/class-admin.php:560 includes/admin/class-export.php:71
 #: includes/admin/class-lead-view.php:620 includes/class-notifier.php:196
 #: includes/class-orders.php:406 includes/class-telegram-assistant.php:562
 #: includes/forms/class-beaver-builder.php:64
@@ -504,19 +504,19 @@ msgstr "Naam"
 msgid "Phone"
 msgstr "Telefoon"
 
-#: includes/admin/class-admin.php:572 includes/admin/class-lead-view.php:236
+#: includes/admin/class-admin.php:573 includes/admin/class-lead-view.php:236
 #: includes/admin/class-lead-view.php:731
 #: includes/class-telegram-assistant.php:563
 #: includes/forms/class-beaver-builder.php:66
 msgid "Message"
 msgstr "Bericht"
 
-#: includes/admin/class-admin.php:583
+#: includes/admin/class-admin.php:584
 msgid "Added manually"
 msgstr "Handmatig toegevoegd"
 
-#: includes/admin/class-admin.php:679 includes/admin/class-admin.php:703
-#: includes/admin/class-admin.php:732 includes/admin/class-forms-page.php:180
+#: includes/admin/class-admin.php:680 includes/admin/class-admin.php:704
+#: includes/admin/class-admin.php:733 includes/admin/class-forms-page.php:180
 #: includes/admin/class-forms-page.php:237
 #: includes/admin/class-review-ask.php:129
 #: includes/admin/class-setup-page.php:187
@@ -525,7 +525,7 @@ msgid "You are not allowed to change these settings."
 msgstr "Je hebt geen toestemming om deze instellingen te wijzigen."
 
 #. translators: %s: site name.
-#: includes/admin/class-admin.php:710 includes/admin/class-setup-page.php:472
+#: includes/admin/class-admin.php:711 includes/admin/class-setup-page.php:472
 #, php-format
 msgid "Dealroot is connected to %s. New leads will appear here."
 msgstr "Dealroot is verbonden met %s. Nieuwe leads verschijnen hier."
@@ -1033,7 +1033,7 @@ msgstr "De manier toewijzen waarop de bezoeker je voor het eerst vond"
 msgid "Credit the visit right before the enquiry"
 msgstr "Het bezoek vlak voor de aanvraag toewijzen"
 
-#: includes/admin/class-admin.php:361
+#: includes/admin/class-admin.php:362
 #: includes/admin/class-overview-page.php:417
 #: includes/admin/class-overview-page.php:1037
 #: includes/admin/class-report-page.php:345
@@ -1521,7 +1521,7 @@ msgstr "Plak de naam hieronder en kies ‘Conversiewaarden kunnen variëren’."
 msgid "Name of the conversion"
 msgstr "Naam van de conversie"
 
-#: includes/admin/class-admin.php:413
+#: includes/admin/class-admin.php:414
 #: includes/admin/class-settings-page.php:788
 msgid "Copied"
 msgstr "Gekopieerd"
@@ -1709,14 +1709,14 @@ msgstr "https://dealroot.net/docs/"
 msgid "https://dealroot.net/"
 msgstr "https://dealroot.net/"
 
-#: includes/admin/class-admin.php:158 includes/admin/class-ask-page.php:94
+#: includes/admin/class-admin.php:159 includes/admin/class-ask-page.php:94
 #: includes/admin/class-ask-page.php:101
 #: includes/admin/class-overview-page.php:59
 #: includes/admin/class-setup-page.php:530 includes/admin/class-shell.php:38
 msgid "Overview"
 msgstr "Overzicht"
 
-#: includes/admin/class-admin.php:390
+#: includes/admin/class-admin.php:391
 #: includes/admin/class-settings-page.php:407
 msgid "You have changes that are not saved yet."
 msgstr "Je hebt wijzigingen die nog niet zijn opgeslagen."
@@ -2206,22 +2206,22 @@ msgstr ""
 "%2$s…"
 
 #. translators: 1: first row shown, 2: last row shown, 3: number of rows
-#: includes/admin/class-admin.php:394
+#: includes/admin/class-admin.php:395
 #, php-format
 msgid "%1$s–%2$s of %3$s"
 msgstr "%1$s–%2$s van %3$s"
 
 #. translators: %s: page number
-#: includes/admin/class-admin.php:396
+#: includes/admin/class-admin.php:397
 #, php-format
 msgid "Page %s"
 msgstr "Pagina %s"
 
-#: includes/admin/class-admin.php:397
+#: includes/admin/class-admin.php:398
 msgid "Previous page"
 msgstr "Vorige pagina"
 
-#: includes/admin/class-admin.php:398
+#: includes/admin/class-admin.php:399
 msgid "Next page"
 msgstr "Volgende pagina"
 
@@ -2620,20 +2620,20 @@ msgstr ""
 "Die worden op onze eigen server afgeleid uit je IP-adres of de tijdzone van "
 "je browser; je IP-adres zelf wordt niet opgeslagen en niet doorgegeven."
 
-#: includes/admin/class-admin.php:364
+#: includes/admin/class-admin.php:365
 msgid "The map could not be loaded."
 msgstr "De kaart kon niet worden geladen."
 
-#: includes/admin/class-admin.php:367
+#: includes/admin/class-admin.php:368
 msgid "Zoom in"
 msgstr "Inzoomen"
 
-#: includes/admin/class-admin.php:368
+#: includes/admin/class-admin.php:369
 msgid "Zoom out"
 msgstr "Uitzoomen"
 
 #. translators: %s: name of a city or country
-#: includes/admin/class-admin.php:370
+#: includes/admin/class-admin.php:371
 #, php-format
 msgid "Show the leads from %s"
 msgstr "Leads uit %s tonen"
@@ -2684,7 +2684,7 @@ msgstr ""
 msgid "Turn on cities"
 msgstr "Zet steden aan"
 
-#: includes/admin/class-admin.php:161 includes/admin/class-live-page.php:109
+#: includes/admin/class-admin.php:162 includes/admin/class-live-page.php:109
 #: includes/admin/class-setup-page.php:734 includes/admin/class-shell.php:44
 msgid "Live"
 msgstr "Live"
@@ -2876,7 +2876,7 @@ msgstr ""
 "sommige providers zijn alleen per land bekend."
 
 #. translators: %s: countries with their visits, e.g. "Germany (3)"
-#: includes/admin/class-admin.php:366
+#: includes/admin/class-admin.php:367
 #, php-format
 msgid "Visits without a known city, not on the map: %s"
 msgstr "Bezoeken zonder bekende stad, niet op de kaart: %s"
@@ -2935,11 +2935,11 @@ msgstr "Zonder campagne: %s"
 msgid "No campaign"
 msgstr "Zonder campagne"
 
-#: includes/admin/class-admin.php:167 includes/admin/class-setup-page.php:524
+#: includes/admin/class-admin.php:168 includes/admin/class-setup-page.php:524
 msgid "Set up Dealroot"
 msgstr "Dealroot instellen"
 
-#: includes/admin/class-admin.php:771
+#: includes/admin/class-admin.php:772
 msgid "Set up"
 msgstr "Instellen"
 
@@ -3024,7 +3024,7 @@ msgstr "Lead openen"
 msgid "Looking for your chat…"
 msgstr "Je chat wordt gezocht…"
 
-#: includes/admin/class-admin.php:423 includes/admin/class-setup-page.php:276
+#: includes/admin/class-admin.php:424 includes/admin/class-setup-page.php:276
 msgid "Sending…"
 msgstr "Bezig met versturen…"
 
@@ -3032,7 +3032,7 @@ msgstr "Bezig met versturen…"
 msgid "Sent. Check Telegram."
 msgstr "Verstuurd. Kijk in Telegram."
 
-#: includes/admin/class-admin.php:408 includes/admin/class-setup-page.php:278
+#: includes/admin/class-admin.php:409 includes/admin/class-setup-page.php:278
 #: includes/class-ai.php:1582 includes/class-telegram-assistant.php:387
 #: includes/class-telegram-assistant.php:451
 msgid "Something went wrong. Please reload the page and try again."
@@ -3472,7 +3472,7 @@ msgstr ""
 "Er is geen bericht aan de bot gevonden. Stuur je bot in Telegram een "
 "willekeurig bericht en probeer het opnieuw."
 
-#: includes/admin/class-admin.php:399
+#: includes/admin/class-admin.php:400
 msgid "Marked as contacted."
 msgstr "Gemarkeerd als gecontacteerd."
 
@@ -3893,11 +3893,11 @@ msgstr "De postcodelijst kon niet worden opgeslagen."
 msgid "Postcode"
 msgstr "Postcode"
 
-#: includes/admin/class-admin.php:406
+#: includes/admin/class-admin.php:407
 msgid "The AI assistant is writing. This can take up to a minute…"
 msgstr "De AI-assistent schrijft. Dit kan tot een minuut duren…"
 
-#: includes/admin/class-admin.php:407
+#: includes/admin/class-admin.php:408
 msgid ""
 "Draft written. Read it and change what does not fit before you send it."
 msgstr ""
@@ -4057,7 +4057,7 @@ msgstr ""
 "opgeslagen en niet gebruikt om het model te trainen."
 
 #. translators: %s: number or amount
-#: includes/admin/class-admin.php:405
+#: includes/admin/class-admin.php:406
 #, php-format
 msgid "In all: %s"
 msgstr "In totaal: %s"
@@ -4167,7 +4167,7 @@ msgstr "Hoeveel aanvragen hadden we vorige maand, per week?"
 msgid "How fast did we answer in the last 30 days?"
 msgstr "Hoe snel hebben we de laatste 30 dagen geantwoord?"
 
-#: includes/admin/class-admin.php:162 includes/admin/class-ai-view.php:666
+#: includes/admin/class-admin.php:163 includes/admin/class-ai-view.php:666
 #: includes/admin/class-ask-page.php:32
 msgid "Ask about your leads"
 msgstr "Vraag naar je leads"
@@ -4176,7 +4176,7 @@ msgstr "Vraag naar je leads"
 msgid "Your question"
 msgstr "Je vraag"
 
-#: includes/admin/class-admin.php:162 includes/admin/class-ai-view.php:686
+#: includes/admin/class-admin.php:163 includes/admin/class-ai-view.php:686
 #: includes/admin/class-shell.php:58
 msgid "Ask"
 msgstr "Vragen"
@@ -4496,11 +4496,11 @@ msgstr ""
 "Bij jou werd %1$s van de binnen een uur beantwoorde aanvragen klant, tegen "
 "%2$s van de later beantwoorde."
 
-#: includes/admin/class-admin.php:414
+#: includes/admin/class-admin.php:415
 msgid "The AI assistant is translating…"
 msgstr "De AI-assistent vertaalt…"
 
-#: includes/admin/class-admin.php:415 includes/admin/class-lead-view.php:171
+#: includes/admin/class-admin.php:416 includes/admin/class-lead-view.php:171
 msgid "Open the privacy tools"
 msgstr "Privacygereedschap openen"
 
@@ -4812,11 +4812,11 @@ msgstr "De AI-assistent vertaalt. Het komt zo."
 msgid "Enquiry of %1$s, translated from %2$s"
 msgstr "Aanvraag van %1$s, vertaald uit het %2$s"
 
-#: includes/admin/class-admin.php:416
+#: includes/admin/class-admin.php:417
 msgid "The AI assistant is reading…"
 msgstr "De AI-assistent leest…"
 
-#: includes/admin/class-admin.php:417
+#: includes/admin/class-admin.php:418
 msgid "Filled in. Check the fields before you save."
 msgstr "Ingevuld. Controleer de velden voordat je opslaat."
 
@@ -5040,11 +5040,11 @@ msgid "The file could not be fetched from Telegram. Please send it again."
 msgstr ""
 "Het bestand kon niet van Telegram worden opgehaald. Stuur het opnieuw."
 
-#: includes/admin/class-admin.php:420
+#: includes/admin/class-admin.php:421
 msgid "Writing down what you said…"
 msgstr "Ik schrijf op wat je zei…"
 
-#: includes/admin/class-admin.php:421
+#: includes/admin/class-admin.php:422
 msgid ""
 "The microphone could not be used. Allow it for this site in your browser."
 msgstr ""
@@ -5064,7 +5064,7 @@ msgstr ""
 "of de woorden van massareclame. Is het een echte aanvraag, zet de status dan"
 " terug."
 
-#: includes/admin/class-admin.php:422
+#: includes/admin/class-admin.php:423
 msgid "Checking with the provider…"
 msgstr "Controleren bij de aanbieder…"
 
@@ -6027,16 +6027,16 @@ msgstr ""
 "Klanten krijgen altijd antwoord in de taal van hun aanvraag, anders in de "
 "taal van de site: antwoorden, concepten, bevestigingen en offertes."
 
-#: includes/admin/class-admin.php:424
+#: includes/admin/class-admin.php:425
 msgid "Files for the email"
 msgstr "Bestanden voor de e-mail"
 
-#: includes/admin/class-admin.php:425
+#: includes/admin/class-admin.php:426
 msgid "Attach"
 msgstr "Bijvoegen"
 
 #. translators: %s: name of a file
-#: includes/admin/class-admin.php:427
+#: includes/admin/class-admin.php:428
 #, php-format
 msgid "Remove %s"
 msgstr "%s verwijderen"
@@ -6477,7 +6477,7 @@ msgstr ""
 "✓ Het antwoord aan %s is geschreven. Open de lead om het te lezen, foto’s of"
 " documenten toe te voegen en te versturen."
 
-#: includes/admin/class-admin.php:403
+#: includes/admin/class-admin.php:404
 msgid "One moment…"
 msgstr "Een moment…"
 
@@ -6503,11 +6503,11 @@ msgstr ""
 msgid "Nothing in this time."
 msgstr "Niets in deze periode."
 
-#: includes/admin/class-admin.php:418
+#: includes/admin/class-admin.php:419
 msgid "Recording. Ask your question, then click Stop."
 msgstr "Opname loopt. Stel je vraag en klik dan op Stoppen."
 
-#: includes/admin/class-admin.php:419
+#: includes/admin/class-admin.php:420
 msgid "Stop"
 msgstr "Stoppen"
 
@@ -6680,14 +6680,14 @@ msgstr ""
 "gedeeld door de aanvragen. ROAS: omzet voor elke 1 aan advertenties, bijv. "
 "3× is 3 terug voor 1."
 
-#: includes/admin/class-admin.php:428
+#: includes/admin/class-admin.php:429
 msgid ""
 "Did you send the message on WhatsApp? Only then it goes into the "
 "conversation."
 msgstr ""
 "Heb je het bericht in WhatsApp verstuurd? Pas dan komt het in het gesprek."
 
-#: includes/admin/class-admin.php:429
+#: includes/admin/class-admin.php:430
 msgid ""
 "Did you send the email from your email program? Only then it goes into the "
 "conversation."
@@ -6809,7 +6809,7 @@ msgstr ""
 "wordt niet verstuurd. Zo zien we hoeveel mensen er nu op de website zijn; "
 "het wordt tien minuten nadat u weggaat verwijderd."
 
-#: includes/admin/class-admin.php:160 includes/admin/class-reports-page.php:53
+#: includes/admin/class-admin.php:161 includes/admin/class-reports-page.php:53
 #: includes/admin/class-shell.php:64
 msgid "Reports"
 msgstr "Rapporten"
@@ -7185,7 +7185,7 @@ msgstr ""
 msgid "Open the settings"
 msgstr "Instellingen openen"
 
-#: includes/admin/class-admin.php:402
+#: includes/admin/class-admin.php:403
 msgid "Change the name and the details, then press Ask."
 msgstr "Pas de naam en de details aan en klik dan op Vragen."
 

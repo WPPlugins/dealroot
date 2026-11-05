@@ -2,6 +2,9 @@
 
 Every version of Dealroot, the newest first.
 
+= 0.35.2 =
+* Dealroot's screens show only Dealroot's own notices and those of WordPress, not the notices of other plugins and themes, e.g. ads for other tools.
+
 = 0.35.1 =
 * Formidable Forms: hidden fields whose field key or label is utm_source, gclid, dealroot_channel and the like are filled when the form is sent, as with the other form plugins.
 
