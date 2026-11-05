@@ -1450,7 +1450,13 @@
 		var number = order ? trim( order.number, 64 ) : '';
 		var value = order ? parseFloat( order.value ) : 0;
 
-		if ( ! number || ! ( value > 0 ) || reported( number ) ) {
+		if ( ! number || ! ( value > 0 ) ) {
+			return;
+		}
+
+		paid();
+
+		if ( reported( number ) ) {
 			return;
 		}
 
@@ -1503,6 +1509,11 @@
 
 	if ( config.endpoint && config.orders ) {
 		watchPurchases();
+	}
+
+	// The thank-you page of WooCommerce, which needs no purchase event for this.
+	if ( config.endpoint && config.stats && document.body && document.body.classList.contains( 'woocommerce-order-received' ) ) {
+		paid();
 	}
 
 	/*
@@ -1721,8 +1732,41 @@
 		clarityMark( 'dealroot_form_sent' );
 		pushLead( form );
 
-		if ( config.stats ) {
-			report( form, { sent: true } );
+		if ( ! config.stats ) {
+			return;
+		}
+
+		// A checkout is sent only when the order follows: until then it counts as left at the
+		// payment, and the order page turns it into a sent one.
+		if ( config.checkout && isCheckout( form ) ) {
+			var name = trim( formName( form ), 191 );
+			var field = trim( config.payment || 'Payment', 191 );
+
+			send( 'form', { form: name, source: formSource( form ), sent: false, field: field } );
+			try {
+				window.sessionStorage.setItem( 'dealroot_pay', JSON.stringify( { form: name, source: formSource( form ), field: field, at: Date.now() } ) );
+			} catch ( e ) {}
+			return;
+		}
+
+		report( form, { sent: true } );
+	}
+
+	function isCheckout( form ) {
+		return !! ( form.matches && form.matches( 'form.checkout, form.woocommerce-checkout, .wc-block-checkout form' ) ) || CHECKOUT.test( location.pathname + ' ' + formName( form ) );
+	}
+
+	// The order of a checkout sent on this tab: the form counts as sent after all.
+	function paid() {
+		var pending = null;
+
+		try {
+			pending = JSON.parse( window.sessionStorage.getItem( 'dealroot_pay' ) || 'null' );
+			window.sessionStorage.removeItem( 'dealroot_pay' );
+		} catch ( e ) {}
+
+		if ( pending && pending.form && Date.now() - pending.at < 86400000 ) {
+			send( 'form', { form: pending.form, source: pending.source || '', sent: true, paid: true, field: pending.field || '' } );
 		}
 	}
 

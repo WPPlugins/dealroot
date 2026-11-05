@@ -302,7 +302,8 @@ class Rest_Api {
 			sanitize_text_field( (string) $request->get_param( 'form' ) ),
 			(bool) $request->get_param( 'sent' ),
 			sanitize_text_field( (string) $request->get_param( 'field' ) ),
-			sanitize_text_field( (string) $request->get_param( 'source' ) )
+			sanitize_text_field( (string) $request->get_param( 'source' ) ),
+			(bool) $request->get_param( 'paid' )
 		);
 
 		return new \WP_REST_Response( array( 'ok' => $recorded ), $recorded ? 201 : 200 );

@@ -71,6 +71,21 @@ class Orders {
 	}
 
 	/**
+	 * When the shop first told about an order by its purchase event.
+	 */
+	const SEEN_OPTION = 'dealroot_orders_seen';
+
+	/**
+	 * Whether a sent checkout is followed by an order the tracker sees: on WooCommerce, and on a
+	 * shop whose purchase events have reached Dealroot before.
+	 *
+	 * @return bool
+	 */
+	public static function confirmed() {
+		return class_exists( '\\WooCommerce' ) || ( (bool) Settings::get( 'purchase_orders' ) && (bool) get_option( self::SEEN_OPTION ) );
+	}
+
+	/**
 	 * Whether the tracker should pass purchase events on: WooCommerce orders are saved on the
 	 * server by their own integration.
 	 *
@@ -115,6 +130,11 @@ class Orders {
 		}
 
 		set_transient( $seen, 1, 90 * DAY_IN_SECONDS );
+
+		// The shop tells about its orders, so a checkout can wait for one to count as sent.
+		if ( ! get_option( self::SEEN_OPTION ) ) {
+			update_option( self::SEEN_OPTION, time(), false );
+		}
 
 		$currency = Settings::sanitize_currency( $currency );
 		$items    = array_slice( array_filter( array_map( 'sanitize_text_field', array_map( 'strval', $items ) ), 'strlen' ), 0, 20 );

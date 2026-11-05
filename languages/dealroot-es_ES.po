@@ -1,7 +1,7 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Dealroot 0.35.2\n"
+"Project-Id-Version: Dealroot 0.35.3\n"
 "Report-Msgid-Bugs-To: https://dealroot.net/support/\n"
 "PO-Revision-Date: 2026-10-08 12:00+0000\n"
 "Language-Team: Spanish (Spain)\n"
@@ -116,7 +116,7 @@ msgstr "Asistentes de IA"
 #: includes/admin/class-lead-view.php:660
 #: includes/admin/class-settings-page.php:252
 #: includes/class-attribution.php:618 includes/class-notifier.php:195
-#: includes/class-orders.php:405 includes/class-sources.php:314
+#: includes/class-orders.php:425 includes/class-sources.php:314
 #: includes/class-sources.php:384 includes/class-telegram-assistant.php:561
 #: includes/forms/class-beaver-builder.php:63
 #: includes/forms/class-mailpoet.php:59 includes/forms/class-mc4wp.php:68
@@ -486,7 +486,7 @@ msgstr "No tienes permiso para editar contactos."
 #: includes/admin/class-admin.php:558 includes/admin/class-export.php:69
 #: includes/admin/class-lead-view.php:618
 #: includes/admin/class-settings-page.php:1053
-#: includes/admin/class-settings-page.php:1226 includes/class-orders.php:404
+#: includes/admin/class-settings-page.php:1226 includes/class-orders.php:424
 #: includes/class-telegram-assistant.php:560
 #: includes/forms/class-beaver-builder.php:62
 #: includes/forms/class-thrive.php:60
@@ -495,7 +495,7 @@ msgstr "Nombre"
 
 #: includes/admin/class-admin.php:560 includes/admin/class-export.php:71
 #: includes/admin/class-lead-view.php:620 includes/class-notifier.php:196
-#: includes/class-orders.php:406 includes/class-telegram-assistant.php:562
+#: includes/class-orders.php:426 includes/class-telegram-assistant.php:562
 #: includes/forms/class-beaver-builder.php:64
 #: includes/forms/class-mc4wp.php:71 includes/forms/class-thrive.php:66
 #: includes/forms/class-woocommerce.php:88
@@ -1672,8 +1672,8 @@ msgstr "Empresa"
 msgid "Country"
 msgstr "País"
 
-#: includes/class-orders.php:181 includes/class-orders.php:307
-#: includes/class-orders.php:376 includes/forms/class-woocommerce.php:118
+#: includes/class-orders.php:201 includes/class-orders.php:327
+#: includes/class-orders.php:396 includes/forms/class-woocommerce.php:118
 msgid "Products"
 msgstr "Productos"
 
@@ -2470,18 +2470,18 @@ msgstr ""
 "Los pedidos de WooCommerce los guarda su propia integración."
 
 #. translators: %s: order number
-#: includes/class-orders.php:122
+#: includes/class-orders.php:142
 #, php-format
 msgid "Order %s, reported by the purchase event of the shop."
 msgstr "Pedido %s, comunicado por el evento de compra de la tienda."
 
-#: includes/class-orders.php:170 includes/class-orders.php:287
-#: includes/class-orders.php:367
+#: includes/class-orders.php:190 includes/class-orders.php:307
+#: includes/class-orders.php:387
 msgid "Order number"
 msgstr "Número de pedido"
 
-#: includes/admin/class-ai-view.php:58 includes/class-orders.php:191
-#: includes/class-orders.php:317
+#: includes/admin/class-ai-view.php:58 includes/class-orders.php:211
+#: includes/class-orders.php:337
 msgid "Order"
 msgstr "Pedido"
 
@@ -5970,7 +5970,7 @@ msgstr ""
 "completó. Un buen momento para ponerse en contacto."
 
 #. translators: %s: number of earlier tries
-#: includes/class-orders.php:600
+#: includes/class-orders.php:620
 #, php-format
 msgid "Merged %s earlier try of the same checkout."
 msgid_plural "Merged %s earlier tries of the same checkout."
@@ -6420,7 +6420,7 @@ msgid "Order: %s"
 msgstr "Pedido: %s"
 
 #. translators: %s: order number
-#: includes/class-orders.php:229
+#: includes/class-orders.php:249
 #, php-format
 msgid "Order %s, paid, reported by the shop."
 msgstr "Pedido %s, pagado, comunicado por la tienda."
@@ -7475,7 +7475,7 @@ msgstr ""
 msgid "No sign-up is in progress."
 msgstr "No hay ningún registro en curso."
 
-#: includes/class-rest-api.php:610
+#: includes/class-rest-api.php:611
 msgid "Only the pages of this site may send this."
 msgstr "Solo las páginas de este sitio pueden enviar esto."
 
@@ -7894,3 +7894,9 @@ msgstr "Escribir una reseña"
 #: includes/admin/class-review-ask.php:97
 msgid "Do not ask again"
 msgstr "No volver a preguntar"
+
+#. translators: Shown where visitors left a checkout: they sent it but did not
+#. pay.
+#: includes/class-tracker.php:90
+msgid "Payment"
+msgstr "Pago"

@@ -86,6 +86,9 @@ class Tracker {
 			'visits'    => (bool) Settings::get( 'count_visits' ),
 			'live'      => Live::enabled(),
 			'stats'     => (bool) Settings::get( 'form_stats' ),
+			/* translators: Shown where visitors left a checkout: they sent it but did not pay. */
+			'payment'   => __( 'Payment', 'dealroot' ),
+			'checkout'  => Orders::confirmed(),
 			'dataLayer' => (bool) Settings::get( 'data_layer' ),
 		);
 

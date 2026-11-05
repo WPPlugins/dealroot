@@ -74,9 +74,11 @@ class Form_Stats {
 	 * @param bool   $sent   Whether it was sent.
 	 * @param string $field  Label of the last field used before leaving.
 	 * @param string $source Form plugin and form ID, e.g. "cf7:5", to use the form's own title.
+	 * @param bool   $paid   A checkout counted as left at the payment whose order followed: it is
+	 *                       moved from left to sent, without counting another start.
 	 * @return bool
 	 */
-	public static function record( $form, $sent, $field = '', $source = '' ) {
+	public static function record( $form, $sent, $field = '', $source = '', $paid = false ) {
 		if ( preg_match( '/^([a-z0-9]+):(\d{1,10})$/', $source, $match ) && Form_Selection::is_excluded( $match[1], $match[2] ) ) {
 			return false;
 		}
@@ -87,9 +89,20 @@ class Form_Stats {
 			return false;
 		}
 
-		$ok = self::add( $form, '', 1, $sent ? 1 : 0, $sent ? 0 : 1 );
-
 		$field = mb_substr( sanitize_text_field( $field ), 0, 191 );
+
+		// Only today, where the checkout was counted as left; an order after midnight counts anew.
+		if ( $sent && $paid && self::left_today( $form, '' ) ) {
+			$ok = self::add( $form, '', 0, 1, -1 );
+
+			if ( '' !== $field && self::left_today( $form, $field ) ) {
+				$ok = self::add( $form, $field, 0, 0, -1 ) && $ok;
+			}
+
+			return $ok;
+		}
+
+		$ok = self::add( $form, '', 1, $sent ? 1 : 0, $sent ? 0 : 1 );
 
 		if ( ! $sent && '' !== $field && ( self::exists( $form, $field ) || self::count_today( $form ) < self::MAX_FIELDS_PER_DAY ) ) {
 			$ok = self::add( $form, $field, 0, 0, 1 ) && $ok;
@@ -285,6 +298,21 @@ class Form_Stats {
 		}
 
 		return (int) $wpdb->query( $wpdb->prepare( 'DELETE FROM %i WHERE day < %s', Installer::forms_table(), wp_date( 'Y-m-d', time() - (int) $days * DAY_IN_SECONDS ) ) );
+	}
+
+	/**
+	 * Whether today's counter for a form or field holds a visitor who left.
+	 *
+	 * @param string $form  Form name.
+	 * @param string $field Field label, '' for the form.
+	 * @return bool
+	 */
+	private static function left_today( $form, $field ) {
+		global $wpdb;
+
+		$day = wp_date( 'Y-m-d' );
+
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT left_at FROM %i WHERE hash = %s', Installer::forms_table(), md5( $day . '|' . $form . '|' . $field ) ) ) > 0;
 	}
 
 	/**

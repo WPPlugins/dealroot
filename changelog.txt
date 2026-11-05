@@ -2,6 +2,9 @@
 
 Every version of Dealroot, the newest first.
 
+= 0.35.3 =
+* Forms: on a shop, a checkout counts as sent only when its order follows. A checkout sent without an order counts as left at the payment, so the completion rate of the checkout matches the orders.
+
 = 0.35.2 =
 * Dealroot's screens show only Dealroot's own notices and those of WordPress, not the notices of other plugins and themes, e.g. ads for other tools.
 

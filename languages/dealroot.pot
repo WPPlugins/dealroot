@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Dealroot 0.35.2\n"
+"Project-Id-Version: Dealroot 0.35.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/dealroot\n"
-"POT-Creation-Date: 2026-11-04T23:40:09+00:00\n"
+"POT-Creation-Date: 2026-11-05T14:18:27+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -301,7 +301,7 @@ msgstr ""
 #: includes/admin/class-admin.php:558 includes/admin/class-export.php:69
 #: includes/admin/class-lead-view.php:618
 #: includes/admin/class-settings-page.php:1053
-#: includes/admin/class-settings-page.php:1226 includes/class-orders.php:404
+#: includes/admin/class-settings-page.php:1226 includes/class-orders.php:424
 #: includes/class-telegram-assistant.php:560
 #: includes/forms/class-beaver-builder.php:62
 #: includes/forms/class-thrive.php:60
@@ -313,7 +313,7 @@ msgstr ""
 #: includes/admin/class-lead-view.php:660
 #: includes/admin/class-settings-page.php:252
 #: includes/class-attribution.php:618 includes/class-notifier.php:195
-#: includes/class-orders.php:405 includes/class-sources.php:314
+#: includes/class-orders.php:425 includes/class-sources.php:314
 #: includes/class-sources.php:384 includes/class-telegram-assistant.php:561
 #: includes/forms/class-beaver-builder.php:63
 #: includes/forms/class-mailpoet.php:59 includes/forms/class-mc4wp.php:68
@@ -323,7 +323,7 @@ msgstr ""
 
 #: includes/admin/class-admin.php:560 includes/admin/class-export.php:71
 #: includes/admin/class-lead-view.php:620 includes/class-notifier.php:196
-#: includes/class-orders.php:406 includes/class-telegram-assistant.php:562
+#: includes/class-orders.php:426 includes/class-telegram-assistant.php:562
 #: includes/forms/class-beaver-builder.php:64
 #: includes/forms/class-mc4wp.php:71 includes/forms/class-thrive.php:66
 #: includes/forms/class-woocommerce.php:88
@@ -364,8 +364,8 @@ msgstr ""
 msgid "Urgent"
 msgstr ""
 
-#: includes/admin/class-ai-view.php:58 includes/class-orders.php:191
-#: includes/class-orders.php:317
+#: includes/admin/class-ai-view.php:58 includes/class-orders.php:211
+#: includes/class-orders.php:337
 msgid "Order"
 msgstr ""
 
@@ -6481,29 +6481,29 @@ msgid "Insults or threatens. No answer was written."
 msgstr ""
 
 #. translators: %s: order number
-#: includes/class-orders.php:122
+#: includes/class-orders.php:142
 #, php-format
 msgid "Order %s, reported by the purchase event of the shop."
 msgstr ""
 
-#: includes/class-orders.php:170 includes/class-orders.php:287
-#: includes/class-orders.php:367
+#: includes/class-orders.php:190 includes/class-orders.php:307
+#: includes/class-orders.php:387
 msgid "Order number"
 msgstr ""
 
-#: includes/class-orders.php:181 includes/class-orders.php:307
-#: includes/class-orders.php:376 includes/forms/class-woocommerce.php:118
+#: includes/class-orders.php:201 includes/class-orders.php:327
+#: includes/class-orders.php:396 includes/forms/class-woocommerce.php:118
 msgid "Products"
 msgstr ""
 
 #. translators: %s: order number
-#: includes/class-orders.php:229
+#: includes/class-orders.php:249
 #, php-format
 msgid "Order %s, paid, reported by the shop."
 msgstr ""
 
 #. translators: %s: number of earlier tries
-#: includes/class-orders.php:600
+#: includes/class-orders.php:620
 #, php-format
 msgid "Merged %s earlier try of the same checkout."
 msgid_plural "Merged %s earlier tries of the same checkout."
@@ -6781,7 +6781,7 @@ msgstr ""
 msgid "No campaign"
 msgstr ""
 
-#: includes/class-rest-api.php:610
+#: includes/class-rest-api.php:611
 msgid "Only the pages of this site may send this."
 msgstr ""
 
@@ -7056,6 +7056,12 @@ msgstr ""
 
 #: includes/class-telegram-bot.php:614
 msgid "The file could not be fetched from Telegram. Please send it again."
+msgstr ""
+
+#. translators: Shown where visitors left a checkout: they sent it but did not
+#. pay.
+#: includes/class-tracker.php:90
+msgid "Payment"
 msgstr ""
 
 #: includes/class-webhook.php:89
