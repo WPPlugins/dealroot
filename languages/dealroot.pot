@@ -7134,3 +7134,9 @@ msgstr ""
 #, php-format
 msgid "Order #%s"
 msgstr ""
+
+#. translators: %s: what the AI provider answered, in English.
+#: includes/class-ai.php
+#, php-format
+msgid "The provider said: “%s”"
+msgstr ""

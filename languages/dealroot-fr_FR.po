@@ -7968,3 +7968,7 @@ msgstr "Ne plus demander"
 #: includes/class-tracker.php:90
 msgid "Payment"
 msgstr "Paiement"
+
+#, php-format
+msgid "The provider said: “%s”"
+msgstr "Le fournisseur indique : « %s »"

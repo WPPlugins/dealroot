@@ -2,6 +2,9 @@
 
 Every version of Dealroot, the newest first.
 
+= 0.35.4 =
+* AI assistant: when a provider does not accept your own key or model, Dealroot shows what the provider said, e.g. a wrong key, no credit or no access to the model.
+
 = 0.35.3 =
 * Forms: on a shop, a checkout counts as sent only when its order follows. A checkout sent without an order counts as left at the payment, so the completion rate of the checkout matches the orders.
 

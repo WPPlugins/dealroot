@@ -738,7 +738,16 @@ class Ai {
 				'key_failed' => __( 'The provider did not accept this key or model. Check both, and the credit of your account there.', 'dealroot' ),
 			);
 
-			return new \WP_Error( $result->get_error_code(), $messages[ $result->get_error_code() ] ?? self::message( $result ) );
+			$message = $messages[ $result->get_error_code() ] ?? self::message( $result );
+			$data    = (array) $result->get_error_data();
+
+			// The words of the provider tell whether the key, the model or the credit is wrong.
+			if ( 'key_failed' === $result->get_error_code() && ! empty( $data['reason'] ) ) {
+				/* translators: %s: what the AI provider answered, in English. */
+				$message .= ' ' . sprintf( __( 'The provider said: “%s”', 'dealroot' ), $data['reason'] );
+			}
+
+			return new \WP_Error( $result->get_error_code(), $message );
 		}
 
 		self::remember_usage( $result );
@@ -1663,6 +1672,7 @@ class Ai {
 			array(
 				'status' => $status,
 				'retry'  => ! empty( $error['retry'] ) || $status >= 500,
+				'reason' => sanitize_text_field( (string) ( $error['reason'] ?? '' ) ),
 			)
 		);
 	}

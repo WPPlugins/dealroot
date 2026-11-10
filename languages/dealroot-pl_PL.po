@@ -7929,3 +7929,7 @@ msgstr "Nie pytaj więcej"
 #: includes/class-tracker.php:90
 msgid "Payment"
 msgstr "Płatność"
+
+#, php-format
+msgid "The provider said: “%s”"
+msgstr "Dostawca odpowiada: „%s”"

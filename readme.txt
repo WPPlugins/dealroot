@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.35.3
+Stable tag: 0.35.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -202,6 +202,9 @@ The outlines of the countries and the towns on the maps come from [Natural Earth
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 0.35.4 =
+* AI assistant: when a provider does not accept your own key or model, Dealroot shows what the provider said, e.g. a wrong key, no credit or no access to the model.
 
 = 0.35.3 =
 * Forms: on a shop, a checkout counts as sent only when its order follows. A checkout sent without an order counts as left at the payment, so the completion rate of the checkout matches the orders.
