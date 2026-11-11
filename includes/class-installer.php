@@ -54,6 +54,7 @@ class Installer {
 		Morning::reschedule();
 		Postcodes::maybe_update();
 		Admin\Setup_Page::activated();
+		Light_Requests::install();
 	}
 
 	/**
@@ -94,6 +95,7 @@ class Installer {
 		wp_clear_scheduled_hook( Geo_Maxmind::UPDATE_HOOK );
 		wp_clear_scheduled_hook( Postcodes::UPDATE_HOOK );
 		wp_unschedule_hook( Ai::ANALYZE_HOOK );
+		Light_Requests::remove();
 	}
 
 	/**

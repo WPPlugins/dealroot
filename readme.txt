@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.35.4
+Stable tag: 0.35.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,10 @@ The Dealroot screens use the Geologica typeface by the Geologica Project Authors
 5. Submit one of your forms through a link such as `https://example.com/?utm_source=test&utm_medium=cpc` and open **Leads → All leads**.
 
 == Frequently Asked Questions ==
+
+= Does Dealroot slow down my site? =
+
+No. The tracker is a small script that loads after the page. The requests it sends while a page is open load only Dealroot, through a small must-use plugin it puts in wp-content/mu-plugins/dealroot-light.php, so they do not wait for the shop, the theme or other plugins. Should another plugin need to see these requests, add `define( 'DEALROOT_FULL_REQUESTS', true );` to wp-config.php, or return false from the filter `dealroot_light_requests`.
 
 = Do I need to change my forms? =
 
@@ -202,6 +206,10 @@ The outlines of the countries and the towns on the maps come from [Natural Earth
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 0.35.5 =
+* Faster for the server: the small requests the tracker sends while a page is open (the visit, the live view, clicks and form statistics) load only Dealroot, not the shop, the theme and the other plugins. In a WooCommerce shop each took a second or two of the server; now it takes a fraction. Dealroot puts a small file, dealroot-light.php, in wp-content/mu-plugins for this and removes it when it is deactivated. A sent form still loads everything, so other plugins see new leads as before.
+* Live view: an idle page reports every 90 seconds instead of every minute, one being read at most every 45 seconds instead of 20, and a tab in the background not at all. While you watch the live screen, pages still report every five seconds.
 
 = 0.35.4 =
 * AI assistant: when a provider does not accept your own key or model, Dealroot shows what the provider said, e.g. a wrong key, no credit or no access to the model.

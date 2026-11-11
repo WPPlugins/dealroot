@@ -21,6 +21,12 @@ if ( ! empty( $dealroot_uploads['basedir'] ) ) {
 		}
 	}
 }
+// The must-use plugin that keeps the requests of the tracker light.
+if ( defined( 'WPMU_PLUGIN_DIR' ) && file_exists( WPMU_PLUGIN_DIR . '/dealroot-light.php' ) ) {
+	wp_delete_file( WPMU_PLUGIN_DIR . '/dealroot-light.php' );
+}
+delete_option( 'dealroot_light_requests' );
+
 delete_option( 'dealroot_geo_database' );
 delete_option( 'dealroot_geo_maxmind' );
 delete_option( 'dealroot_postcodes' );

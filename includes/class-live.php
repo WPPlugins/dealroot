@@ -11,8 +11,9 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * While a page is open, the tracker tells the site which page it is and which form the visitor
- * is filling in: once a minute while the page lies idle, at most every 20 seconds while it is
- * read, and every five seconds while someone watches the live screen. So open pages cost few
+ * is filling in: every 90 seconds while the page lies idle, at most every 45 seconds while it
+ * is read, never from a tab in the background, and every five seconds while someone watches the
+ * live screen. So open pages cost few
  * requests when nobody looks. One row per browser tab is kept, with where the
  * visitor came from, the device and the city, and removed ten minutes after the last sign.
  * A random key tells the tabs apart; nothing identifies the person.
@@ -22,10 +23,10 @@ defined( 'ABSPATH' ) || exit;
 class Live {
 
 	/**
-	 * A visitor counts as on the site this long after the last sign of the page, which comes once a
-	 * minute while nobody watches.
+	 * A visitor counts as on the site this long after the last sign of the page, which comes every
+	 * 90 seconds while nobody watches.
 	 */
-	const ACTIVE = 90;
+	const ACTIVE = 150;
 
 	/**
 	 * Rows are removed this long after the last sign.

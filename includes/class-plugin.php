@@ -53,6 +53,10 @@ final class Plugin {
 	private function __construct() {
 		Installer::maybe_upgrade();
 
+		if ( is_admin() ) {
+			add_action( 'admin_init', array( Light_Requests::class, 'maybe_install' ) );
+		}
+
 		( new Tracker() )->register();
 		( new Forms\Registry() )->register();
 		( new Notifier() )->register();

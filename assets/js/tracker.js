@@ -390,7 +390,7 @@
 
 	function schedule() {
 		window.clearInterval( live.timer );
-		live.timer = window.setInterval( livePing, live.fast ? 5000 : 60000 );
+		live.timer = window.setInterval( livePing, live.fast ? 5000 : 90000 );
 	}
 
 	// For scripts that show something to the visitor, e.g. the nudges of Dealroot Pro: what
@@ -447,22 +447,27 @@
 		window.setTimeout( function () {
 			livePing();
 			schedule();
-		}, 8000 );
+		}, 15000 );
 
 		document.addEventListener( 'visibilitychange', function () {
 			if ( 'visible' === document.visibilityState ) {
 				live.active = Date.now();
-				livePing();
+
+				// Back after a while in the background: the live screen should know it at once.
+				if ( live.active - live.sent > 45000 ) {
+					livePing();
+				}
 			}
 		} );
 
-		// An idle page reports once a minute; one being read reports at most every 20 seconds, so a
-		// message from the live screen reaches the visitor soon.
+		// An idle page reports every 90 seconds; one being read at most every 45 seconds, and
+		// every 5 seconds only while someone watches the live screen. A tab in the background
+		// does not report at all.
 		[ 'pointerdown', 'pointermove', 'keydown', 'scroll' ].forEach( function ( type ) {
 			document.addEventListener( type, function () {
 				live.active = Date.now();
 
-				if ( ! live.fast && live.active - live.sent > 20000 ) {
+				if ( ! live.fast && live.active - live.sent > 45000 ) {
 					livePing();
 				}
 			}, { passive: true, capture: true } );
@@ -485,6 +490,11 @@
 		return done;
 	};
 	window.dealroot.tabKey = liveKey;
+
+	// Whether someone watches the live screen just now, so an add-on can report more often.
+	window.dealroot.watched = function () {
+		return live.fast;
+	};
 
 	window.dealroot.grantConsent = function () {
 		window.dealrootConsent = true;
