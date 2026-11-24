@@ -7910,3 +7910,18 @@ msgid "Dealroot – Lead Tracking & UTM Attribution for Contact Forms"
 msgstr ""
 "Dealroot – Seguimiento de leads y atribución UTM para formularios de "
 "contacto"
+
+msgid "Reading"
+msgstr "Leyendo"
+
+msgid "Switched to another tab"
+msgstr "En otra pestaña"
+
+msgid "On the site for %s"
+msgstr "En el sitio desde hace %s"
+
+msgid "on this page for %s"
+msgstr "en esta página desde hace %s"
+
+msgid "Before: %s"
+msgstr "Antes: %s"

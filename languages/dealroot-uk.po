@@ -7901,3 +7901,18 @@ msgstr "Постачальник відповів: «%s»"
 #. Plugin Name of the plugin
 msgid "Dealroot – Lead Tracking & UTM Attribution for Contact Forms"
 msgstr "Dealroot – відстеження лідів і UTM-атрибуція для контактних форм"
+
+msgid "Reading"
+msgstr "Читає"
+
+msgid "Switched to another tab"
+msgstr "В іншій вкладці"
+
+msgid "On the site for %s"
+msgstr "На сайті вже %s"
+
+msgid "on this page for %s"
+msgstr "на цій сторінці вже %s"
+
+msgid "Before: %s"
+msgstr "Перед цим: %s"

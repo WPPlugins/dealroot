@@ -7987,3 +7987,18 @@ msgstr "Der Anbieter sagt: „%s“"
 #. Plugin Name of the plugin
 msgid "Dealroot – Lead Tracking & UTM Attribution for Contact Forms"
 msgstr "Dealroot – Lead-Tracking & UTM-Attribution für Kontaktformulare"
+
+msgid "Reading"
+msgstr "Liest"
+
+msgid "Switched to another tab"
+msgstr "In einem anderen Tab"
+
+msgid "On the site for %s"
+msgstr "Auf der Website seit %s"
+
+msgid "on this page for %s"
+msgstr "auf dieser Seite seit %s"
+
+msgid "Before: %s"
+msgstr "Davor: %s"

@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -208,6 +208,11 @@ The outlines of the countries and the towns on the maps come from [Natural Earth
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 1.0.1 =
+* Live view: each visitor is a card with a picture of the device (computer, tablet or smartphone), what they do right now (reading, filling in a form, sent a form, or switched to another tab), the page they are on with how long they have been on it, the pages before it, where they came from and a clock of their time on the site that runs every second.
+* Live view: the screen updates every three seconds instead of eight, and while you watch it a new page of a visitor shows within about a second of opening instead of after 15 seconds.
+* Live view: the visitors are now at the top, above the map and the feed.
 
 = 1.0.0 =
 * Dealroot is stable: version 1.0, after 35 releases since the first one.

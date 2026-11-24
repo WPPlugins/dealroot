@@ -29,7 +29,7 @@ class Live_Page {
 	/**
 	 * Seconds between two updates of the screen.
 	 */
-	const REFRESH = 8;
+	const REFRESH = 3;
 
 	/**
 	 * Hooks.
@@ -91,6 +91,16 @@ class Live_Page {
 				'sawShort'     => __( 'Saw', 'dealroot' ),
 				'clickedShort' => __( 'Clicked', 'dealroot' ),
 				'notSent'      => __( 'The message could not be sent. The visitor may have left.', 'dealroot' ),
+				'reading'      => __( 'Reading', 'dealroot' ),
+				'writing'      => __( 'Filling in a form', 'dealroot' ),
+				'done'         => __( 'Sent a form', 'dealroot' ),
+				'away'         => __( 'Switched to another tab', 'dealroot' ),
+				/* translators: %s: time, e.g. "3:42" */
+				'onSite'       => __( 'On the site for %s', 'dealroot' ),
+				/* translators: %s: time, e.g. "0:12" */
+				'onPage'       => __( 'on this page for %s', 'dealroot' ),
+				/* translators: %s: titles of the pages seen before, newest first */
+				'before'       => __( 'Before: %s', 'dealroot' ),
 			),
 			'mapLabels' => array(
 				'visits' => __( 'Visitors now', 'dealroot' ),
@@ -142,6 +152,12 @@ class Live_Page {
 				</dl>
 			</section>
 
+			<section class="dealroot-panel dealroot-live__visitors" aria-labelledby="dealroot-live-visitors">
+				<h2 id="dealroot-live-visitors"><?php esc_html_e( 'On the site', 'dealroot' ); ?></h2>
+				<ul class="dealroot-live__list" data-live-list></ul>
+				<p class="dealroot-muted dealroot-live__empty" data-live-empty hidden></p>
+			</section>
+
 			<div class="dealroot-live__grid">
 				<section class="dealroot-panel dealroot-map dealroot-map--live" aria-labelledby="dealroot-map-title">
 					<div class="dealroot-section__head">
@@ -157,17 +173,11 @@ class Live_Page {
 					<p class="dealroot-muted dealroot-map__note"><?php esc_html_e( 'Places come from the internet connection and are often a town or two off, on mobile networks sometimes further. Leads that give a postcode or town are placed by it.', 'dealroot' ); ?></p>
 				</section>
 
-				<section class="dealroot-panel dealroot-live__visitors" aria-labelledby="dealroot-live-visitors">
-					<h2 id="dealroot-live-visitors"><?php esc_html_e( 'On the site', 'dealroot' ); ?></h2>
-					<ul class="dealroot-live__list" data-live-list></ul>
-					<p class="dealroot-muted dealroot-live__empty" data-live-empty hidden></p>
+				<section class="dealroot-panel dealroot-live__feed" aria-labelledby="dealroot-live-feed">
+					<h2 id="dealroot-live-feed"><?php esc_html_e( 'What is happening', 'dealroot' ); ?></h2>
+					<ol class="dealroot-live__events" data-live-events></ol>
 				</section>
 			</div>
-
-			<section class="dealroot-panel dealroot-live__feed" aria-labelledby="dealroot-live-feed">
-				<h2 id="dealroot-live-feed"><?php esc_html_e( 'What is happening', 'dealroot' ); ?></h2>
-				<ol class="dealroot-live__events" data-live-events></ol>
-			</section>
 		</div>
 		<?php
 		Shell::close();
@@ -210,6 +220,7 @@ class Live_Page {
 					'state'   => (string) $row->state,
 					'pages'   => (int) $row->pages,
 					'since'   => max( 0, $now - (int) strtotime( $row->started . ' UTC' ) ),
+					'seen'    => max( 0, $now - (int) strtotime( $row->updated . ' UTC' ) ),
 					'channel' => (string) $row->channel,
 					'way'     => '(direct)' === $row->source || '' === $row->source ? Attribution::channel_label( $row->channel ) : Sources::label( $row->source ),
 					'paid'    => in_array( $row->channel, Sources::PAID_CHANNELS, true ),

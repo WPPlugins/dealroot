@@ -7977,3 +7977,18 @@ msgstr "Le fournisseur indique : « %s »"
 msgid "Dealroot – Lead Tracking & UTM Attribution for Contact Forms"
 msgstr ""
 "Dealroot – Suivi des leads et attribution UTM pour formulaires de contact"
+
+msgid "Reading"
+msgstr "Lit la page"
+
+msgid "Switched to another tab"
+msgstr "Dans un autre onglet"
+
+msgid "On the site for %s"
+msgstr "Sur le site depuis %s"
+
+msgid "on this page for %s"
+msgstr "sur cette page depuis %s"
+
+msgid "Before: %s"
+msgstr "Avant : %s"

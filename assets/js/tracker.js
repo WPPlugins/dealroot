@@ -381,11 +381,31 @@
 			if ( answer.push ) {
 				document.dispatchEvent( new CustomEvent( 'dealroot:push', { detail: { id: answer.push } } ) );
 			}
+			rememberWatched( !! answer.fast );
 			if ( !! answer.fast !== live.fast ) {
 				live.fast = !! answer.fast;
 				schedule();
 			}
 		} ).catch( function () {} );
+	}
+
+	// Whether the live screen was watched when the last page of this tab reported, for half a minute.
+	function watchedBefore() {
+		try {
+			return Date.now() - Number( window.sessionStorage.getItem( 'dealroot_w' ) || 0 ) < 30000;
+		} catch ( e ) {
+			return false;
+		}
+	}
+
+	function rememberWatched( watched ) {
+		try {
+			if ( watched ) {
+				window.sessionStorage.setItem( 'dealroot_w', String( Date.now() ) );
+			} else {
+				window.sessionStorage.removeItem( 'dealroot_w' );
+			}
+		} catch ( e ) {}
 	}
 
 	function schedule() {
@@ -442,12 +462,14 @@
 		}
 
 		// The first sign comes after a few seconds: someone clicking through a shop quickly would
-		// otherwise cost the site one more request for each page.
+		// otherwise cost the site one more request for each page. While someone watches the live
+		// screen, the new page shows there at once.
+		live.fast = watchedBefore();
 		live.sent = Date.now();
 		window.setTimeout( function () {
 			livePing();
 			schedule();
-		}, 15000 );
+		}, live.fast ? 800 : 15000 );
 
 		document.addEventListener( 'visibilitychange', function () {
 			if ( 'visible' === document.visibilityState ) {

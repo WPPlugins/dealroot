@@ -7913,3 +7913,18 @@ msgstr "Провайдер ответил: «%s»"
 #. Plugin Name of the plugin
 msgid "Dealroot – Lead Tracking & UTM Attribution for Contact Forms"
 msgstr "Dealroot – отслеживание лидов и UTM-атрибуция для контактных форм"
+
+msgid "Reading"
+msgstr "Читает"
+
+msgid "Switched to another tab"
+msgstr "В другой вкладке"
+
+msgid "On the site for %s"
+msgstr "На сайте уже %s"
+
+msgid "on this page for %s"
+msgstr "на этой странице уже %s"
+
+msgid "Before: %s"
+msgstr "До этого: %s"

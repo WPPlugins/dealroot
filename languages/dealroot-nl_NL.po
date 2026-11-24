@@ -7912,3 +7912,18 @@ msgstr "De aanbieder zegt: “%s”"
 #. Plugin Name of the plugin
 msgid "Dealroot – Lead Tracking & UTM Attribution for Contact Forms"
 msgstr "Dealroot – Leadtracking & UTM-attributie voor contactformulieren"
+
+msgid "Reading"
+msgstr "Leest"
+
+msgid "Switched to another tab"
+msgstr "In een ander tabblad"
+
+msgid "On the site for %s"
+msgstr "Op de site sinds %s"
+
+msgid "on this page for %s"
+msgstr "op deze pagina sinds %s"
+
+msgid "Before: %s"
+msgstr "Daarvoor: %s"

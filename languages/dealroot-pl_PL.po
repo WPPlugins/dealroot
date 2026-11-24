@@ -7938,3 +7938,18 @@ msgstr "Dostawca odpowiada: „%s”"
 msgid "Dealroot – Lead Tracking & UTM Attribution for Contact Forms"
 msgstr ""
 "Dealroot – śledzenie leadów i atrybucja UTM dla formularzy kontaktowych"
+
+msgid "Reading"
+msgstr "Czyta"
+
+msgid "Switched to another tab"
+msgstr "W innej karcie"
+
+msgid "On the site for %s"
+msgstr "Na stronie od %s"
+
+msgid "on this page for %s"
+msgstr "na tej stronie od %s"
+
+msgid "Before: %s"
+msgstr "Wcześniej: %s"

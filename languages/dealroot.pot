@@ -7144,3 +7144,18 @@ msgstr ""
 #. Plugin Name of the plugin
 msgid "Dealroot – Lead Tracking & UTM Attribution for Contact Forms"
 msgstr ""
+
+msgid "Reading"
+msgstr ""
+
+msgid "Switched to another tab"
+msgstr ""
+
+msgid "On the site for %s"
+msgstr ""
+
+msgid "on this page for %s"
+msgstr ""
+
+msgid "Before: %s"
+msgstr ""

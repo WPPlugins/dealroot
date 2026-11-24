@@ -141,55 +141,207 @@
 		} );
 	}
 
+	// Small pictures of the device and of the way the visitor came. Fixed markup, no data in it.
+	var ICONS = {
+		desktop: '<svg viewBox="0 0 40 32" aria-hidden="true"><rect x="7" y="4" width="26" height="18" rx="2"/><rect x="10" y="7" width="20" height="12" rx="1" class="is-screen"/><path d="M3 25h34l-2.5 3h-29z"/></svg>',
+		tablet: '<svg viewBox="0 0 40 32" aria-hidden="true"><rect x="9" y="2" width="22" height="28" rx="3"/><rect x="11.5" y="5" width="17" height="21" rx="1" class="is-screen"/><circle cx="20" cy="28" r="1"/></svg>',
+		mobile: '<svg viewBox="0 0 40 32" aria-hidden="true"><rect x="13" y="1" width="14" height="30" rx="3"/><rect x="15" y="5" width="10" height="21" rx="1" class="is-screen"/><circle cx="20" cy="28.5" r="1"/></svg>',
+		search: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>',
+		social: '<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="4" cy="8" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="12" cy="12" r="2"/><path d="m5.8 7 4.4-2M5.8 9l4.4 2"/></svg>',
+		ad: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 6.5v3h2.5L10 13V3L4.5 6.5z"/><path d="M12.5 6a3 3 0 0 1 0 4"/></svg>',
+		email: '<svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3.5" width="12" height="9" rx="1.5"/><path d="m2.5 4.5 5.5 4 5.5-4"/></svg>',
+		link: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5 9.5 6.5M7 4.5l1.3-1.3a2.5 2.5 0 0 1 3.5 3.5L10.5 8M9 11.5l-1.3 1.3a2.5 2.5 0 0 1-3.5-3.5L5.5 8"/></svg>',
+		direct: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5"/></svg>',
+		ai: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5 9.3 6.7 13.5 8l-4.2 1.3L8 13.5 6.7 9.3 2.5 8l4.2-1.3z"/></svg>',
+	};
+
+	function icon( name, className ) {
+		var node = el( 'span', className );
+		node.innerHTML = ICONS[ name ] || ICONS.desktop;
+		return node;
+	}
+
+	function wayIcon( visitor ) {
+		if ( visitor.paid ) {
+			return 'ad';
+		}
+
+		return {
+			organic_search: 'search',
+			organic_social: 'social',
+			email: 'email',
+			referral: 'link',
+			affiliate: 'link',
+			ai_assistant: 'ai',
+		}[ visitor.channel ] || 'direct';
+	}
+
+	// The time as a clock, 0:07 or 12:40, or 1:02:15 after an hour.
+	function clock( seconds ) {
+		var s = Math.max( 0, Math.floor( seconds ) );
+		var h = Math.floor( s / 3600 );
+		var m = Math.floor( s / 60 ) % 60;
+		var rest = ( s % 60 < 10 ? '0' : '' ) + ( s % 60 );
+
+		return h ? h + ':' + ( m < 10 ? '0' : '' ) + m + ':' + rest : m + ':' + rest;
+	}
+
+	// What this screen learned about each visitor while it is open: when they opened the
+	// page they are on, and the pages before it.
+	var paths = {};
+
+	function follow( visitor ) {
+		var path = paths[ visitor.id ];
+		var now = Date.now();
+
+		if ( ! path ) {
+			// Only a visitor on their first page tells when they opened it.
+			path = paths[ visitor.id ] = { page: visitor.page, at: visitor.pages <= 1 ? now - visitor.since * 1000 : 0, trail: [] };
+		} else if ( path.page !== visitor.page ) {
+			path.trail.unshift( path.title );
+			path.trail = path.trail.slice( 0, 3 );
+			path.page = visitor.page;
+			path.at = now;
+		}
+
+		path.title = visitor.title;
+		path.arrived = now - visitor.since * 1000;
+
+		return path;
+	}
+
+	// What the visitor does now, in one word or two.
+	function status( visitor ) {
+		if ( 'sent' === visitor.state ) {
+			return { key: 'sent', label: text.done };
+		}
+		if ( visitor.seen > 25 ) {
+			return { key: 'away', label: text.away };
+		}
+		if ( 'filling' === visitor.state ) {
+			return { key: 'filling', label: text.writing };
+		}
+
+		return { key: 'reading', label: text.reading };
+	}
+
 	function renderList( visitors ) {
 		var list = root.querySelector( '[data-live-list]' );
 		var empty = root.querySelector( '[data-live-empty]' );
+		var ids = {};
 
 		list.textContent = '';
 		empty.hidden = visitors.length > 0;
 		empty.textContent = text.nobody;
 
 		visitors.forEach( function ( visitor ) {
-			var item = el( 'li', 'dealroot-live__visitor' + ( visitor.state ? ' is-' + visitor.state : '' ) );
-			var head = el( 'div', 'dealroot-live__visitor-head' );
-			var code = el( 'span', 'dealroot-map__code', visitor.c || '··' );
-			var place = el( 'strong', '', visitor.where || text.someone );
+			var path = follow( visitor );
+			var now = status( visitor );
+			var item = el( 'li', 'dealroot-live__visitor is-' + now.key );
+			var device = el( 'div', 'dealroot-live__device' );
+			var body = el( 'div', 'dealroot-live__body' );
 
-			head.appendChild( code );
+			ids[ visitor.id ] = true;
+
+			device.appendChild( icon( visitor.device, 'dealroot-live__device-icon' ) );
+			device.appendChild( el( 'span', 'dealroot-live__device-name', visitor.kind || '' ) );
+			device.title = [ visitor.kind, visitor.browser ].filter( Boolean ).join( ', ' );
+			item.appendChild( device );
+
+			var head = el( 'div', 'dealroot-live__visitor-head' );
+			var place = el( 'strong', 'dealroot-live__place' );
+
+			if ( visitor.c ) {
+				place.appendChild( el( 'span', 'dealroot-map__code', visitor.c ) );
+			}
+			place.appendChild( document.createTextNode( visitor.where || text.someone ) );
 			head.appendChild( place );
-			head.appendChild( el( 'span', 'dealroot-live__since', ago( visitor.since ) ) );
-			item.appendChild( head );
+
+			var pill = el( 'span', 'dealroot-live__status is-' + now.key );
+			pill.appendChild( el( 'span', 'dealroot-live__dot' ) );
+			pill.appendChild( document.createTextNode( now.label ) );
+			head.appendChild( pill );
+			body.appendChild( head );
 
 			var page = el( 'p', 'dealroot-live__page' );
-			if ( 'filling' === visitor.state || 'sent' === visitor.state ) {
-				page.appendChild( el( 'span', 'dealroot-live__badge', 'sent' === visitor.state ? config.mapLabels.won : config.mapLabels.leads ) );
-				page.appendChild( document.createTextNode( ' ' + visitor.form ) );
+			if ( visitor.state ) {
+				page.textContent = visitor.form || visitor.title;
+				page.title = visitor.title;
 			} else {
 				page.textContent = visitor.title;
 				page.title = visitor.page;
 			}
-			item.appendChild( page );
+			body.appendChild( page );
 
-			var meta = [ visitor.way, visitor.kind, visitor.browser, format( text.pages, visitor.pages ) ].filter( Boolean );
-			item.appendChild( el( 'p', 'dealroot-live__meta' + ( visitor.paid ? ' is-paid' : '' ), meta.join( ', ' ) ) );
+			var where = el( 'p', 'dealroot-live__path' );
+			where.appendChild( el( 'span', 'dealroot-live__url', visitor.page ) );
+			if ( path.at ) {
+				var onPage = el( 'span', 'dealroot-live__tick' );
+				onPage.setAttribute( 'data-from', String( path.at ) );
+				onPage.setAttribute( 'data-pattern', text.onPage );
+				where.appendChild( onPage );
+			}
+			body.appendChild( where );
+
+			if ( path.trail.length ) {
+				body.appendChild( el( 'p', 'dealroot-live__trail', format( text.before, path.trail.join( ' ← ' ) ) ) );
+			}
+
+			var facts = el( 'div', 'dealroot-live__chips' );
+			var way = el( 'span', 'dealroot-live__chip' + ( visitor.paid ? ' is-paid' : '' ) );
+			way.appendChild( icon( wayIcon( visitor ), 'dealroot-live__chip-icon' ) );
+			way.appendChild( document.createTextNode( visitor.way ) );
+			facts.appendChild( way );
+
+			var onSite = el( 'span', 'dealroot-live__chip dealroot-live__tick' );
+			onSite.setAttribute( 'data-from', String( path.arrived ) );
+			onSite.setAttribute( 'data-pattern', text.onSite );
+			facts.appendChild( onSite );
+
+			if ( visitor.pages > 1 ) {
+				facts.appendChild( el( 'span', 'dealroot-live__chip', format( text.pages, visitor.pages ) ) );
+			}
+			body.appendChild( facts );
 
 			if ( visitor.nudged ) {
 				var nudge = el( 'p', 'dealroot-live__nudge is-' + visitor.nudged );
 				nudge.appendChild( el( 'span', 'dealroot-live__badge', 'clicked' === visitor.nudged ? text.clickedShort : text.sawShort ) );
 				nudge.appendChild( document.createTextNode( ' ' + visitor.nudge ) );
-				item.appendChild( nudge );
+				body.appendChild( nudge );
 			}
 
+			var actions = el( 'div', 'dealroot-live__actions' );
 			if ( config.pushes && config.pushes.length ) {
-				item.appendChild( sender( visitor ) );
+				actions.appendChild( sender( visitor ) );
 			}
+			body.appendChild( actions );
+			item.appendChild( body );
 
 			list.appendChild( item );
 
 			// Add-ons add their own actions to a visitor, e.g. watching the recording.
 			document.dispatchEvent( new CustomEvent( 'dealroot:live-visitor', { detail: { item: item, visitor: visitor } } ) );
 		} );
+
+		Object.keys( paths ).forEach( function ( id ) {
+			if ( ! ids[ id ] ) {
+				delete paths[ id ];
+			}
+		} );
+
+		tick();
 	}
+
+	// The clocks of the cards go on every second between two updates.
+	function tick() {
+		var now = Date.now();
+
+		root.querySelectorAll( '.dealroot-live__tick[data-from]' ).forEach( function ( node ) {
+			node.textContent = format( node.getAttribute( 'data-pattern' ), clock( ( now - Number( node.getAttribute( 'data-from' ) ) ) / 1000 ) );
+		} );
+	}
+
+	window.setInterval( tick, 1000 );
 
 	// A message to this visitor, e.g. a nudge of Dealroot Pro, shown on their screen within
 	// a few seconds.

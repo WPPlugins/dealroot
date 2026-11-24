@@ -7910,3 +7910,18 @@ msgstr "Il fornitore dice: “%s”"
 msgid "Dealroot – Lead Tracking & UTM Attribution for Contact Forms"
 msgstr ""
 "Dealroot – Tracciamento dei lead e attribuzione UTM per moduli di contatto"
+
+msgid "Reading"
+msgstr "Sta leggendo"
+
+msgid "Switched to another tab"
+msgstr "In un’altra scheda"
+
+msgid "On the site for %s"
+msgstr "Sul sito da %s"
+
+msgid "on this page for %s"
+msgstr "su questa pagina da %s"
+
+msgid "Before: %s"
+msgstr "Prima: %s"
