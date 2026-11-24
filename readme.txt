@@ -1,16 +1,18 @@
-=== Dealroot ===
+=== Dealroot – Lead Tracking & UTM Attribution for Contact Forms ===
 Contributors: leadwon
 Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.35.5
+Stable tag: 1.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-See which ads, searches and websites bring you enquiries, follow every lead to a sale, and get it on Telegram the moment it arrives.
+Track where every lead comes from: UTM, gclid, ads and searches for Contact Form 7, WPForms, Elementor and 20+ form plugins. Follow leads to sales.
 
 == Description ==
+
+Dealroot is a lead tracking and UTM attribution plugin for WordPress. It saves every enquiry from Contact Form 7, WPForms, Gravity Forms, Elementor forms and 20 more form plugins with its source: UTM parameters, gclid and the other click IDs, the referrer and the landing page.
 
 Most small businesses know how many visitors they get, but not which of them became customers. Dealroot closes that gap without a CRM.
 
@@ -206,6 +208,10 @@ The outlines of the countries and the towns on the maps come from [Natural Earth
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 1.0.0 =
+* Dealroot is stable: version 1.0, after 35 releases since the first one.
+* The plugin is now called "Dealroot – Lead Tracking & UTM Attribution for Contact Forms", in all eight languages, so it is easier to find.
 
 = 0.35.5 =
 * Faster for the server: the small requests the tracker sends while a page is open (the visit, the live view, clicks and form statistics) load only Dealroot, not the shop, the theme and the other plugins. In a WooCommerce shop each took a second or two of the server; now it takes a fraction. Dealroot puts a small file, dealroot-light.php, in wp-content/mu-plugins for this and removes it when it is deactivated. A sent form still loads everything, so other plugins see new leads as before.

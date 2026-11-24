@@ -2,6 +2,10 @@
 
 Every version of Dealroot, the newest first.
 
+= 1.0.0 =
+* Dealroot is stable: version 1.0, after 35 releases since the first one.
+* The plugin is now called "Dealroot – Lead Tracking & UTM Attribution for Contact Forms", in all eight languages, so it is easier to find.
+
 = 0.35.5 =
 * Faster for the server: the small requests the tracker sends while a page is open (the visit, the live view, clicks and form statistics) load only Dealroot, not the shop, the theme and the other plugins. In a WooCommerce shop each took a second or two of the server; now it takes a fraction. Dealroot puts a small file, dealroot-light.php, in wp-content/mu-plugins for this and removes it when it is deactivated. A sent form still loads everything, so other plugins see new leads as before.
 * Live view: an idle page reports every 90 seconds instead of every minute, one being read at most every 45 seconds instead of 20, and a tab in the background not at all. While you watch the live screen, pages still report every five seconds.

@@ -7140,3 +7140,7 @@ msgstr ""
 #, php-format
 msgid "The provider said: “%s”"
 msgstr ""
+
+#. Plugin Name of the plugin
+msgid "Dealroot – Lead Tracking & UTM Attribution for Contact Forms"
+msgstr ""

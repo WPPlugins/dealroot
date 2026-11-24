@@ -1696,7 +1696,7 @@ msgid ""
 "See where every lead comes from, follow it to a sale, and get notified the "
 "moment it arrives."
 msgstr ""
-"Sprawdzaj, skąd pochodzi każdy lead, prowadź go aż do sprzedaży i otrzymuj "
+"Zobacz, skąd pochodzi każdy lead, śledź go aż do sprzedaży i dostawaj "
 "powiadomienie, gdy tylko się pojawi."
 
 #. Plugin URI of the plugin
@@ -7933,3 +7933,8 @@ msgstr "Płatność"
 #, php-format
 msgid "The provider said: “%s”"
 msgstr "Dostawca odpowiada: „%s”"
+
+#. Plugin Name of the plugin
+msgid "Dealroot – Lead Tracking & UTM Attribution for Contact Forms"
+msgstr ""
+"Dealroot – śledzenie leadów i atrybucja UTM dla formularzy kontaktowych"

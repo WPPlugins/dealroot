@@ -7897,3 +7897,7 @@ msgstr "Оплата"
 #, php-format
 msgid "The provider said: “%s”"
 msgstr "Постачальник відповів: «%s»"
+
+#. Plugin Name of the plugin
+msgid "Dealroot – Lead Tracking & UTM Attribution for Contact Forms"
+msgstr "Dealroot – відстеження лідів і UTM-атрибуція для контактних форм"
