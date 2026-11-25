@@ -447,6 +447,12 @@
 		var count = visitors.length;
 
 		root.querySelector( '[data-live-count]' ).textContent = count.toLocaleString();
+
+		// The number next to "Live" in the menu of Dealroot.
+		document.querySelectorAll( '[data-dealroot-live-count]' ).forEach( function ( badge ) {
+			badge.textContent = count.toLocaleString();
+			badge.hidden = 0 === count;
+		} );
 		root.querySelector( '[data-live-now]' ).textContent = text.now;
 		root.querySelector( '[data-live-filling]' ).textContent = visitors.filter( function ( v ) {
 			return 'filling' === v.state;

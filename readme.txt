@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.10
+Stable tag: 1.0.11
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,8 @@ Track where every lead comes from: UTM, gclid, ads and searches for Contact Form
 Dealroot is a lead tracking and UTM attribution plugin for WordPress. It saves every enquiry from Contact Form 7, WPForms, Gravity Forms, Elementor forms and 20 more form plugins with its source: UTM parameters, gclid and the other click IDs, the referrer and the landing page.
 
 Most small businesses know how many visitors they get, but not which of them became customers. Dealroot closes that gap without a CRM.
+
+https://www.youtube.com/watch?v=WUpZVI_ou2I
 
 When someone sends one of your forms, Dealroot stores the enquiry with how that person found you: the ad, the search engine, the social post or the website that linked to you. Mark the lead as contacted, won or lost with its value, and see which channels earn you money. You do not need to run ads: organic search, social media, AI assistants, newsletters and referrals are tracked from the first visit.
 
@@ -60,6 +62,17 @@ Everything above is free and stays free. [Dealroot Pro](https://dealroot.net/pri
 * Embedded HubSpot and Tally forms with the answers; Typeform and Calendly with their source
 * Any other HTML form: tick it after the form scan, or add `data-dealroot` to the form tag
 * Custom code via `do_action( 'dealroot_capture', $form_id, $form_name, $fields )`
+
+= Video tutorials =
+
+Short how-to videos on the [Dealroot YouTube channel](https://www.youtube.com/@dealroot):
+
+* [Track UTM parameters and gclid in Contact Form 7](https://www.youtube.com/watch?v=DToD4FHOcpE)
+* [See the Google Ads keyword of every lead](https://www.youtube.com/watch?v=nL99fhhObZo)
+* [Send won leads to Google Ads as offline conversions](https://www.youtube.com/watch?v=I7x5GIK5Fak)
+* [Track phone and WhatsApp clicks by ad and campaign](https://www.youtube.com/watch?v=ow8mXiRjW94)
+* [See who is on your site right now](https://www.youtube.com/watch?v=RFkQCjnTcWU)
+* [Which ad brought this WooCommerce order?](https://www.youtube.com/watch?v=0e2iS8lGR_s)
 
 = Translations =
 
@@ -208,6 +221,9 @@ The outlines of the countries and the towns on the maps come from [Natural Earth
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 1.0.11 =
+* The number next to "Live" in the menu changes together with the live screen, and every 15 seconds on the other screens of Dealroot. A visitor who closed the page leaves that number within two seconds too.
 
 = 1.0.10 =
 * Live view: your own visits, in a browser in which you are logged in to WordPress, are marked "You", so a test is easy to tell apart from a customer, also with several tabs open.

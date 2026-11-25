@@ -36,6 +36,7 @@ class Live_Page {
 	 */
 	public function register() {
 		add_action( 'wp_ajax_dealroot_live', array( $this, 'ajax' ) );
+		add_action( 'wp_ajax_dealroot_live_count', array( $this, 'ajax_count' ) );
 		add_action( 'wp_ajax_dealroot_live_push', array( $this, 'ajax_push' ) );
 	}
 
@@ -187,6 +188,19 @@ class Live_Page {
 		</div>
 		<?php
 		Shell::close();
+	}
+
+	/**
+	 * How many visitors are on the site now, for the number next to "Live" in the menu.
+	 */
+	public function ajax_count() {
+		check_ajax_referer( 'dealroot_live_count', 'nonce' );
+
+		if ( ! current_user_can( Admin::capability() ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
+		wp_send_json_success( Live::count() );
 	}
 
 	/**

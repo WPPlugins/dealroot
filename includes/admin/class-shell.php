@@ -215,8 +215,8 @@ class Shell {
 					<li>
 						<a href="<?php echo esc_url( self::url( $screen['page'] ) ); ?>"<?php echo $key === $current ? ' class="is-current" aria-current="page"' : ''; ?>>
 							<?php echo esc_html( $screen['label'] ); ?>
-							<?php if ( isset( $screen['live'] ) && $screen['live'] > 0 ) : ?>
-								<span class="dealroot-appbar__live"><?php echo esc_html( number_format_i18n( (int) $screen['live'] ) ); ?></span>
+							<?php if ( isset( $screen['live'] ) ) : ?>
+								<span class="dealroot-appbar__live" data-dealroot-live-count<?php echo $screen['live'] > 0 ? '' : ' hidden'; ?>><?php echo esc_html( number_format_i18n( (int) $screen['live'] ) ); ?></span>
 							<?php endif; ?>
 							<?php if ( ! empty( $screen['count'] ) ) : ?>
 								<span class="dealroot-appbar__count"><?php echo esc_html( number_format_i18n( (int) $screen['count'] ) ); ?></span>
@@ -227,6 +227,16 @@ class Shell {
 			</ul>
 		</nav>
 		<?php
+		if ( 'live' !== $current && Live::enabled() ) {
+			// The number next to "Live" stays current on the other screens too.
+			wp_print_inline_script_tag(
+				sprintf(
+					'(function(){var b=document.querySelector("[data-dealroot-live-count]");if(!b||!window.fetch){return;}function u(){if("hidden"===document.visibilityState){return;}var d=new URLSearchParams();d.append("action","dealroot_live_count");d.append("nonce",%1$s);fetch(%2$s,{method:"POST",credentials:"same-origin",body:d}).then(function(r){return r.json();}).then(function(r){if(r&&r.success){b.textContent=Number(r.data).toLocaleString();b.hidden=0===Number(r.data);}}).catch(function(){});}setInterval(u,15000);document.addEventListener("visibilitychange",u);})();',
+					wp_json_encode( wp_create_nonce( 'dealroot_live_count' ) ),
+					wp_json_encode( admin_url( 'admin-ajax.php' ) )
+				)
+			);
+		}
 	}
 
 	/**

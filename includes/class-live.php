@@ -340,7 +340,8 @@ class Live {
 			return 0;
 		}
 
-		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE updated >= %s', self::table(), gmdate( 'Y-m-d H:i:s', time() - self::ACTIVE ) ) );
+		// As the live screen counts: a page that said it closes is gone two seconds later.
+		return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE updated > %s', self::table(), gmdate( 'Y-m-d H:i:s', time() - self::ACTIVE + 3 ) ) );
 	}
 
 	/**
