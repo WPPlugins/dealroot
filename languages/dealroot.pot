@@ -2261,7 +2261,7 @@ msgstr ""
 #: includes/admin/class-live-page.php:119
 msgid ""
 "Turn it on to see who is on your site right now. Pages report that they are "
-"open every 20 to 60 seconds, and every few seconds while you watch this "
+"open every 45 to 90 seconds, and every few seconds while you watch this "
 "screen; nothing that is typed is sent, and the data is removed after ten "
 "minutes."
 msgstr ""
@@ -6624,11 +6624,13 @@ msgstr ""
 #: includes/class-privacy.php:153
 msgid ""
 "While a page of this website is open in front of you, your browser tells us "
-"every 20 to 60 seconds, or every few seconds while we look, which page it is"
+"every 45 to 90 seconds, or every few seconds while we look, which page it is"
 " and which form, if any, you are filling in, together with a random key that"
 " is kept only for this browser tab. What you type is not sent. This lets us "
 "see how many people are on the website right now; it is deleted ten minutes "
-"after you leave."
+"after you leave. When you start filling in a form, the key is also put in a "
+"cookie named dealroot_live that is deleted when you close the browser, so we"
+" can see that your enquiry arrived."
 msgstr ""
 
 #: includes/class-privacy.php:155
@@ -7148,9 +7150,6 @@ msgstr ""
 msgid "Reading"
 msgstr ""
 
-msgid "Switched to another tab"
-msgstr ""
-
 msgid "On the site for %s"
 msgstr ""
 
@@ -7158,4 +7157,7 @@ msgid "on this page for %s"
 msgstr ""
 
 msgid "Before: %s"
+msgstr ""
+
+msgid "Tab hidden or closed"
 msgstr ""

@@ -39,6 +39,45 @@ class Live {
 	const STATES = array( '', 'filling', 'sent' );
 
 	/**
+	 * Cookie with the key of the browser tab in which a form was last filled in.
+	 */
+	const COOKIE = 'dealroot_live';
+
+	/**
+	 * Hooks.
+	 */
+	public function register() {
+		add_action( 'dealroot_lead_created', array( __CLASS__, 'sent' ), 10, 2 );
+	}
+
+	/**
+	 * A new lead: the visitor who sent it shows as such on the live screen, whichever form
+	 * plugin took the enquiry and whether the page went on to a thank-you page or not.
+	 *
+	 * @param int   $lead_id Lead ID.
+	 * @param array $data    Stored column values.
+	 */
+	public static function sent( $lead_id, $data ) {
+		global $wpdb;
+
+		$key = isset( $_COOKIE[ self::COOKIE ] ) ? sanitize_key( wp_unslash( $_COOKIE[ self::COOKIE ] ) ) : '';
+
+		if ( ! self::enabled() || ! preg_match( '/^[a-f0-9]{32}$/', $key ) ) {
+			return;
+		}
+
+		$wpdb->update(
+			self::table(),
+			array(
+				'state'   => 'sent',
+				'form'    => mb_substr( (string) ( $data['form_name'] ?? '' ), 0, 191 ),
+				'updated' => current_time( 'mysql', true ),
+			),
+			array( 'id' => $key )
+		);
+	}
+
+	/**
 	 * Table name.
 	 *
 	 * @return string
@@ -82,6 +121,7 @@ class Live {
 
 		$table  = self::table();
 		$now    = current_time( 'mysql', true );
+		$opened = gmdate( 'Y-m-d H:i:s', time() - min( HOUR_IN_SECONDS, max( 0, (int) ( $sign['open'] ?? 0 ) ) ) );
 		$state  = in_array( $sign['state'] ?? '', self::STATES, true ) ? $sign['state'] : '';
 		$nudged = in_array( $sign['nudge_state'] ?? '', array( 'shown', 'clicked' ), true ) ? $sign['nudge_state'] : '';
 		$row    = array(
@@ -97,10 +137,21 @@ class Live {
 			$row['nudge_state'] = $nudged;
 		}
 
-		$known = $wpdb->get_row( $wpdb->prepare( 'SELECT page, pages, city, push FROM %i WHERE id = %s', $table, $key ) );
+		$known = $wpdb->get_row( $wpdb->prepare( 'SELECT page, pages, city, push, state, form FROM %i WHERE id = %s', $table, $key ) );
 
 		if ( $known ) {
+			// A visitor who sent a form stays one, also on the thank-you page and the pages after.
+			if ( 'sent' === $known->state && 'sent' !== $row['state'] ) {
+				$row['state'] = 'sent';
+				$row['form']  = (string) $known->form;
+			}
+
 			$row['pages'] = min( 999, (int) $known->pages + ( $known->page !== $row['page'] ? 1 : 0 ) );
+
+			// When the visitor opened the page they are on.
+			if ( $known->page !== $row['page'] ) {
+				$row['opened'] = $opened;
+			}
 
 			// A message from the live screen is handed over once.
 			if ( '' !== (string) $known->push ) {
@@ -143,7 +194,8 @@ class Live {
 				array(
 					'id'      => $key,
 					'ref'     => strtolower( wp_generate_password( 12, false ) ),
-					'started' => $now,
+					'started' => $opened,
+					'opened'  => $opened,
 					'pages'   => 1,
 					'channel' => $touch ? Attribution::channel( $touch ) : 'direct',
 					'source'  => $touch ? mb_substr( Sources::key( Sources::paid_key( Attribution::source( $touch ), Attribution::channel( $touch ) ) ), 0, 191 ) : '(direct)',

@@ -531,6 +531,7 @@ class Rest_Api {
 				'state'       => (string) $request->get_param( 'state' ),
 				'nudge'       => (string) $request->get_param( 'nudge' ),
 				'nudge_state' => (string) $request->get_param( 'nudge_state' ),
+				'open'        => (int) $request->get_param( 'open' ),
 			)
 		);
 

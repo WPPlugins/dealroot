@@ -327,7 +327,7 @@
 	 * and which form is being filled in, never what is typed. A random key, kept for this tab
 	 * only, tells the pages of one visitor apart.
 	 */
-	var live = { form: '', state: '', nudge: '', nudged: '', active: Date.now(), fast: false, timer: 0, sent: 0 };
+	var live = { form: '', state: '', nudge: '', nudged: '', active: Date.now(), opened: Date.now(), fast: false, timer: 0, sent: 0 };
 
 	function liveKey() {
 		try {
@@ -357,7 +357,7 @@
 
 		live.sent = Date.now();
 
-		var data = { id: key, page: trim( window.location.pathname, 191 ), title: trim( document.title, 191 ), form: trim( live.form, 191 ), state: live.state, nudge: trim( live.nudge, 100 ), nudge_state: live.nudged };
+		var data = { id: key, page: trim( window.location.pathname, 191 ), title: trim( document.title, 191 ), form: trim( live.form, 191 ), state: live.state, nudge: trim( live.nudge, 100 ), nudge_state: live.nudged, open: Math.round( ( Date.now() - live.opened ) / 1000 ) };
 
 		// The answer can hold a message sent from the live screen, and tells whether someone
 		// watches it, which makes the page report more often.
@@ -423,6 +423,16 @@
 			livePing();
 		}
 	};
+
+	// The tab in which a form is filled in, for the server: a lead it stores then shows on the
+	// live screen as sent, whichever form plugin took it.
+	function liveCookie() {
+		var key = liveKey();
+
+		if ( key ) {
+			document.cookie = 'dealroot_live=' + key + '; path=/; SameSite=Lax' + ( 'https:' === window.location.protocol ? '; Secure' : '' );
+		}
+	}
 
 	function liveState( form, state ) {
 		if ( live.form !== form || live.state !== state ) {
@@ -499,6 +509,7 @@
 			var form = liveForm( event.target );
 
 			if ( form && 'sent' !== live.state ) {
+				liveCookie();
 				liveState( form, 'filling' );
 			}
 		}, true );

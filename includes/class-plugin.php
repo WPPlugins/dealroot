@@ -68,6 +68,7 @@ final class Plugin {
 		( new Telegram_Assistant() )->register();
 		( new Form_Alarm() )->register();
 		( new Away() )->register();
+		( new Live() )->register();
 		( new Lead_Signals() )->register();
 		( new Form_Hints() )->register();
 		( new Lost_Reasons() )->register();

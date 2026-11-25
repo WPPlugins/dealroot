@@ -150,7 +150,7 @@ class Privacy {
 			$text .= '<p>' . __( 'When you start filling in a form, we count it without cookies and without recognising you: only the name of the form, the label of the field you were at when you left, and whether you sent it are added to anonymous daily totals. What you type is not sent this way.', 'dealroot' ) . '</p>';
 		}
 
-		$text .= '<p>' . __( 'While a page of this website is open in front of you, your browser tells us every 20 to 60 seconds, or every few seconds while we look, which page it is and which form, if any, you are filling in, together with a random key that is kept only for this browser tab. What you type is not sent. This lets us see how many people are on the website right now; it is deleted ten minutes after you leave.', 'dealroot' ) . '</p>';
+		$text .= '<p>' . __( 'While a page of this website is open in front of you, your browser tells us every 45 to 90 seconds, or every few seconds while we look, which page it is and which form, if any, you are filling in, together with a random key that is kept only for this browser tab. What you type is not sent. This lets us see how many people are on the website right now; it is deleted ten minutes after you leave. When you start filling in a form, the key is also put in a cookie named dealroot_live that is deleted when you close the browser, so we can see that your enquiry arrived.', 'dealroot' ) . '</p>';
 
 		$text .= '<p>' . __( 'For visits and enquiries we also store the country and city you are in. They are derived on our own server from your IP address or from the time zone of your browser; your IP address itself is not stored and not passed on.', 'dealroot' ) . '</p>';
 

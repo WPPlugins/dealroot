@@ -196,26 +196,48 @@
 
 		if ( ! path ) {
 			// Only a visitor on their first page tells when they opened it.
-			path = paths[ visitor.id ] = { page: visitor.page, at: visitor.pages <= 1 ? now - visitor.since * 1000 : 0, trail: [] };
+			path = paths[ visitor.id ] = {
+				page: visitor.page,
+				at: visitor.pages <= 1 ? now - visitor.since * 1000 : 0,
+				arrived: now - visitor.since * 1000,
+				trail: [],
+				seen: visitor.seen,
+				fast: false,
+			};
 		} else if ( path.page !== visitor.page ) {
 			path.trail.unshift( path.title );
 			path.trail = path.trail.slice( 0, 3 );
 			path.page = visitor.page;
-			path.at = now;
+			// The page reported itself when it opened, that many seconds ago.
+			path.at = now - visitor.seen * 1000;
 		}
 
+		// The server knows when the page was opened, also for visitors who were here before
+		// this screen opened. Kept once known, so the clock does not jump between updates.
+		if ( visitor.onPage >= 0 && ( ! path.at || path.known !== visitor.page ) ) {
+			path.at = now - visitor.onPage * 1000;
+			path.known = visitor.page;
+		}
+
+		// A page that reported since this screen opened knows it is watched, and from then on
+		// reports every few seconds while it is in front.
+		if ( visitor.seen < path.seen ) {
+			path.fast = true;
+		}
+
+		path.seen = visitor.seen;
 		path.title = visitor.title;
-		path.arrived = now - visitor.since * 1000;
 
 		return path;
 	}
 
-	// What the visitor does now, in one word or two.
-	function status( visitor ) {
+	// What the visitor does now, in one word or two. A page in a background tab does not
+	// report: one that is watched goes quiet within seconds, any other after a minute and a half.
+	function status( visitor, path ) {
 		if ( 'sent' === visitor.state ) {
 			return { key: 'sent', label: text.done };
 		}
-		if ( visitor.seen > 25 ) {
+		if ( visitor.seen > ( path.fast ? 20 : 100 ) ) {
 			return { key: 'away', label: text.away };
 		}
 		if ( 'filling' === visitor.state ) {
@@ -229,19 +251,36 @@
 		var list = root.querySelector( '[data-live-list]' );
 		var empty = root.querySelector( '[data-live-empty]' );
 		var ids = {};
+		var shown = {};
 
-		list.textContent = '';
+		// Cards stay as they are while nothing on them changes, so an open menu, the focus
+		// and the pointer over a button are not lost with each update.
+		Array.prototype.forEach.call( list.children, function ( card ) {
+			shown[ card.getAttribute( 'data-id' ) ] = card;
+		} );
+
 		empty.hidden = visitors.length > 0;
 		empty.textContent = text.nobody;
 
 		visitors.forEach( function ( visitor ) {
 			var path = follow( visitor );
-			var now = status( visitor );
+			var now = status( visitor, path );
+			var sign = JSON.stringify( [ now.key, visitor.c, visitor.where, visitor.title, visitor.page, visitor.form, visitor.way, visitor.paid, visitor.pages, visitor.kind, visitor.browser, visitor.device, visitor.nudged, visitor.nudge, visitor.recording || '', path.at, path.trail ] );
+
+			ids[ visitor.id ] = true;
+
+			if ( shown[ visitor.id ] && shown[ visitor.id ].getAttribute( 'data-sign' ) === sign ) {
+				list.appendChild( shown[ visitor.id ] );
+				delete shown[ visitor.id ];
+				return;
+			}
+
 			var item = el( 'li', 'dealroot-live__visitor is-' + now.key );
 			var device = el( 'div', 'dealroot-live__device' );
 			var body = el( 'div', 'dealroot-live__body' );
 
-			ids[ visitor.id ] = true;
+			item.setAttribute( 'data-id', visitor.id );
+			item.setAttribute( 'data-sign', sign );
 
 			device.appendChild( icon( visitor.device, 'dealroot-live__device-icon' ) );
 			device.appendChild( el( 'span', 'dealroot-live__device-name', visitor.kind || '' ) );
@@ -317,16 +356,18 @@
 			body.appendChild( actions );
 			item.appendChild( body );
 
+			if ( shown[ visitor.id ] ) {
+				list.replaceChild( item, shown[ visitor.id ] );
+				delete shown[ visitor.id ];
+			}
 			list.appendChild( item );
 
 			// Add-ons add their own actions to a visitor, e.g. watching the recording.
 			document.dispatchEvent( new CustomEvent( 'dealroot:live-visitor', { detail: { item: item, visitor: visitor } } ) );
 		} );
 
-		Object.keys( paths ).forEach( function ( id ) {
-			if ( ! ids[ id ] ) {
-				delete paths[ id ];
-			}
+		Object.keys( shown ).forEach( function ( id ) {
+			list.removeChild( shown[ id ] );
 		} );
 
 		tick();
@@ -438,6 +479,27 @@
 		} ) );
 	}
 
+	// The visitors still there. A page that reports every few seconds and has been quiet for
+	// three quarters of a minute was closed; the server keeps it a little longer for the counts.
+	function present( all ) {
+		var ids = {};
+
+		all.forEach( function ( visitor ) {
+			ids[ visitor.id ] = true;
+		} );
+		Object.keys( paths ).forEach( function ( id ) {
+			if ( ! ids[ id ] ) {
+				delete paths[ id ];
+			}
+		} );
+
+		return all.filter( function ( visitor ) {
+			var path = paths[ visitor.id ];
+
+			return ! ( path && path.fast && visitor.seen > 45 );
+		} );
+	}
+
 	function update() {
 		var body = new URLSearchParams();
 		body.append( 'action', 'dealroot_live' );
@@ -453,7 +515,7 @@
 			failures = 0;
 			root.classList.remove( 'is-offline' );
 
-			var visitors = result.data.visitors || [];
+			var visitors = present( result.data.visitors || [] );
 
 			compare( visitors, result.data.leads || [] );
 			renderFacts( visitors );

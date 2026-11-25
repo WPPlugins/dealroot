@@ -94,7 +94,7 @@ class Live_Page {
 				'reading'      => __( 'Reading', 'dealroot' ),
 				'writing'      => __( 'Filling in a form', 'dealroot' ),
 				'done'         => __( 'Sent a form', 'dealroot' ),
-				'away'         => __( 'Switched to another tab', 'dealroot' ),
+				'away'         => __( 'Tab hidden or closed', 'dealroot' ),
 				/* translators: %s: time, e.g. "3:42" */
 				'onSite'       => __( 'On the site for %s', 'dealroot' ),
 				/* translators: %s: time, e.g. "0:12" */
@@ -126,7 +126,7 @@ class Live_Page {
 			?>
 			<section class="dealroot-panel dealroot-live__off">
 				<h2><?php esc_html_e( 'The live view is turned off', 'dealroot' ); ?></h2>
-				<p class="dealroot-muted"><?php esc_html_e( 'Turn it on to see who is on your site right now. Pages report that they are open every 20 to 60 seconds, and every few seconds while you watch this screen; nothing that is typed is sent, and the data is removed after ten minutes.', 'dealroot' ); ?></p>
+				<p class="dealroot-muted"><?php esc_html_e( 'Turn it on to see who is on your site right now. Pages report that they are open every 45 to 90 seconds, and every few seconds while you watch this screen; nothing that is typed is sent, and the data is removed after ten minutes.', 'dealroot' ); ?></p>
 				<?php if ( current_user_can( 'manage_options' ) ) : ?>
 					<a class="button button-primary" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Admin::SETTINGS_PAGE . '#dealroot-section-tracking' ) ); ?>"><?php esc_html_e( 'Open settings', 'dealroot' ); ?></a>
 				<?php endif; ?>
@@ -221,6 +221,7 @@ class Live_Page {
 					'pages'   => (int) $row->pages,
 					'since'   => max( 0, $now - (int) strtotime( $row->started . ' UTC' ) ),
 					'seen'    => max( 0, $now - (int) strtotime( $row->updated . ' UTC' ) ),
+					'onPage'  => isset( $row->opened ) && $row->opened > '2001' ? max( 0, $now - (int) strtotime( $row->opened . ' UTC' ) ) : -1,
 					'channel' => (string) $row->channel,
 					'way'     => '(direct)' === $row->source || '' === $row->source ? Attribution::channel_label( $row->channel ) : Sources::label( $row->source ),
 					'paid'    => in_array( $row->channel, Sources::PAID_CHANNELS, true ),

@@ -91,6 +91,7 @@ class Capture {
 
 		if ( $open ) {
 			Messages::received( $open, $data, $fields );
+			Live::sent( (int) $open->id, $data );
 			self::$created[ $plugin ] = (int) $open->id;
 
 			return (int) $open->id;

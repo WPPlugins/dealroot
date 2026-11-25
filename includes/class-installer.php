@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Installer {
 
-	const DB_VERSION        = '20';
+	const DB_VERSION        = '21';
 	const DB_VERSION_OPTION = 'dealroot_db_version';
 	const CLEANUP_HOOK      = 'dealroot_daily_cleanup';
 
@@ -335,6 +335,7 @@ class Installer {
 			ref char(12) NOT NULL DEFAULT '',
 			started datetime NOT NULL,
 			updated datetime NOT NULL,
+			opened datetime NOT NULL DEFAULT '2000-01-01 00:00:00',
 			page varchar(191) NOT NULL DEFAULT '',
 			title varchar(191) NOT NULL DEFAULT '',
 			form varchar(191) NOT NULL DEFAULT '',

@@ -6789,11 +6789,11 @@ msgstr "%1$s из %2$s лидов стали клиентами"
 #: includes/admin/class-live-page.php:119
 msgid ""
 "Turn it on to see who is on your site right now. Pages report that they are "
-"open every 20 to 60 seconds, and every few seconds while you watch this "
+"open every 45 to 90 seconds, and every few seconds while you watch this "
 "screen; nothing that is typed is sent, and the data is removed after ten "
 "minutes."
 msgstr ""
-"Включите, чтобы видеть, кто сейчас на вашем сайте. Страницы каждые 20–60 "
+"Включите, чтобы видеть, кто сейчас на вашем сайте. Страницы каждые 45–90 "
 "секунд сообщают, что они открыты, а пока вы смотрите этот экран — каждые "
 "несколько секунд; введённое не отправляется, а данные удаляются через десять"
 " минут."
@@ -6801,18 +6801,23 @@ msgstr ""
 #: includes/class-privacy.php:153
 msgid ""
 "While a page of this website is open in front of you, your browser tells us "
-"every 20 to 60 seconds, or every few seconds while we look, which page it is"
+"every 45 to 90 seconds, or every few seconds while we look, which page it is"
 " and which form, if any, you are filling in, together with a random key that"
 " is kept only for this browser tab. What you type is not sent. This lets us "
 "see how many people are on the website right now; it is deleted ten minutes "
-"after you leave."
+"after you leave. When you start filling in a form, the key is also put in a "
+"cookie named dealroot_live that is deleted when you close the browser, so we"
+" can see that your enquiry arrived."
 msgstr ""
-"Пока страница этого сайта открыта перед вами, ваш браузер каждые 20–60 "
+"Пока страница этого сайта открыта перед вами, ваш браузер каждые 45–90 "
 "секунд, а пока мы смотрим — каждые несколько секунд, сообщает нам, какая это"
 " страница и какую форму вы заполняете, если такую, вместе со случайным "
 "ключом, который хранится только для этой вкладки. То, что вы вводите, не "
 "отправляется. Так мы видим, сколько людей сейчас на сайте; эти данные "
-"удаляются через десять минут после вашего ухода."
+"удаляются через десять минут после вашего ухода. Когда вы начинаете "
+"заполнять форму, ключ также сохраняется в cookie с именем dealroot_live, "
+"который удаляется при закрытии браузера, чтобы мы видели, что ваша заявка "
+"пришла."
 
 #: includes/admin/class-admin.php:161 includes/admin/class-reports-page.php:53
 #: includes/admin/class-shell.php:64
@@ -7917,9 +7922,6 @@ msgstr "Dealroot – отслеживание лидов и UTM-атрибуци
 msgid "Reading"
 msgstr "Читает"
 
-msgid "Switched to another tab"
-msgstr "В другой вкладке"
-
 msgid "On the site for %s"
 msgstr "На сайте уже %s"
 
@@ -7928,3 +7930,6 @@ msgstr "на этой странице уже %s"
 
 msgid "Before: %s"
 msgstr "До этого: %s"
+
+msgid "Tab hidden or closed"
+msgstr "Вкладка скрыта или закрыта"
