@@ -92,6 +92,10 @@ class Live_Page {
 				'clickedShort' => __( 'Clicked', 'dealroot' ),
 				'notSent'      => __( 'The message could not be sent. The visitor may have left.', 'dealroot' ),
 				'reading'      => __( 'Reading', 'dealroot' ),
+				/* translators: %s: name of a part of the page, e.g. "Wedding" */
+				'section'      => __( 'Part of the page: %s', 'dealroot' ),
+				/* translators: 1: visitor, 2: name of a part of the page */
+				'scrolled'     => __( '%1$s went to “%2$s”', 'dealroot' ),
 				'writing'      => __( 'Filling in a form', 'dealroot' ),
 				'done'         => __( 'Sent a form', 'dealroot' ),
 				'away'         => __( 'Tab hidden or closed', 'dealroot' ),
@@ -216,6 +220,7 @@ class Live_Page {
 					'nudged'  => (string) $row->nudge_state,
 					'page'    => (string) $row->page,
 					'title'   => '' !== $row->title ? html_entity_decode( (string) $row->title, ENT_QUOTES, 'UTF-8' ) : (string) $row->page,
+					'section' => isset( $row->section ) ? html_entity_decode( (string) $row->section, ENT_QUOTES, 'UTF-8' ) : '',
 					'form'    => (string) $row->form,
 					'state'   => (string) $row->state,
 					'pages'   => (int) $row->pages,

@@ -327,7 +327,7 @@
 	 * and which form is being filled in, never what is typed. A random key, kept for this tab
 	 * only, tells the pages of one visitor apart.
 	 */
-	var live = { form: '', state: '', nudge: '', nudged: '', active: Date.now(), opened: Date.now(), reported: false, fast: false, timer: 0, sent: 0 };
+	var live = { form: '', state: '', nudge: '', nudged: '', active: Date.now(), opened: Date.now(), reported: false, section: '', fast: false, timer: 0, sent: 0 };
 
 	function liveKey() {
 		try {
@@ -361,7 +361,7 @@
 		live.sent = Date.now();
 		live.reported = true;
 
-		var data = { id: key, page: trim( window.location.pathname, 191 ), title: trim( document.title, 191 ), form: trim( live.form, 191 ), state: live.state, nudge: trim( live.nudge, 100 ), nudge_state: live.nudged, open: Math.round( ( Date.now() - live.opened ) / 1000 ) };
+		var data = { id: key, page: trim( window.location.pathname, 191 ), title: trim( document.title, 191 ), form: trim( live.form, 191 ), state: live.state, nudge: trim( live.nudge, 100 ), nudge_state: live.nudged, open: Math.round( ( Date.now() - live.opened ) / 1000 ), section: trim( live.section, 100 ) };
 
 		// The answer can hold a message sent from the live screen, and tells whether someone
 		// watches it, which makes the page report more often.
@@ -438,6 +438,69 @@
 		}
 	}
 
+	// The part of a long page the visitor is at, e.g. "Hochzeit" on a one-page site whose menu
+	// leads to parts of the front page: a part is a <section> with an ID, or the target of a link
+	// on the page. Named after the menu link that leads to it, else after its heading.
+	function liveSection() {
+		if ( ( window.scrollY || 0 ) < window.innerHeight * 0.5 ) {
+			return '';
+		}
+
+		var parts = document.querySelectorAll( 'section[id], main [id]:not(section)' );
+		var line = window.innerHeight * 0.35;
+		var found = null;
+
+		for ( var i = 0; i < parts.length; i++ ) {
+			var box = parts[ i ].getBoundingClientRect();
+
+			if ( box.height > 120 && box.top <= line && box.bottom > line && /^[A-Za-z][\w-]{0,60}$/.test( parts[ i ].id ) && ( 'SECTION' === parts[ i ].tagName || document.querySelector( 'a[href$="#' + parts[ i ].id + '"]' ) ) ) {
+				found = parts[ i ];
+			}
+		}
+
+		if ( ! found ) {
+			return '';
+		}
+
+		var link = document.querySelector( 'a[href$="#' + found.id + '"]' );
+		var name = link ? link.textContent.replace( /\s+/g, ' ' ).trim() : '';
+
+		if ( ! name || name.length > 40 ) {
+			var heading = found.querySelector( 'h1, h2, h3' );
+			name = heading ? heading.textContent.replace( /\s+/g, ' ' ).trim() : '';
+		}
+
+		return name.slice( 0, 100 );
+	}
+
+	function watchSections() {
+		var waiting = 0;
+
+		function check() {
+			waiting = 0;
+
+			var section = liveSection();
+
+			if ( section !== live.section ) {
+				live.section = section;
+
+				// Shown on the live screen at once while someone watches it.
+				if ( live.fast ) {
+					window.clearTimeout( live.soon );
+					live.soon = window.setTimeout( livePing, Math.max( 0, 700 - ( Date.now() - live.sent ) ) );
+				}
+			}
+		}
+
+		[ 'scroll', 'hashchange' ].forEach( function ( type ) {
+			window.addEventListener( type, function () {
+				if ( ! waiting ) {
+					waiting = window.setTimeout( check, 'hashchange' === type ? 50 : 400 );
+				}
+			}, { passive: true } );
+		} );
+	}
+
 	function liveState( form, state ) {
 		if ( live.form !== form || live.state !== state ) {
 			live.form = form;
@@ -480,6 +543,7 @@
 		// screen, the new page shows there at once.
 		live.fast = watchedBefore();
 		live.sent = Date.now();
+		watchSections();
 		window.setTimeout( function () {
 			livePing();
 			schedule();

@@ -7997,3 +7997,9 @@ msgstr "Avant : %s"
 
 msgid "Tab hidden or closed"
 msgstr "Onglet masqué ou fermé"
+
+msgid "Part of the page: %s"
+msgstr "Partie de la page : %s"
+
+msgid "%1$s went to “%2$s”"
+msgstr "%1$s est allé à « %2$s »"

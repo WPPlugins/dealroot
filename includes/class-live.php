@@ -161,6 +161,7 @@ class Live {
 			'updated' => $now,
 			'page'    => mb_substr( (string) strtok( sanitize_text_field( (string) ( $sign['page'] ?? '' ) ), '?#' ), 0, 191 ),
 			'title'   => mb_substr( sanitize_text_field( (string) ( $sign['title'] ?? '' ) ), 0, 191 ),
+			'section' => mb_substr( sanitize_text_field( (string) ( $sign['section'] ?? '' ) ), 0, 100 ),
 			'form'    => '' === $state ? '' : mb_substr( sanitize_text_field( (string) ( $sign['form'] ?? '' ) ), 0, 191 ),
 			'state'   => $state,
 		);

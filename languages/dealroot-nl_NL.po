@@ -7932,3 +7932,9 @@ msgstr "Daarvoor: %s"
 
 msgid "Tab hidden or closed"
 msgstr "Tabblad verborgen of gesloten"
+
+msgid "Part of the page: %s"
+msgstr "Deel van de pagina: %s"
+
+msgid "%1$s went to “%2$s”"
+msgstr "%1$s ging naar ‘%2$s’"

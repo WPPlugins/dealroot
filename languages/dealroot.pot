@@ -7161,3 +7161,9 @@ msgstr ""
 
 msgid "Tab hidden or closed"
 msgstr ""
+
+msgid "Part of the page: %s"
+msgstr ""
+
+msgid "%1$s went to “%2$s”"
+msgstr ""

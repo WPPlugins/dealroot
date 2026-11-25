@@ -7930,3 +7930,9 @@ msgstr "Prima: %s"
 
 msgid "Tab hidden or closed"
 msgstr "Scheda nascosta o chiusa"
+
+msgid "Part of the page: %s"
+msgstr "Parte della pagina: %s"
+
+msgid "%1$s went to “%2$s”"
+msgstr "%1$s è andato a «%2$s»"

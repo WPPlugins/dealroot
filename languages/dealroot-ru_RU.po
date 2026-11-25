@@ -7933,3 +7933,9 @@ msgstr "До этого: %s"
 
 msgid "Tab hidden or closed"
 msgstr "Вкладка скрыта или закрыта"
+
+msgid "Part of the page: %s"
+msgstr "Раздел страницы: %s"
+
+msgid "%1$s went to “%2$s”"
+msgstr "%1$s перешёл к «%2$s»"

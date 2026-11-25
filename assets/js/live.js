@@ -79,6 +79,8 @@
 				add( 'sent', format( text.sent, who( visitor ), visitor.form ) );
 			} else if ( visitor.page !== before.page ) {
 				add( 'moved', format( text.moved, who( visitor ), visitor.title ) );
+			} else if ( visitor.section && visitor.section !== before.section ) {
+				add( 'moved', format( text.scrolled, who( visitor ), visitor.section ) );
 			}
 
 			if ( before && visitor.nudged && ( visitor.nudged !== before.nudged || visitor.nudge !== before.nudge ) ) {
@@ -265,7 +267,7 @@
 		visitors.forEach( function ( visitor ) {
 			var path = follow( visitor );
 			var now = status( visitor, path );
-			var sign = JSON.stringify( [ now.key, visitor.c, visitor.where, visitor.title, visitor.page, visitor.form, visitor.way, visitor.paid, visitor.pages, visitor.kind, visitor.browser, visitor.device, visitor.nudged, visitor.nudge, visitor.recording || '', path.at, path.trail ] );
+			var sign = JSON.stringify( [ now.key, visitor.c, visitor.where, visitor.title, visitor.section, visitor.page, visitor.form, visitor.way, visitor.paid, visitor.pages, visitor.kind, visitor.browser, visitor.device, visitor.nudged, visitor.nudge, visitor.recording || '', path.at, path.trail ] );
 
 			ids[ visitor.id ] = true;
 
@@ -311,6 +313,10 @@
 				page.title = visitor.page;
 			}
 			body.appendChild( page );
+
+			if ( visitor.section && ! visitor.state ) {
+				body.appendChild( el( 'p', 'dealroot-live__section', format( text.section, visitor.section ) ) );
+			}
 
 			var where = el( 'p', 'dealroot-live__path' );
 			where.appendChild( el( 'span', 'dealroot-live__url', visitor.page ) );

@@ -7920,3 +7920,9 @@ msgstr "Перед цим: %s"
 
 msgid "Tab hidden or closed"
 msgstr "Вкладка прихована або закрита"
+
+msgid "Part of the page: %s"
+msgstr "Розділ сторінки: %s"
+
+msgid "%1$s went to “%2$s”"
+msgstr "%1$s перейшов до «%2$s»"

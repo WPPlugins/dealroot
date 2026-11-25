@@ -7957,3 +7957,9 @@ msgstr "Wcześniej: %s"
 
 msgid "Tab hidden or closed"
 msgstr "Karta ukryta lub zamknięta"
+
+msgid "Part of the page: %s"
+msgstr "Część strony: %s"
+
+msgid "%1$s went to “%2$s”"
+msgstr "%1$s przeszedł do „%2$s”"

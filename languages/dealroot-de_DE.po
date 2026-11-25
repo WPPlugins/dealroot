@@ -8007,3 +8007,9 @@ msgstr "Davor: %s"
 
 msgid "Tab hidden or closed"
 msgstr "Tab im Hintergrund oder geschlossen"
+
+msgid "Part of the page: %s"
+msgstr "Bereich der Seite: %s"
+
+msgid "%1$s went to “%2$s”"
+msgstr "%1$s ist bei „%2$s“"

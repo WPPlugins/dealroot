@@ -7930,3 +7930,9 @@ msgstr "Antes: %s"
 
 msgid "Tab hidden or closed"
 msgstr "Pestaña oculta o cerrada"
+
+msgid "Part of the page: %s"
+msgstr "Parte de la página: %s"
+
+msgid "%1$s went to “%2$s”"
+msgstr "%1$s fue a «%2$s»"
