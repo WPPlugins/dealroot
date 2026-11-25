@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.6
+Stable tag: 1.0.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -208,6 +208,9 @@ The outlines of the countries and the towns on the maps come from [Natural Earth
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 1.0.7 =
+* Live view: a page that opens in a tab in the background, e.g. after a click on a link and a quick switch to another tab, reports itself once, so the visitor shows on the new page instead of disappearing.
 
 = 1.0.6 =
 * Live view: a visitor who closes the tab or leaves the site goes from the list and the count within about two seconds, instead of up to two and a half minutes. The page says so as it closes; going on to another page of the site does not count as leaving.

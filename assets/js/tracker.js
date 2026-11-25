@@ -327,7 +327,7 @@
 	 * and which form is being filled in, never what is typed. A random key, kept for this tab
 	 * only, tells the pages of one visitor apart.
 	 */
-	var live = { form: '', state: '', nudge: '', nudged: '', active: Date.now(), opened: Date.now(), fast: false, timer: 0, sent: 0 };
+	var live = { form: '', state: '', nudge: '', nudged: '', active: Date.now(), opened: Date.now(), reported: false, fast: false, timer: 0, sent: 0 };
 
 	function liveKey() {
 		try {
@@ -351,11 +351,15 @@
 	function livePing() {
 		var key = liveKey();
 
-		if ( ! key || 'hidden' === document.visibilityState || Date.now() - live.active > 30 * 60000 ) {
+		// A page in a background tab does not report, except once when it has just opened, e.g.
+		// after a click on a link and a quick switch to another tab: the live screen then knows
+		// that the visitor is on it, not gone.
+		if ( ! key || ( 'hidden' === document.visibilityState && live.reported ) || Date.now() - live.active > 30 * 60000 ) {
 			return;
 		}
 
 		live.sent = Date.now();
+		live.reported = true;
 
 		var data = { id: key, page: trim( window.location.pathname, 191 ), title: trim( document.title, 191 ), form: trim( live.form, 191 ), state: live.state, nudge: trim( live.nudge, 100 ), nudge_state: live.nudged, open: Math.round( ( Date.now() - live.opened ) / 1000 ) };
 
@@ -496,6 +500,7 @@
 			if ( event.persisted ) {
 				live.opened = Date.now();
 				live.active = live.opened;
+				live.reported = false;
 				livePing();
 			}
 		} );
