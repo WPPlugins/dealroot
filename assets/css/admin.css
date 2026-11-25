@@ -4467,6 +4467,16 @@ body.dealroot-screen #screen-meta-links {
 	white-space: nowrap;
 }
 
+.dealroot-live__you {
+	flex: none;
+	padding: 1px 8px;
+	border-radius: 999px;
+	background: var(--dr-ink);
+	color: #fff;
+	font-size: 11.5px;
+	font-weight: 650;
+}
+
 .dealroot-live__status {
 	display: inline-flex;
 	flex: none;

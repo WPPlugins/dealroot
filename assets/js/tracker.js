@@ -361,7 +361,7 @@
 		live.sent = Date.now();
 		live.reported = true;
 
-		var data = { id: key, page: trim( window.location.pathname, 191 ), title: trim( document.title, 191 ), form: trim( live.form, 191 ), state: live.state, nudge: trim( live.nudge, 100 ), nudge_state: live.nudged, open: Math.round( ( Date.now() - live.opened ) / 1000 ), section: trim( live.section, 100 ) };
+		var data = { id: key, page: trim( window.location.pathname, 191 ), title: trim( document.title, 191 ), form: trim( live.form, 191 ), state: live.state, nudge: trim( live.nudge, 100 ), nudge_state: live.nudged, open: Math.round( ( Date.now() - live.opened ) / 1000 ), section: trim( live.section, 100 ), staff: config.staff ? 1 : 0 };
 
 		// The answer can hold a message sent from the live screen, and tells whether someone
 		// watches it, which makes the page report more often.

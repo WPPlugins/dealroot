@@ -7939,3 +7939,10 @@ msgstr "Раздел страницы: %s"
 
 msgid "%1$s went to “%2$s”"
 msgstr "%1$s перешёл к «%2$s»"
+
+msgid "You"
+msgstr "Вы"
+
+msgid ""
+"You are logged in to WordPress in this browser tab: this is your own visit."
+msgstr "Вы вошли в WordPress в этой вкладке: это ваш собственный визит."

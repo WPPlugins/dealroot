@@ -7938,3 +7938,11 @@ msgstr "Deel van de pagina: %s"
 
 msgid "%1$s went to “%2$s”"
 msgstr "%1$s ging naar ‘%2$s’"
+
+msgid "You"
+msgstr "Jij"
+
+msgid ""
+"You are logged in to WordPress in this browser tab: this is your own visit."
+msgstr ""
+"Je bent in dit tabblad bij WordPress ingelogd: dit is je eigen bezoek."

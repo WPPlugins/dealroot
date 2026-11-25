@@ -8003,3 +8003,11 @@ msgstr "Partie de la page : %s"
 
 msgid "%1$s went to “%2$s”"
 msgstr "%1$s est allé à « %2$s »"
+
+msgid "You"
+msgstr "Vous"
+
+msgid ""
+"You are logged in to WordPress in this browser tab: this is your own visit."
+msgstr ""
+"Vous êtes connecté à WordPress dans cet onglet : c’est votre propre visite."

@@ -7167,3 +7167,10 @@ msgstr ""
 
 msgid "%1$s went to “%2$s”"
 msgstr ""
+
+msgid "You"
+msgstr ""
+
+msgid ""
+"You are logged in to WordPress in this browser tab: this is your own visit."
+msgstr ""

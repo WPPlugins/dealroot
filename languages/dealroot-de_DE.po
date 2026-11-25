@@ -8013,3 +8013,12 @@ msgstr "Bereich der Seite: %s"
 
 msgid "%1$s went to “%2$s”"
 msgstr "%1$s ist bei „%2$s“"
+
+msgid "You"
+msgstr "Du"
+
+msgid ""
+"You are logged in to WordPress in this browser tab: this is your own visit."
+msgstr ""
+"Du bist in diesem Browser-Tab bei WordPress angemeldet: Das ist dein eigener"
+" Besuch."

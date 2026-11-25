@@ -92,6 +92,8 @@ class Live_Page {
 				'clickedShort' => __( 'Clicked', 'dealroot' ),
 				'notSent'      => __( 'The message could not be sent. The visitor may have left.', 'dealroot' ),
 				'reading'      => __( 'Reading', 'dealroot' ),
+				'you'          => __( 'You', 'dealroot' ),
+				'youTitle'     => __( 'You are logged in to WordPress in this browser tab: this is your own visit.', 'dealroot' ),
 				/* translators: %s: name of a part of the page, e.g. "Wedding" */
 				'section'      => __( 'Part of the page: %s', 'dealroot' ),
 				/* translators: 1: visitor, 2: name of a part of the page */
@@ -220,6 +222,7 @@ class Live_Page {
 					'nudged'  => (string) $row->nudge_state,
 					'page'    => (string) $row->page,
 					'title'   => '' !== $row->title ? html_entity_decode( (string) $row->title, ENT_QUOTES, 'UTF-8' ) : (string) $row->page,
+					'staff'   => ! empty( $row->staff ),
 					'section' => isset( $row->section ) ? html_entity_decode( (string) $row->section, ENT_QUOTES, 'UTF-8' ) : '',
 					'form'    => (string) $row->form,
 					'state'   => (string) $row->state,

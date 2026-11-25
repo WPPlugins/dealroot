@@ -267,7 +267,7 @@
 		visitors.forEach( function ( visitor ) {
 			var path = follow( visitor );
 			var now = status( visitor, path );
-			var sign = JSON.stringify( [ now.key, visitor.c, visitor.where, visitor.title, visitor.section, visitor.page, visitor.form, visitor.way, visitor.paid, visitor.pages, visitor.kind, visitor.browser, visitor.device, visitor.nudged, visitor.nudge, visitor.recording || '', path.at, path.trail ] );
+			var sign = JSON.stringify( [ now.key, visitor.staff, visitor.c, visitor.where, visitor.title, visitor.section, visitor.page, visitor.form, visitor.way, visitor.paid, visitor.pages, visitor.kind, visitor.browser, visitor.device, visitor.nudged, visitor.nudge, visitor.recording || '', path.at, path.trail ] );
 
 			ids[ visitor.id ] = true;
 
@@ -277,7 +277,7 @@
 				return;
 			}
 
-			var item = el( 'li', 'dealroot-live__visitor is-' + now.key );
+			var item = el( 'li', 'dealroot-live__visitor is-' + now.key + ( visitor.staff ? ' is-staff' : '' ) );
 			var device = el( 'div', 'dealroot-live__device' );
 			var body = el( 'div', 'dealroot-live__body' );
 
@@ -297,6 +297,12 @@
 			}
 			place.appendChild( document.createTextNode( visitor.where || text.someone ) );
 			head.appendChild( place );
+
+			if ( visitor.staff ) {
+				var you = el( 'span', 'dealroot-live__you', text.you );
+				you.title = text.youTitle;
+				head.appendChild( you );
+			}
 
 			var pill = el( 'span', 'dealroot-live__status is-' + now.key );
 			pill.appendChild( el( 'span', 'dealroot-live__dot' ) );

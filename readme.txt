@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.9
+Stable tag: 1.0.10
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -208,6 +208,10 @@ The outlines of the countries and the towns on the maps come from [Natural Earth
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 1.0.10 =
+* Live view: your own visits, in a browser in which you are logged in to WordPress, are marked "You", so a test is easy to tell apart from a customer, also with several tabs open.
+* Live view: the buttons of all cards are on one line at the bottom.
 
 = 1.0.9 =
 * Live view: a new visitor shows within about two seconds of opening a page.
