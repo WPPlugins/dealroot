@@ -18,9 +18,6 @@
 	var seenLeads = {};
 	var events = [];
 	var failures = 0;
-	var timer = 0;
-	var busy = false;
-	var nonce = config.nonce;
 
 	function el( name, className, content ) {
 		var node = document.createElement( name );
@@ -82,8 +79,6 @@
 				add( 'sent', format( text.sent, who( visitor ), visitor.form ) );
 			} else if ( visitor.page !== before.page ) {
 				add( 'moved', format( text.moved, who( visitor ), visitor.title ) );
-			} else if ( visitor.section && visitor.section !== before.section ) {
-				add( 'moved', format( text.scrolled, who( visitor ), visitor.section ) );
 			}
 
 			if ( before && visitor.nudged && ( visitor.nudged !== before.nudged || visitor.nudge !== before.nudge ) ) {
@@ -265,21 +260,12 @@
 		} );
 
 		empty.hidden = visitors.length > 0;
-
-		if ( ! empty.firstChild ) {
-			var open = el( 'a', '', text.look );
-
-			open.href = text.site;
-			open.target = '_blank';
-			open.rel = 'noopener';
-			empty.appendChild( document.createTextNode( text.nobody + ' ' ) );
-			empty.appendChild( open );
-		}
+		empty.textContent = text.nobody;
 
 		visitors.forEach( function ( visitor ) {
 			var path = follow( visitor );
 			var now = status( visitor, path );
-			var sign = JSON.stringify( [ now.key, visitor.staff, visitor.c, visitor.where, visitor.title, visitor.section, visitor.page, visitor.form, visitor.way, visitor.paid, visitor.pages, visitor.kind, visitor.browser, visitor.device, visitor.nudged, visitor.nudge, visitor.recording || '', path.at, path.trail ] );
+			var sign = JSON.stringify( [ now.key, visitor.c, visitor.where, visitor.title, visitor.page, visitor.form, visitor.way, visitor.paid, visitor.pages, visitor.kind, visitor.browser, visitor.device, visitor.nudged, visitor.nudge, visitor.recording || '', path.at, path.trail ] );
 
 			ids[ visitor.id ] = true;
 
@@ -289,7 +275,7 @@
 				return;
 			}
 
-			var item = el( 'li', 'dealroot-live__visitor is-' + now.key + ( visitor.staff ? ' is-staff' : '' ) );
+			var item = el( 'li', 'dealroot-live__visitor is-' + now.key );
 			var device = el( 'div', 'dealroot-live__device' );
 			var body = el( 'div', 'dealroot-live__body' );
 
@@ -310,12 +296,6 @@
 			place.appendChild( document.createTextNode( visitor.where || text.someone ) );
 			head.appendChild( place );
 
-			if ( visitor.staff ) {
-				var you = el( 'span', 'dealroot-live__you', text.you );
-				you.title = text.youTitle;
-				head.appendChild( you );
-			}
-
 			var pill = el( 'span', 'dealroot-live__status is-' + now.key );
 			pill.appendChild( el( 'span', 'dealroot-live__dot' ) );
 			pill.appendChild( document.createTextNode( now.label ) );
@@ -331,10 +311,6 @@
 				page.title = visitor.page;
 			}
 			body.appendChild( page );
-
-			if ( visitor.section && ! visitor.state ) {
-				body.appendChild( el( 'p', 'dealroot-live__section', format( text.section, visitor.section ) ) );
-			}
 
 			var where = el( 'p', 'dealroot-live__path' );
 			where.appendChild( el( 'span', 'dealroot-live__url', visitor.page ) );
@@ -459,12 +435,6 @@
 		var count = visitors.length;
 
 		root.querySelector( '[data-live-count]' ).textContent = count.toLocaleString();
-
-		// The number next to "Live" in the menu of Dealroot.
-		document.querySelectorAll( '[data-dealroot-live-count]' ).forEach( function ( badge ) {
-			badge.textContent = count.toLocaleString();
-			badge.hidden = 0 === count;
-		} );
 		root.querySelector( '[data-live-now]' ).textContent = text.now;
 		root.querySelector( '[data-live-filling]' ).textContent = visitors.filter( function ( v ) {
 			return 'filling' === v.state;
@@ -509,10 +479,8 @@
 		} ) );
 	}
 
-	// The visitors still there. A closed page says so as it closes, and its last sign is then set
-	// back to just before the end, so it leaves within two seconds, while a next page of the
-	// site has time to load. A page that reports every few seconds and has been quiet for three
-	// quarters of a minute was closed without a word.
+	// The visitors still there. A page that reports every few seconds and has been quiet for
+	// three quarters of a minute was closed; the server keeps it a little longer for the counts.
 	function present( all ) {
 		var ids = {};
 
@@ -528,55 +496,18 @@
 		return all.filter( function ( visitor ) {
 			var path = paths[ visitor.id ];
 
-			return visitor.seen < 147 && ! ( path && path.fast && visitor.seen > 45 && visitor.seen < 140 );
-		} );
-	}
-
-	function post( action, data ) {
-		var body = new URLSearchParams();
-
-		body.append( 'action', action );
-		Object.keys( data ).forEach( function ( key ) {
-			body.append( key, data[ key ] );
-		} );
-
-		return window.fetch( config.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body } );
-	}
-
-	// A screen left open overnight outlives its nonce; it gets a new one and goes on, instead of
-	// staying empty until the page is opened again.
-	function renew() {
-		return post( 'dealroot_live_nonce', {} ).then( function ( response ) {
-			return response.json();
-		} ).then( function ( result ) {
-			if ( ! result || ! result.success ) {
-				throw new Error( 'live' );
-			}
-			nonce = result.data.nonce;
-		} );
-	}
-
-	function ask( retry ) {
-		return post( 'dealroot_live', { nonce: nonce } ).then( function ( response ) {
-			if ( 403 === response.status && retry ) {
-				return renew().then( function () {
-					return ask( false );
-				} );
-			}
-
-			return response.json();
+			return ! ( path && path.fast && visitor.seen > 45 );
 		} );
 	}
 
 	function update() {
-		if ( busy ) {
-			return;
-		}
+		var body = new URLSearchParams();
+		body.append( 'action', 'dealroot_live' );
+		body.append( 'nonce', config.nonce );
 
-		busy = true;
-		window.clearTimeout( timer );
-
-		ask( true ).then( function ( result ) {
+		window.fetch( config.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body } ).then( function ( response ) {
+			return response.json();
+		} ).then( function ( result ) {
 			if ( ! result || ! result.success ) {
 				throw new Error( 'live' );
 			}
@@ -598,19 +529,9 @@
 		} ).then( function () {
 			// Slower while the tab is in the background or the connection fails.
 			var wait = 'hidden' === document.visibilityState ? config.refresh * 4 : config.refresh * Math.min( 8, 1 + failures );
-
-			busy = false;
-			timer = window.setTimeout( update, wait );
+			window.setTimeout( update, wait );
 		} );
 	}
-
-	// The browser slows the timer of a tab in the background down to once a minute or less; back
-	// in front, the screen is brought up to date at once.
-	document.addEventListener( 'visibilitychange', function () {
-		if ( 'visible' === document.visibilityState ) {
-			update();
-		}
-	} );
 
 	update();
 } )();

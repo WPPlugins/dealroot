@@ -21,13 +21,6 @@ defined( 'ABSPATH' ) || exit;
 class Shell {
 
 	/**
-	 * The Dealroot screens of the admin menu before it was shortened to one item per group.
-	 *
-	 * @var string[]|null
-	 */
-	private static $menu = null;
-
-	/**
 	 * Screens in the bar, in their order. Add-ons add theirs with the dealroot_admin_screens filter.
 	 *
 	 * @return array<string, array{label: string, page: string, capability: string, order: int}>
@@ -42,14 +35,12 @@ class Shell {
 
 		$screens = array(
 			'overview' => array(
-				'group'      => 'overview',
 				'label'      => __( 'Overview', 'dealroot' ),
 				'page'       => Admin::PAGE,
 				'capability' => Admin::capability(),
 				'order'      => 10,
 			),
 			'live'     => array(
-				'group'      => 'leads',
 				'label'      => __( 'Live', 'dealroot' ),
 				'page'       => Live_Page::PAGE,
 				'capability' => Admin::capability(),
@@ -57,7 +48,6 @@ class Shell {
 				'live'       => Live::count(),
 			),
 			'leads'    => array(
-				'group'      => 'leads',
 				'label'      => __( 'Leads', 'dealroot' ),
 				'page'       => Admin::LEADS_PAGE,
 				'capability' => Admin::capability(),
@@ -65,42 +55,29 @@ class Shell {
 				'count'      => Leads::status_counts()['new'],
 			),
 			'ask'      => array(
-				'group'      => 'reports',
-				'label'      => __( 'Ask a question', 'dealroot' ),
+				'label'      => __( 'Ask', 'dealroot' ),
 				'page'       => Ask_Page::PAGE,
 				'capability' => Admin::capability(),
 				'order'      => 27,
 			),
 			'reports'  => array(
-				'group'      => 'reports',
 				'label'      => __( 'Reports', 'dealroot' ),
 				'page'       => Reports_Page::PAGE,
 				'capability' => Admin::capability(),
 				'order'      => 14,
 			),
 			'forms'    => array(
-				'group'      => 'website',
 				'label'      => __( 'Forms', 'dealroot' ),
 				'page'       => Forms_Page::PAGE,
 				'capability' => 'manage_options',
 				'order'      => 30,
 			),
 			'settings' => array(
-				'group'      => 'settings',
 				'label'      => __( 'Settings', 'dealroot' ),
 				'page'       => Admin::SETTINGS_PAGE,
 				'capability' => 'manage_options',
 				'order'      => 90,
 			),
-		);
-
-		$screens['features'] = array(
-			'label'      => __( 'All features', 'dealroot' ),
-			'page'       => Features_Page::PAGE,
-			'group'      => 'settings',
-			'capability' => 'manage_options',
-			'order'      => 99,
-			'hidden'     => true,
 		);
 
 		/**
@@ -111,13 +88,13 @@ class Shell {
 		$screens = (array) apply_filters( 'dealroot_admin_screens', $screens );
 
 		// A screen that was taken out of the menu, e.g. for a white label, leaves the bar too.
-		$menu = null !== self::$menu ? self::$menu : wp_list_pluck( (array) ( $submenu[ Admin::PAGE ] ?? array() ), 2 );
+		$menu = wp_list_pluck( (array) ( $submenu[ Admin::PAGE ] ?? array() ), 2 );
 
 		$screens = array_filter(
 			$screens,
 			static function ( $screen ) use ( $menu ) {
 				return ! empty( $screen['label'] ) && ! empty( $screen['page'] )
-					&& ( ! $menu || ! empty( $screen['hidden'] ) || in_array( $screen['page'], $menu, true ) )
+					&& ( ! $menu || in_array( $screen['page'], $menu, true ) )
 					&& current_user_can( $screen['capability'] ?? 'manage_options' );
 			}
 		);
@@ -134,88 +111,6 @@ class Shell {
 		}
 
 		return $screens;
-	}
-
-	/**
-	 * The groups of the bar, in their order: a few words a person looks for, each with its
-	 * screens as tabs below the bar.
-	 *
-	 * @return array<string, string> Group key => label.
-	 */
-	public static function groups() {
-		/**
-		 * Filters the groups of the bar.
-		 *
-		 * @param array<string, string> $groups Group key => label.
-		 */
-		return (array) apply_filters(
-			'dealroot_admin_groups',
-			array(
-				'overview' => __( 'Overview', 'dealroot' ),
-				'leads'    => __( 'Leads', 'dealroot' ),
-				'reports'  => __( 'Reports', 'dealroot' ),
-				'website'  => __( 'Your website', 'dealroot' ),
-				'ads'      => __( 'Ads', 'dealroot' ),
-				'settings' => __( 'Settings', 'dealroot' ),
-			)
-		);
-	}
-
-	/**
-	 * Group of a screen; a screen without one gets its own place in the bar.
-	 *
-	 * @param string $key    Screen key.
-	 * @param array  $screen Screen.
-	 * @return string
-	 */
-	private static function group_of( $key, array $screen ) {
-		return isset( $screen['group'] ) && isset( self::groups()[ $screen['group'] ] ) ? (string) $screen['group'] : (string) $key;
-	}
-
-	/**
-	 * Shortens the Dealroot part of the admin menu to one item per group, named like the group,
-	 * as in the bar: the other screens are reached by the tabs and stay where they are.
-	 */
-	public static function shorten_menu() {
-		global $submenu;
-
-		if ( empty( $submenu[ Admin::PAGE ] ) ) {
-			return;
-		}
-
-		self::$menu = wp_list_pluck( $submenu[ Admin::PAGE ], 2 );
-
-		$labels = self::groups();
-		$first  = array();
-		$others = array();
-
-		foreach ( self::screens() as $key => $screen ) {
-			$group = self::group_of( $key, $screen );
-
-			if ( ! isset( $first[ $group ] ) ) {
-				$first[ $group ] = $screen['page'];
-			} else {
-				$others[] = $screen['page'];
-			}
-		}
-
-		$pages = array_flip( $first );
-		$page  = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only which item is current.
-
-		// A screen reached by a tab marks the item of its group as current.
-		foreach ( self::screens() as $key => $screen ) {
-			if ( $screen['page'] === $page && in_array( $page, $others, true ) ) {
-				$GLOBALS['submenu_file'] = $first[ self::group_of( $key, $screen ) ]; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Highlights our own item.
-			}
-		}
-
-		foreach ( $submenu[ Admin::PAGE ] as $index => $item ) {
-			if ( in_array( $item[2], $others, true ) ) {
-				unset( $submenu[ Admin::PAGE ][ $index ] );
-			} elseif ( isset( $pages[ $item[2] ], $labels[ $pages[ $item[2] ] ] ) ) {
-				$submenu[ Admin::PAGE ][ $index ][0] = $labels[ $pages[ $item[2] ] ]; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Only the label of our own item.
-			}
-		}
 	}
 
 	/**
@@ -315,49 +210,16 @@ class Shell {
 				<?php endif; ?>
 				<span><?php esc_html_e( 'Dealroot', 'dealroot' ); ?></span>
 			</a>
-			<?php
-			$screens = self::screens();
-			$labels  = self::groups();
-			$groups  = array();
-
-			foreach ( $screens as $key => $screen ) {
-				$groups[ self::group_of( $key, $screen ) ][ $key ] = $screen;
-			}
-
-			// The groups in their own order, screens without a group where their first screen is.
-			uksort(
-				$groups,
-				static function ( $a, $b ) use ( $labels ) {
-					$order = array_flip( array_keys( $labels ) );
-
-					return ( $order[ $a ] ?? 50 ) <=> ( $order[ $b ] ?? 50 );
-				}
-			);
-
-			$active = isset( $screens[ $current ] ) ? self::group_of( $current, $screens[ $current ] ) : '';
-			?>
 			<ul class="dealroot-appbar__screens">
-				<?php foreach ( $groups as $group => $members ) : ?>
-					<?php
-					$first = reset( $members );
-					$count = 0;
-					$live  = null;
-
-					foreach ( $members as $member ) {
-						$count += (int) ( $member['count'] ?? 0 );
-						$live   = isset( $member['live'] ) ? (int) $member['live'] : $live;
-					}
-
-					$label = 1 === count( $members ) && ! isset( $labels[ $group ] ) ? $first['label'] : ( $labels[ $group ] ?? $first['label'] );
-					?>
+				<?php foreach ( self::screens() as $key => $screen ) : ?>
 					<li>
-						<a href="<?php echo esc_url( self::url( $first['page'] ) ); ?>"<?php echo $group === $active ? ' class="is-current" aria-current="page"' : ''; ?>>
-							<?php echo esc_html( $label ); ?>
-							<?php if ( null !== $live ) : ?>
-								<span class="dealroot-appbar__live" data-dealroot-live-count<?php echo $live > 0 ? '' : ' hidden'; ?>><?php echo esc_html( number_format_i18n( $live ) ); ?></span>
+						<a href="<?php echo esc_url( self::url( $screen['page'] ) ); ?>"<?php echo $key === $current ? ' class="is-current" aria-current="page"' : ''; ?>>
+							<?php echo esc_html( $screen['label'] ); ?>
+							<?php if ( isset( $screen['live'] ) && $screen['live'] > 0 ) : ?>
+								<span class="dealroot-appbar__live"><?php echo esc_html( number_format_i18n( (int) $screen['live'] ) ); ?></span>
 							<?php endif; ?>
-							<?php if ( $count > 0 ) : ?>
-								<span class="dealroot-appbar__count"><?php echo esc_html( number_format_i18n( $count ) ); ?></span>
+							<?php if ( ! empty( $screen['count'] ) ) : ?>
+								<span class="dealroot-appbar__count"><?php echo esc_html( number_format_i18n( (int) $screen['count'] ) ); ?></span>
 							<?php endif; ?>
 						</a>
 					</li>
@@ -365,36 +227,6 @@ class Shell {
 			</ul>
 		</nav>
 		<?php
-		$tabs = '' !== $active ? (array) ( $groups[ $active ] ?? array() ) : array();
-
-		if ( count( $tabs ) > 1 ) :
-			?>
-			<nav class="dealroot-subnav" aria-label="<?php echo esc_attr( $labels[ $active ] ?? '' ); ?>">
-				<?php foreach ( $tabs as $key => $screen ) : ?>
-					<a href="<?php echo esc_url( self::url( $screen['page'] ) ); ?>"<?php echo $key === $current ? ' class="is-current" aria-current="page"' : ''; ?>>
-						<?php echo esc_html( $screen['label'] ); ?>
-						<?php if ( isset( $screen['live'] ) ) : ?>
-							<span class="dealroot-appbar__live" data-dealroot-live-count="always"><?php echo esc_html( number_format_i18n( (int) $screen['live'] ) ); ?></span>
-						<?php endif; ?>
-						<?php if ( ! empty( $screen['count'] ) ) : ?>
-							<span class="dealroot-appbar__count"><?php echo esc_html( number_format_i18n( (int) $screen['count'] ) ); ?></span>
-						<?php endif; ?>
-					</a>
-				<?php endforeach; ?>
-			</nav>
-			<?php
-		endif;
-
-		if ( 'live' !== $current && Live::enabled() ) {
-			// The number next to "Live" stays current on the other screens too.
-			wp_print_inline_script_tag(
-				sprintf(
-					'(function(){var b=document.querySelectorAll("[data-dealroot-live-count]");if(!b.length||!window.fetch){return;}function u(){if("hidden"===document.visibilityState){return;}var d=new URLSearchParams();d.append("action","dealroot_live_count");d.append("nonce",%1$s);fetch(%2$s,{method:"POST",credentials:"same-origin",body:d}).then(function(r){return r.json();}).then(function(r){if(r&&r.success){b.forEach(function(e){e.textContent=Number(r.data).toLocaleString();e.hidden=0===Number(r.data)&&"always"!==e.getAttribute("data-dealroot-live-count");});}}).catch(function(){});}setInterval(u,15000);document.addEventListener("visibilitychange",u);})();',
-					wp_json_encode( wp_create_nonce( 'dealroot_live_count' ) ),
-					wp_json_encode( admin_url( 'admin-ajax.php' ) )
-				)
-			);
-		}
 	}
 
 	/**

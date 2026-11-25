@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  */
 class Installer {
 
-	const DB_VERSION        = '23';
+	const DB_VERSION        = '21';
 	const DB_VERSION_OPTION = 'dealroot_db_version';
 	const CLEANUP_HOOK      = 'dealroot_daily_cleanup';
 
@@ -351,8 +351,6 @@ class Installer {
 			lon decimal(6,2) NOT NULL DEFAULT 0,
 			nudge varchar(100) NOT NULL DEFAULT '',
 			nudge_state varchar(8) NOT NULL DEFAULT '',
-			section varchar(100) NOT NULL DEFAULT '',
-			staff tinyint(1) unsigned NOT NULL DEFAULT 0,
 			push varchar(20) NOT NULL DEFAULT '',
 			PRIMARY KEY  (id),
 			KEY updated (updated),

@@ -577,7 +577,6 @@ class Attribution {
 			__( 'Source', 'dealroot' )       => $columns['source'] ?? '',
 			__( 'Medium', 'dealroot' )       => $columns['medium'] ?? '',
 			__( 'Campaign', 'dealroot' )     => $columns['campaign'] ?? '',
-			__( 'Keyword', 'dealroot' )      => self::keyword_of( $columns ),
 			__( 'Landing page', 'dealroot' ) => $columns['landing_page'] ?? '',
 		);
 
@@ -586,28 +585,6 @@ class Attribution {
 		}
 
 		return array_filter( $rows, 'strlen' );
-	}
-
-	/**
-	 * The keyword of the visit that led to the lead, from utm_term of the latest or the first visit.
-	 *
-	 * @param array $columns Lead columns with the stored attribution.
-	 * @return string
-	 */
-	public static function keyword_of( array $columns ) {
-		$attribution = json_decode( (string) ( $columns['attribution'] ?? '' ), true );
-
-		if ( ! is_array( $attribution ) ) {
-			return '';
-		}
-
-		foreach ( array( 'last', 'first' ) as $touch ) {
-			if ( ! empty( $attribution[ $touch ]['utm_term'] ) ) {
-				return (string) $attribution[ $touch ]['utm_term'];
-			}
-		}
-
-		return '';
 	}
 
 	/**
@@ -647,28 +624,6 @@ class Attribution {
 			'walk_in'        => __( 'Walk-in', 'dealroot' ),
 			'word_of_mouth'  => __( 'Word of mouth', 'dealroot' ),
 			''               => __( 'Not tracked', 'dealroot' ),
-		);
-	}
-
-	/**
-	 * What each channel means, shown when pointing at its name.
-	 *
-	 * @return array<string, string>
-	 */
-	public static function channel_hints() {
-		return array(
-			'paid_search'    => __( 'Ads on Google, Bing and other search engines: the link carried an ad click ID or a paid campaign.', 'dealroot' ),
-			'paid_social'    => __( 'Ads on Facebook, Instagram, TikTok, LinkedIn and other social networks.', 'dealroot' ),
-			'display'        => __( 'Banner and video ads on other websites.', 'dealroot' ),
-			'organic_search' => __( 'Unpaid results of Google, Bing, DuckDuckGo and other search engines.', 'dealroot' ),
-			'organic_social' => __( 'Posts and profiles on social networks, without an ad.', 'dealroot' ),
-			'ai_assistant'   => __( 'Links in answers of ChatGPT, Perplexity, Gemini, Copilot and other AI assistants.', 'dealroot' ),
-			'email'          => __( 'Links in newsletters and emails.', 'dealroot' ),
-			'affiliate'      => __( 'Links of partners and affiliates.', 'dealroot' ),
-			'referral'       => __( 'Links on other websites, e.g. directories, blogs or partners.', 'dealroot' ),
-			'direct'         => __( 'Typed the address, used a bookmark, or came from an app that does not say where the link was, e.g. WhatsApp or a PDF.', 'dealroot' ),
-			'other'          => __( 'Links with a campaign that fits no other channel.', 'dealroot' ),
-			''               => __( 'Sent before Dealroot recorded sources, or while the visitor had not agreed to tracking.', 'dealroot' ),
 		);
 	}
 

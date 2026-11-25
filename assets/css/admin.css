@@ -255,58 +255,6 @@ body.dealroot-screen #screen-meta-links {
 	}
 }
 
-/* The screens of the chosen part, as tabs below the bar. */
-.dealroot-subnav {
-	display: flex;
-	gap: 4px;
-	margin-inline: -22px -20px;
-	padding: 0 24px;
-	overflow-x: auto;
-	border-bottom: 1px solid var(--dr-line-soft);
-	background: #fff;
-	scrollbar-width: none;
-}
-
-.dealroot-subnav::-webkit-scrollbar {
-	display: none;
-}
-
-.dealroot-app .dealroot-subnav a {
-	position: relative;
-	display: flex;
-	align-items: center;
-	gap: 7px;
-	padding: 12px 12px 11px;
-	color: var(--dr-sage);
-	font-size: 14px;
-	font-weight: 550;
-	text-decoration: none;
-	white-space: nowrap;
-}
-
-.dealroot-app .dealroot-subnav a:hover {
-	color: var(--dr-ink);
-}
-
-.dealroot-app .dealroot-subnav a.is-current {
-	color: var(--dr-forest);
-}
-
-.dealroot-subnav a.is-current::after {
-	content: "";
-	position: absolute;
-	inset-inline: 12px;
-	bottom: -1px;
-	height: 3px;
-	border-radius: 3px 3px 0 0;
-	background: var(--dr-forest);
-}
-
-.dealroot-app .dealroot-subnav a:focus-visible {
-	outline: 2px solid var(--dr-forest);
-	outline-offset: -4px;
-}
-
 /* Head of a screen */
 
 .dealroot-head {
@@ -3210,70 +3158,6 @@ body.dealroot-screen #screen-meta-links {
 	scrollbar-width: thin;
 }
 
-.dealroot-settings__find {
-	display: block;
-	margin: 0 0 14px;
-}
-
-.dealroot-app .dealroot-settings__find input {
-	width: 100%;
-	min-height: 38px;
-	padding: 6px 12px;
-	border: 1px solid var(--dr-line);
-	border-radius: 8px;
-	background: #fff;
-	font-size: 14px;
-}
-
-/* One section at a time, or every setting that matches the search. */
-.dealroot-settings__form.is-paged:not(.is-searching) .dealroot-settings__section:not(.is-shown),
-.dealroot-settings__form.is-searching .dealroot-settings__section:not(.is-found),
-.dealroot-settings__form.is-searching .dealroot-setting.is-hidden {
-	display: none;
-}
-
-.dealroot-settings__form.is-paged:not(.is-searching) .dealroot-settings__section.is-shown {
-	min-height: 320px;
-}
-
-.dealroot-settings__none {
-	color: var(--dr-sage);
-}
-
-.dealroot-app .dealroot-settings__nav li a {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 2px 8px;
-	align-items: center;
-	justify-content: space-between;
-}
-
-/* A long name keeps its line; the state moves below it when both do not fit. */
-.dealroot-settings__nav li a > span:first-child {
-	flex: 1 1 9em;
-}
-
-.dealroot-settings__state {
-	flex: none;
-	padding: 1px 8px;
-	border-radius: 999px;
-	background: var(--dr-line-soft);
-	color: var(--dr-sage);
-	font-size: 11.5px;
-	font-weight: 600;
-	white-space: nowrap;
-}
-
-.dealroot-settings__state.is-on {
-	background: var(--dr-mint);
-	color: var(--dr-forest);
-}
-
-.dealroot-settings__state.is-todo {
-	background: var(--dr-warn-soft);
-	color: var(--dr-warn);
-}
-
 .dealroot-settings__group {
 	margin: 18px 0 6px;
 	color: var(--dr-ink);
@@ -4343,10 +4227,6 @@ body.dealroot-screen #screen-meta-links {
 	line-height: 1.5;
 }
 
-.dealroot-appbar__live[hidden] {
-	display: none;
-}
-
 .dealroot-appbar__live::before {
 	width: 6px;
 	height: 6px;
@@ -4554,22 +4434,8 @@ body.dealroot-screen #screen-meta-links {
 }
 
 .dealroot-live__body {
-	display: flex;
 	flex: 1;
-	flex-direction: column;
-	align-items: flex-start;
 	min-width: 0;
-}
-
-.dealroot-live__body > * {
-	max-width: 100%;
-}
-
-.dealroot-live__visitor-head,
-.dealroot-live__page,
-.dealroot-live__path,
-.dealroot-live__trail {
-	align-self: stretch;
 }
 
 .dealroot-live__visitor-head {
@@ -4585,16 +4451,6 @@ body.dealroot-screen #screen-meta-links {
 	font-size: 13.5px;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-}
-
-.dealroot-live__you {
-	flex: none;
-	padding: 1px 8px;
-	border-radius: 999px;
-	background: var(--dr-ink);
-	color: #fff;
-	font-size: 11.5px;
-	font-weight: 650;
 }
 
 .dealroot-live__status {
@@ -4654,20 +4510,8 @@ body.dealroot-screen #screen-meta-links {
 	white-space: nowrap;
 }
 
-.dealroot-live__section {
-	display: inline-block;
-	margin: 4px 0 0;
-	padding: 1px 8px;
-	border-radius: 6px;
-	background: var(--dr-info-soft);
-	color: var(--dr-info);
-	font-size: 12.5px;
-	font-weight: 600;
-}
-
 .dealroot-live__path {
 	display: flex;
-	align-items: baseline;
 	gap: 8px;
 	margin: 2px 0 0;
 	color: var(--dr-sage);
@@ -4706,7 +4550,6 @@ body.dealroot-screen #screen-meta-links {
 
 .dealroot-live__chip {
 	display: inline-flex;
-	white-space: nowrap;
 	align-items: center;
 	gap: 5px;
 	padding: 2px 8px;
@@ -4744,10 +4587,8 @@ body.dealroot-screen #screen-meta-links {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	align-self: stretch;
 	gap: 12px;
-	margin-top: auto;
-	padding-top: 12px;
+	margin-top: 10px;
 }
 
 .dealroot-live__actions:empty {
@@ -6844,18 +6685,7 @@ body.dealroot-screen #screen-meta-links {
 	border-bottom: 1px solid var(--dr-line);
 }
 
-.dealroot-app .dealroot-advice__tab.has-alert::after {
-	content: "";
-	display: inline-block;
-	width: 8px;
-	height: 8px;
-	margin-inline-start: 7px;
-	border-radius: 50%;
-	background: var(--dr-alert);
-	vertical-align: 1px;
-}
-
-.dealroot-advice__tab {
+.dealroot-app .dealroot-advice__tab {
 	padding: 9px 14px;
 	border: 1px solid transparent;
 	border-bottom: 0;
@@ -7628,247 +7458,4 @@ body.dealroot-screen #screen-meta-links {
 	margin-right: 4px;
 	vertical-align: -2px;
 	color: var(--dr-sage);
-}
-
-/* What Dealroot does: every feature with its state and one click to switch it on. */
-.dealroot-features__meter {
-	overflow: hidden;
-	height: 8px;
-	margin: 0 0 26px;
-	border-radius: 999px;
-	background: var(--dr-line-soft);
-}
-
-.dealroot-features__meter span {
-	display: block;
-	height: 100%;
-	border-radius: inherit;
-	background: var(--dr-forest);
-}
-
-.dealroot-features__group + .dealroot-features__group {
-	margin-top: 30px;
-}
-
-.dealroot-app .dealroot-features__group h2 {
-	margin: 0 0 12px;
-	font-size: 17px;
-}
-
-.dealroot-features__list {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr));
-	gap: 12px;
-	margin: 0;
-	padding: 0;
-	list-style: none;
-}
-
-.dealroot-feature {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-	margin: 0;
-	padding: 16px;
-	border: 1px solid var(--dr-line-soft);
-	border-radius: var(--dr-radius);
-	background: #fff;
-}
-
-.dealroot-feature.is-on {
-	border-color: #bfd9ca;
-}
-
-.dealroot-feature.is-just {
-	box-shadow: 0 0 0 3px var(--dr-marker-soft);
-}
-
-.dealroot-feature__head {
-	display: flex;
-	gap: 10px;
-	align-items: flex-start;
-	justify-content: space-between;
-}
-
-.dealroot-app .dealroot-feature h3 {
-	margin: 0;
-	font-size: 14.5px;
-	line-height: 1.35;
-}
-
-.dealroot-app .dealroot-feature p {
-	flex: 1;
-	margin: 0;
-	color: var(--dr-sage);
-	font-size: 13px;
-}
-
-.dealroot-feature__action {
-	display: flex;
-	min-height: 34px;
-	align-items: center;
-}
-
-.dealroot-feature__action form {
-	margin: 0;
-}
-
-.dealroot-switch-button {
-	display: inline-flex;
-	gap: 9px;
-	align-items: center;
-	padding: 6px 12px 6px 8px;
-	border: 1px solid var(--dr-line);
-	border-radius: 999px;
-	background: #fff;
-	color: var(--dr-ink);
-	font: inherit;
-	font-size: 13px;
-	font-weight: 600;
-	cursor: pointer;
-}
-
-.dealroot-switch-button:hover {
-	border-color: var(--dr-forest);
-}
-
-.dealroot-switch-button:focus-visible {
-	outline: 2px solid var(--dr-forest);
-	outline-offset: 2px;
-}
-
-.dealroot-switch-button__track {
-	position: relative;
-	width: 30px;
-	height: 18px;
-	border-radius: 999px;
-	background: var(--dr-line-strong);
-}
-
-.dealroot-switch-button__track::after {
-	content: "";
-	position: absolute;
-	top: 2px;
-	left: 2px;
-	width: 14px;
-	height: 14px;
-	border-radius: 50%;
-	background: #fff;
-}
-
-.dealroot-switch-button.is-on .dealroot-switch-button__track {
-	background: var(--dr-forest);
-}
-
-.dealroot-switch-button.is-on .dealroot-switch-button__track::after {
-	left: 14px;
-}
-
-/* Column names with an explanation. */
-.dealroot-tip {
-	border-bottom: 1px dotted currentColor;
-	cursor: help;
-}
-
-.dealroot-tip:focus-visible {
-	outline: 2px solid var(--dr-forest);
-	outline-offset: 2px;
-}
-
-.dealroot-tip-box {
-	position: absolute;
-	z-index: 100000;
-	max-width: 260px;
-	padding: 8px 11px;
-	border-radius: 8px;
-	background: var(--dr-ink, #1c2b25);
-	color: #fff;
-	font-size: 12.5px;
-	font-weight: 400;
-	line-height: 1.45;
-	text-align: start;
-	pointer-events: none;
-	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
-}
-
-/* Fields the form sent by itself, one click away. */
-.dealroot-fields__more {
-	margin-top: 10px;
-}
-
-.dealroot-fields__more > summary {
-	color: var(--dr-sage);
-	font-size: 13px;
-	cursor: pointer;
-}
-
-.dealroot-fields__more[open] > summary {
-	margin-bottom: 6px;
-}
-
-.dealroot-onboarding__more {
-	margin: 16px 0 0;
-	font-weight: 600;
-}
-
-/* An empty screen offers the next step. */
-.dealroot-empty-action {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px 14px;
-	align-items: center;
-	justify-content: center;
-	margin: 14px 0 0;
-}
-
-/* Did they become customers? */
-.dealroot-outcomes__list {
-	margin: 12px 0 0;
-	padding: 0;
-	list-style: none;
-}
-
-.dealroot-outcome {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 10px 20px;
-	align-items: center;
-	justify-content: space-between;
-	margin: 0;
-	padding: 12px 0;
-	border-top: 1px solid var(--dr-line-soft);
-}
-
-.dealroot-outcome__who {
-	display: flex;
-	flex: 1 1 280px;
-	flex-direction: column;
-	gap: 2px;
-	min-width: 0;
-}
-
-.dealroot-outcome__who .dealroot-muted {
-	font-size: 13px;
-}
-
-.dealroot-outcome__answer {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px;
-	align-items: center;
-	margin: 0;
-}
-
-.dealroot-app .dealroot-outcome__amount input {
-	width: 9.5em;
-	min-height: 32px;
-	padding: 4px 10px;
-	border: 1px solid var(--dr-line);
-	border-radius: 8px;
-	font-size: 13px;
-}
-
-/* Fallback buttons for a browser without JavaScript. */
-.js .dealroot-app .hide-if-js {
-	display: none;
 }

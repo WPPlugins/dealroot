@@ -77,7 +77,6 @@ class Settings {
 				'webhook_url'         => '',
 				'webhook_secret'      => '',
 				'digest_enabled'      => 1,
-				'ask_outcome'         => 1,
 				'digest_recipients'   => '',
 				'gads_conversion'     => 'Dealroot - Won',
 				'msads_conversion'    => 'Dealroot - Won',
@@ -150,7 +149,6 @@ class Settings {
 		$out['remind_waiting']      = empty( $input['remind_waiting'] ) ? 0 : 1;
 		$out['form_stats']          = empty( $input['form_stats'] ) ? 0 : 1;
 		$out['digest_enabled']      = empty( $input['digest_enabled'] ) ? 0 : 1;
-		$out['ask_outcome']         = empty( $input['ask_outcome'] ) ? 0 : 1;
 		$out['digest_recipients']   = implode( ', ', array_filter( array_map( 'sanitize_email', preg_split( '/[\s,;]+/', (string) ( $input['digest_recipients'] ?? '' ) ) ), 'is_email' ) );
 		$out['found_forms']         = empty( $input['found_forms'] ) ? 0 : 1;
 		$out['purchase_orders']     = empty( $input['purchase_orders'] ) ? 0 : 1;

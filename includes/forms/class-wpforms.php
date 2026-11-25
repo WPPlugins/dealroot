@@ -9,7 +9,6 @@ namespace Dealroot\Forms;
 
 use Dealroot\Attribution;
 use Dealroot\Capture;
-use Dealroot\Mail_Tags;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -110,15 +109,6 @@ class WPForms extends Integration {
 			return $content;
 		}
 
-		$summary = esc_html( Attribution::summary_text() );
-
-		// The email templates of WPForms are HTML, where plain line breaks would run together.
-		if ( 'none' !== wpforms_setting( 'email-template', 'classic' ) ) {
-			$summary = nl2br( $summary );
-		}
-
-		Mail_Tags::placed();
-
-		return str_replace( '{dealroot_attribution}', $summary, $content );
+		return str_replace( '{dealroot_attribution}', esc_html( Attribution::summary_text() ), $content );
 	}
 }

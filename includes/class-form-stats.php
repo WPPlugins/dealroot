@@ -189,27 +189,13 @@ class Form_Stats {
 			)
 		);
 
-		$by_field = array();
-
 		foreach ( $fields as $row ) {
 			$form = (string) $row->form;
 
-			if ( ! isset( $forms[ $form ] ) ) {
-				continue;
-			}
-
-			$by_field[ $form ] = ( $by_field[ $form ] ?? 0 ) + (int) $row->left_at;
-
-			if ( (int) $row->left_at > $forms[ $form ]['field_left'] ) {
+			if ( isset( $forms[ $form ] ) && (int) $row->left_at > $forms[ $form ]['field_left'] ) {
 				$forms[ $form ]['field']      = (string) $row->field;
 				$forms[ $form ]['field_left'] = (int) $row->left_at;
 			}
-		}
-
-		// Visits that left without a field record of their own count apart from those that left at a
-		// field, so the larger number is everyone who left; a share can then never pass 100 %.
-		foreach ( $by_field as $form => $left ) {
-			$forms[ $form ]['left'] = max( $forms[ $form ]['left'], $left, $forms[ $form ]['starts'] - $forms[ $form ]['sent'] );
 		}
 
 		return $forms;

@@ -19,11 +19,6 @@ class Rest_Api {
 	const RATE_WINDOW  = 600;
 
 	/**
-	 * Addresses of a cart or checkout, in the languages of Dealroot.
-	 */
-	const CHECKOUT_PATH = '#/(checkout|kasse|warenkorb|cart|bezahlen|zahlung|payment|caisse|panier|carrito|pago|cassa|carrello|afrekenen|winkelwagen|koszyk|kasa|korzina|oformlenie-zakaza)(/|$)#iu';
-
-	/**
 	 * Hooks.
 	 */
 	public function register() {
@@ -350,16 +345,6 @@ class Rest_Api {
 		$embed = sanitize_key( (string) $request->get_param( 'embed' ) );
 		$found = (string) $request->get_param( 'found' );
 
-		// A checkout is no enquiry, also when the payment fails and the buyer tries again: its
-		// name and address are only kept for the order that may follow.
-		if ( '' === $embed && self::is_checkout( (string) $request->get_header( 'referer' ) ) ) {
-			if ( Orders::enabled() ) {
-				Orders::checkout_contact( sanitize_key( (string) $request->get_param( 'key' ) ), Capture::contact_of( $fields ) );
-			}
-
-			return new \WP_REST_Response( array( 'ok' => false ), 200 );
-		}
-
 		// A form the scan did not find is only saved when it was switched on by itself or on
 		// the Forms screen; a newsletter sign-up never is.
 		if ( '' !== $found && ! Form_Discovery::record( $found, $form, (string) $request->get_header( 'referer' ), (string) $request->get_param( 'title' ), self::is_newsletter( $fields ) ) ) {
@@ -480,32 +465,6 @@ class Rest_Api {
 	}
 
 	/**
-	 * Whether a page is the cart or checkout of a shop, by its address.
-	 *
-	 * @param string $url Address of the page the form was sent on.
-	 * @return bool
-	 */
-	public static function is_checkout( $url ) {
-		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
-
-		if ( '' === $path ) {
-			return false;
-		}
-
-		if ( function_exists( 'wc_get_page_id' ) ) {
-			foreach ( array( 'checkout', 'cart' ) as $page ) {
-				$link = get_permalink( wc_get_page_id( $page ) );
-
-				if ( $link && untrailingslashit( (string) wp_parse_url( $link, PHP_URL_PATH ) ) === untrailingslashit( $path ) ) {
-					return true;
-				}
-			}
-		}
-
-		return (bool) preg_match( self::CHECKOUT_PATH, rawurldecode( $path ) );
-	}
-
-	/**
 	 * Sanitized fields of a request.
 	 *
 	 * @param \WP_REST_Request $request Request.
@@ -563,13 +522,6 @@ class Rest_Api {
 			return $denied;
 		}
 
-		// The page is being closed or left.
-		if ( $request->get_param( 'bye' ) ) {
-			Live::leave( (string) $request->get_param( 'id' ), (string) $request->get_param( 'page' ), (int) $request->get_param( 'open' ), (bool) $request->get_param( 'fast' ) );
-
-			return new \WP_REST_Response( array( 'ok' => true ), 200 );
-		}
-
 		$answer = Live::record(
 			(string) $request->get_param( 'id' ),
 			array(
@@ -580,19 +532,8 @@ class Rest_Api {
 				'nudge'       => (string) $request->get_param( 'nudge' ),
 				'nudge_state' => (string) $request->get_param( 'nudge_state' ),
 				'open'        => (int) $request->get_param( 'open' ),
-				'section'     => (string) $request->get_param( 'section' ),
-				'staff'       => (int) $request->get_param( 'staff' ),
 			)
 		);
-
-		/**
-		 * Filters the answer to a sign of an open page, e.g. that someone wants to follow this
-		 * browser tab live, so its recording starts without waiting for a move.
-		 *
-		 * @param array  $answer Answer: ok, push and fast.
-		 * @param string $key    Random key of the browser tab.
-		 */
-		$answer = (array) apply_filters( 'dealroot_live_answer', $answer, (string) $request->get_param( 'id' ) );
 
 		return new \WP_REST_Response( $answer, 200 );
 	}

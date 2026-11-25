@@ -179,25 +179,6 @@ class Capture {
 	}
 
 	/**
-	 * Whether a field holds a phone number: a phone field, or one named like it whose value looks
-	 * like a number to call. A word inside another one does not count, so an order number
-	 * ("Bestellnummer", which contains "tel") is not taken for a phone number.
-	 *
-	 * @param array  $field Normalized field.
-	 * @param string $key   Name and label in lower case.
-	 * @return bool
-	 */
-	private static function is_phone_field( array $field, $key ) {
-		if ( in_array( $field['type'], array( 'tel', 'phone' ), true ) ) {
-			return true;
-		}
-
-		return (bool) preg_match( '/(^|[^\\p{L}])(phone|telephone|tel|telefon|telefono|téléphone|mobil|mobile|handy|móvil|telefoon|telefonu?|телефон|номер)/u', $key )
-			&& (bool) preg_match( '/^\+?[\d\s().\/-]{6,}$/', $field['value'] )
-			&& strlen( (string) preg_replace( '/\D/', '', $field['value'] ) ) >= 6;
-	}
-
-	/**
 	 * Picks name, email and phone from the fields.
 	 *
 	 * @param array $fields Normalized fields.
@@ -219,7 +200,7 @@ class Capture {
 				continue;
 			}
 
-			if ( '' === $phone && self::is_phone_field( $field, $key ) ) {
+			if ( '' === $phone && ( in_array( $field['type'], array( 'tel', 'phone' ), true ) || preg_match( '/phone|tel|mobil|handy|телефон|номер|móvil|téléphone|telefono|numer/u', $key ) ) ) {
 				$phone = mb_substr( $value, 0, 64 );
 				continue;
 			}

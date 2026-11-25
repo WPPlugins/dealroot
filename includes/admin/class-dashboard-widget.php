@@ -48,7 +48,7 @@ class Dashboard_Widget {
 				<li><strong><?php echo esc_html( number_format_i18n( $totals['leads'] ) ); ?></strong> <?php esc_html_e( 'Leads', 'dealroot' ); ?></li>
 				<li><strong><?php echo esc_html( number_format_i18n( $totals['won'] ) ); ?></strong> <?php esc_html_e( 'Won', 'dealroot' ); ?></li>
 				<li><strong><span<?php echo array_sum( $totals['revenue'] ) > 0 ? ' class="dealroot-underline"' : ''; ?>><?php echo esc_html( Format::money_list( $totals['revenue'] ) ); ?></span></strong> <?php esc_html_e( 'Revenue', 'dealroot' ); ?></li>
-				<li><strong><?php echo esc_html( number_format_i18n( (int) ( $totals['clicks']['_total'] ?? 0 ) ) ); ?></strong> <?php esc_html_e( 'Calls and chats', 'dealroot' ); ?></li>
+				<li><strong><?php echo esc_html( number_format_i18n( (int) ( $totals['clicks']['_total'] ?? 0 ) ) ); ?></strong> <?php esc_html_e( 'Contact clicks', 'dealroot' ); ?></li>
 			</ul>
 
 			<?php if ( $breakdown ) : ?>

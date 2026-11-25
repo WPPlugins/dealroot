@@ -228,8 +228,7 @@ class Orders {
 	 * A paid order told by the shop from the server, with the buyer: fills in the lead of the
 	 * order, or wins the open enquiry of the same person, or saves the order.
 	 *
-	 * @param array $order number, value, currency, items, name, email, phone; date (UTC) and quiet
-	 *                     for an order added afterwards.
+	 * @param array $order number, value, currency, items, name, email, phone.
 	 * @return int Lead ID, 0 when the order is not saved.
 	 */
 	public static function paid( $order ) {
@@ -241,8 +240,6 @@ class Orders {
 		$name     = mb_substr( sanitize_text_field( (string) ( $order['name'] ?? '' ) ), 0, 191 );
 		$email    = sanitize_email( (string) ( $order['email'] ?? '' ) );
 		$phone    = mb_substr( sanitize_text_field( (string) ( $order['phone'] ?? '' ) ), 0, 64 );
-		$date     = preg_match( '/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/', (string) ( $order['date'] ?? '' ) ) ? (string) $order['date'] : current_time( 'mysql', true );
-		$quiet    = ! empty( $order['quiet'] );
 
 		if ( ! preg_match( '/^[\w.\-#\/:]{1,64}$/', $number ) || $value <= 0 ) {
 			return 0;
@@ -345,9 +342,7 @@ class Orders {
 			'status'      => 'won',
 			'value'       => $value,
 			'currency'    => $currency,
-			'created_at'  => $date,
-			'updated_at'  => $date,
-			'won_at'      => $date,
+			'won_at'      => current_time( 'mysql', true ),
 			'note'        => $note,
 		);
 
@@ -358,11 +353,8 @@ class Orders {
 			set_transient( 'dealroot_ordsrv_' . md5( $number ), 1, DAY_IN_SECONDS );
 			self::remember_lead( $number, $lead_id );
 
-			// An order added afterwards, with its own date, is not announced as new.
-			if ( ! $quiet ) {
-				/** This action is documented in includes/class-capture.php */
-				do_action( 'dealroot_lead_created', $lead_id, $data );
-			}
+			/** This action is documented in includes/class-capture.php */
+			do_action( 'dealroot_lead_created', $lead_id, $data );
 		}
 
 		return $lead_id;

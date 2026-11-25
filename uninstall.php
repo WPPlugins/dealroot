@@ -31,7 +31,6 @@ delete_option( 'dealroot_geo_database' );
 delete_option( 'dealroot_geo_maxmind' );
 delete_option( 'dealroot_postcodes' );
 delete_option( 'dealroot_ai' );
-delete_option( 'dealroot_outcome_asked' );
 wp_unschedule_hook( 'dealroot_ai_analyze' );
 wp_unschedule_hook( 'dealroot_ai_confirm' );
 wp_unschedule_hook( 'dealroot_telegram_draft' );
@@ -45,7 +44,6 @@ wp_unschedule_hook( 'dealroot_telegram_text' );
 wp_unschedule_hook( 'dealroot_telegram_follow_up' );
 delete_option( 'dealroot_impact_sent' );
 wp_clear_scheduled_hook( 'dealroot_form_alarm' );
-wp_clear_scheduled_hook( 'dealroot_outcome_check' );
 delete_option( 'dealroot_form_alarm' );
 delete_option( 'dealroot_mail_state' );
 delete_option( 'dealroot_away' );
@@ -53,11 +51,6 @@ delete_option( 'dealroot_reply_style' );
 delete_option( 'dealroot_inbox' );
 delete_option( 'dealroot_visits_generation' );
 delete_option( 'dealroot_ai_ideas' );
-delete_option( 'dealroot_sheets' );
-delete_option( 'dealroot_shop_orders_since' );
-delete_post_meta_by_key( '_dealroot_order' );
-delete_transient( 'dealroot_sheets_access' );
-wp_unschedule_hook( 'dealroot_send_sheets' );
 
 // Telegram stops calling the site.
 $dealroot_bot = get_option( 'dealroot_telegram_bot' );

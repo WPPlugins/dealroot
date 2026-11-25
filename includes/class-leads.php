@@ -24,21 +24,6 @@ class Leads {
 	private static $counted = array();
 
 	/**
-	 * What each status means, shown when pointing at it.
-	 *
-	 * @return array<string, string>
-	 */
-	public static function status_hints() {
-		return array(
-			'new'       => __( 'Not answered yet.', 'dealroot' ),
-			'contacted' => __( 'You answered, called or wrote back.', 'dealroot' ),
-			'qualified' => __( 'A real prospect: what they need and their budget fit. Connected ad platforms learn that this click was worth it.', 'dealroot' ),
-			'won'       => __( 'Became a customer. Enter the amount: it counts in your reports and for the ads that brought them.', 'dealroot' ),
-			'lost'      => __( 'Did not become a customer. The reason shows why deals are lost.', 'dealroot' ),
-		);
-	}
-
-	/**
 	 * Translated status labels.
 	 *
 	 * @return array

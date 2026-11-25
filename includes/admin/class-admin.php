@@ -110,8 +110,6 @@ class Admin {
 	 */
 	public function register() {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
-		// After every plugin changed the menu, before it is shown.
-		add_action( 'admin_head', array( Shell::class, 'shorten_menu' ) );
 		add_action( 'admin_init', array( new Settings_Page(), 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_action( 'admin_post_dealroot_update_lead', array( $this, 'handle_update' ) );
@@ -132,7 +130,6 @@ class Admin {
 		( new Dashboard_Widget() )->register();
 		( new Site_Icons() )->register();
 		( new Forms_Page() )->register();
-		( new Features_Page() )->register();
 		( new Report_Page() )->register();
 		add_filter( 'plugin_action_links_' . plugin_basename( DEALROOT_FILE ), array( $this, 'action_links' ) );
 		add_filter( 'set-screen-option', array( $this, 'save_screen_option' ), 10, 3 );
@@ -166,9 +163,6 @@ class Admin {
 		$this->ask_hook      = (string) add_submenu_page( self::PAGE, __( 'Ask about your leads', 'dealroot' ), __( 'Ask', 'dealroot' ), self::capability(), Ask_Page::PAGE, array( new Ask_Page(), 'render' ) );
 		$this->forms_hook    = (string) add_submenu_page( self::PAGE, __( 'Forms', 'dealroot' ), __( 'Forms', 'dealroot' ), 'manage_options', Forms_Page::PAGE, array( new Forms_Page(), 'render' ) );
 		$this->settings_hook = (string) add_submenu_page( self::PAGE, __( 'Dealroot settings', 'dealroot' ), __( 'Settings', 'dealroot' ), 'manage_options', self::SETTINGS_PAGE, array( new Settings_Page(), 'render' ) );
-
-		// Opened from the settings and the overview, so the menu stays short.
-		add_submenu_page( 'options.php', __( 'What Dealroot does', 'dealroot' ), __( 'What Dealroot does', 'dealroot' ), 'manage_options', Features_Page::PAGE, array( new Features_Page(), 'render' ) );
 
 		// The assistant is opened from the overview, the settings and the plugins screen, not the menu.
 		$this->setup_hook = (string) add_submenu_page( 'options.php', __( 'Set up Dealroot', 'dealroot' ), __( 'Set up Dealroot', 'dealroot' ), 'manage_options', Setup_Page::PAGE, array( new Setup_Page(), 'render' ) );

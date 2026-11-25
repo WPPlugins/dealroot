@@ -16,8 +16,6 @@ use Dealroot\Postcodes;
 use Dealroot\Replies;
 use Dealroot\Reply_Style;
 use Dealroot\Settings;
-use Dealroot\Sheets;
-use Dealroot\Shop_Orders;
 use Dealroot\Site_Icons;
 
 defined( 'ABSPATH' ) || exit;
@@ -185,23 +183,8 @@ class Settings_Page {
 				'label' => __( 'Save the orders your shop reports to Google Analytics or Google Ads as a purchase as won deals, with order number and amount. If the visitor sent the checkout form before, that lead is marked as won. Orders of WooCommerce are saved by its own integration.', 'dealroot' ),
 			)
 		);
-		if ( Shop_Orders::enabled() && Shop_Orders::types() ) {
-			add_settings_field( 'shop_orders', __( 'Orders of your shop', 'dealroot' ), array( $this, 'field_shop_orders' ), $page, 'sales' );
-		}
-
 		add_settings_field( 'gads_conversion', __( 'Won deals in Google Ads and Microsoft Advertising', 'dealroot' ), array( $this, 'field_conversion_names' ), $page, 'sales' );
 		add_settings_field( 'phone_country', __( 'Phone numbers', 'dealroot' ), array( $this, 'field_phone_country' ), $page, 'sales' );
-		add_settings_field(
-			'ask_outcome',
-			__( 'Ask about open enquiries', 'dealroot' ),
-			array( $this, 'field_checkbox' ),
-			$page,
-			'sales',
-			array(
-				'key'   => 'ask_outcome',
-				'label' => __( 'A few days after an enquiry, ask in one click whether it became a customer – on the overview, and in Telegram when the bot is connected', 'dealroot' ),
-			)
-		);
 
 		add_settings_section( 'telegram', __( 'Telegram notifications', 'dealroot' ), array( $this, 'telegram_intro' ), $page );
 		add_settings_field(
@@ -263,9 +246,6 @@ class Settings_Page {
 		add_settings_field( 'webhook_url', __( 'Endpoint URL', 'dealroot' ), array( $this, 'field_webhook_url' ), $page, 'webhook' );
 		add_settings_field( 'webhook_secret', __( 'Signing secret', 'dealroot' ), array( $this, 'field_webhook_secret' ), $page, 'webhook' );
 
-		add_settings_section( 'sheets', 'Google Sheets', array( $this, 'sheets_intro' ), $page );
-		add_settings_field( 'sheets', __( 'Sheet', 'dealroot' ), array( $this, 'field_sheets' ), $page, 'sheets' );
-
 		add_settings_section( 'digest', __( 'Weekly summary', 'dealroot' ), '__return_false', $page );
 		add_settings_field(
 			'digest_enabled',
@@ -314,43 +294,6 @@ class Settings_Page {
 	}
 
 	/**
-	 * What is switched on, next to each section in the menu, so it is clear at a glance what works
-	 * and what could be switched on.
-	 *
-	 * @return array<string, array{0: string, 1: string}> Section ID => state (on, off or todo) and label.
-	 */
-	public static function statuses() {
-		$on       = array( 'on', __( 'On', 'dealroot' ) );
-		$off      = array( 'off', __( 'Off', 'dealroot' ) );
-		$todo     = array( 'todo', __( 'Not set up', 'dealroot' ) );
-		$telegram = '' !== (string) Settings::get( 'telegram_token' ) && '' !== (string) Settings::get( 'telegram_chat_id' );
-		$replies  = count( Replies::all() );
-
-		$statuses = array(
-			'tracking' => Settings::get( 'tracking_enabled' ) ? $on : $off,
-			'sales'    => Settings::get( 'purchase_orders' ) || Settings::get( 'woocommerce_orders' ) ? $on : $off,
-			'ai'       => Ai::enabled() ? $on : $off,
-			/* translators: %s: number of quick replies */
-			'replies'  => $replies ? array( 'on', sprintf( _n( '%s reply', '%s replies', $replies, 'dealroot' ), number_format_i18n( $replies ) ) ) : $todo,
-			'telegram' => $telegram ? $on : $todo,
-			'webhook'  => '' !== (string) Settings::get( 'webhook_url' ) ? $on : $off,
-			'sheets'   => Sheets::connected() ? array( 'on', __( 'Connected', 'dealroot' ) ) : array( 'off', __( 'Not connected', 'dealroot' ) ),
-			'digest'   => Settings::get( 'digest_enabled' ) ? $on : $off,
-		);
-
-		if ( \Dealroot\Away::active() ) {
-			$statuses['away'] = array( 'todo', __( 'Away now', 'dealroot' ) );
-		}
-
-		/**
-		 * Filters what is switched on, shown next to each section of the settings.
-		 *
-		 * @param array $statuses Section ID => state (on, off or todo) and label.
-		 */
-		return (array) apply_filters( 'dealroot_settings_statuses', $statuses );
-	}
-
-	/**
 	 * The sections in groups, so the long list stays easy to read.
 	 *
 	 * @param array $sections Sections by ID.
@@ -374,7 +317,6 @@ class Settings_Page {
 			'dealroot_pro_remind'   => 'notify',
 			'dealroot_pro_team'     => 'notify',
 			'webhook'               => 'notify',
-			'sheets'                => 'notify',
 			'dealroot_pro_routing'  => 'more',
 			'dealroot_pro_spam'     => 'more',
 			'privacy'               => 'more',
@@ -425,15 +367,9 @@ class Settings_Page {
 
 		settings_errors();
 		$this->notices();
-
-		$statuses = self::statuses();
 		?>
 		<div class="dealroot-settings">
 			<nav class="dealroot-settings__nav" aria-label="<?php esc_attr_e( 'Sections', 'dealroot' ); ?>">
-				<label class="dealroot-settings__find">
-					<span class="screen-reader-text"><?php esc_html_e( 'Find a setting', 'dealroot' ); ?></span>
-					<input type="search" placeholder="<?php esc_attr_e( 'Search, e.g. Telegram', 'dealroot' ); ?>" data-settings-find>
-				</label>
 				<?php
 				$heading = null;
 				foreach ( $sections as $section ) :
@@ -452,15 +388,7 @@ class Settings_Page {
 						<p class="dealroot-settings__group"><a href="#dealroot-section-<?php echo esc_attr( $section['id'] ); ?>"><?php echo esc_html( self::group_names()[ $heading ] ); ?></a></p>
 						<ul>
 					<?php endif; ?>
-					<?php $status = $statuses[ $section['id'] ] ?? null; ?>
-					<li>
-						<a href="#dealroot-section-<?php echo esc_attr( $section['id'] ); ?>">
-							<span><?php echo esc_html( wp_strip_all_tags( (string) $section['title'] ) ); ?></span>
-							<?php if ( $status ) : ?>
-								<span class="dealroot-settings__state is-<?php echo esc_attr( $status[0] ); ?>"><?php echo esc_html( $status[1] ); ?></span>
-							<?php endif; ?>
-						</a>
-					</li>
+					<li><a href="#dealroot-section-<?php echo esc_attr( $section['id'] ); ?>"><?php echo esc_html( wp_strip_all_tags( (string) $section['title'] ) ); ?></a></li>
 				<?php endforeach; ?>
 				<?php if ( null !== $heading ) : ?>
 					</ul>
@@ -475,7 +403,6 @@ class Settings_Page {
 					$this->section( (array) $section );
 				}
 				?>
-				<p class="dealroot-panel dealroot-settings__none" data-settings-none hidden><?php esc_html_e( 'No setting matches these words. Try another word, or pick a section on the left.', 'dealroot' ); ?></p>
 				<div class="dealroot-savebar">
 					<p class="dealroot-savebar__note" hidden><?php esc_html_e( 'You have changes that are not saved yet.', 'dealroot' ); ?></p>
 					<button type="submit" id="submit" class="button button-primary"><?php esc_html_e( 'Save changes', 'dealroot' ); ?></button>
@@ -548,28 +475,6 @@ class Settings_Page {
 
 			/* translators: %s: error message. */
 			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html( sprintf( __( 'The webhook could not be delivered: %s', 'dealroot' ), $error ) ) . '</p></div>';
-		}
-
-		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only shows the result of the button.
-		if ( isset( $_GET['dealroot_orders_added'] ) ) {
-			$added = absint( wp_unslash( $_GET['dealroot_orders_added'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only shows the result.
-			/* translators: %s: number of orders */
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( _n( '%s order was added or completed.', '%s orders were added or completed.', $added, 'dealroot' ), number_format_i18n( $added ) ) ) . '</p></div>';
-		}
-
-		$sheets = Sheets::take_result();
-
-		if ( $sheets && '' !== $sheets['error'] ) {
-			/* translators: %s: error message. */
-			echo '<div class="notice notice-error is-dismissible"><p>' . esc_html( sprintf( __( 'Google Sheets: %s', 'dealroot' ), $sheets['error'] ) ) . '</p></div>';
-		} elseif ( $sheets && 'filled' === $sheets['done'] ) {
-			/* translators: %s: number of leads */
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( _n( '%s lead is in the sheet now.', '%s leads are in the sheet now.', $sheets['count'], 'dealroot' ), number_format_i18n( $sheets['count'] ) ) ) . '</p></div>';
-		} elseif ( $sheets && 'connected' === $sheets['done'] ) {
-			/* translators: %s: number of leads */
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html( sprintf( _n( 'Google Sheets is connected. The sheet was created with %s lead, and new leads go there now.', 'Google Sheets is connected. The sheet was created with %s leads, and new leads go there now.', $sheets['count'], 'dealroot' ), number_format_i18n( $sheets['count'] ) ) ) . '</p></div>';
-		} elseif ( $sheets && 'disconnected' === $sheets['done'] ) {
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Google Sheets is disconnected. The sheet stays in your Google Drive.', 'dealroot' ) . '</p></div>';
 		}
 
 		$result = isset( $_GET['telegram'] ) ? sanitize_key( wp_unslash( $_GET['telegram'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -1121,7 +1026,7 @@ class Settings_Page {
 	}
 
 	/**
-	 * The replies, and a button that opens an empty row for a new one.
+	 * The replies, with empty rows for new ones.
 	 */
 	public function field_replies() {
 		$replies = Replies::all();
@@ -1137,7 +1042,7 @@ class Settings_Page {
 			);
 			$field = 'dealroot-reply-' . $index;
 			?>
-			<fieldset class="dealroot-replies-edit__row<?php echo '' === $reply['body'] ? ' is-empty' : ''; ?>"<?php echo '' === $reply['body'] && ( $replies || $index > 0 ) ? ' hidden' : ''; ?>>
+			<fieldset class="dealroot-replies-edit__row<?php echo '' === $reply['body'] ? ' is-empty' : ''; ?>">
 				<legend class="screen-reader-text">
 					<?php
 					/* translators: %s: number of the reply */
@@ -1161,10 +1066,6 @@ class Settings_Page {
 		}
 
 		echo '</div>';
-
-		if ( count( $replies ) < Replies::MAX ) {
-			echo '<p><button type="button" class="button" data-reply-add>' . esc_html__( 'Add a reply', 'dealroot' ) . '</button></p>';
-		}
 
 		$codes = array();
 		foreach ( Replies::placeholders() as $code => $label ) {
@@ -1263,71 +1164,6 @@ class Settings_Page {
 			$url = wp_nonce_url( admin_url( 'admin-post.php?action=dealroot_test_webhook' ), 'dealroot_test_webhook' );
 			echo '<p><a class="button" href="' . esc_url( $url ) . '">' . esc_html__( 'Send test lead', 'dealroot' ) . '</a></p>';
 		}
-	}
-
-	/**
-	 * The post type the orders of the shop are read from, and a button for the last weeks.
-	 */
-	public function field_shop_orders() {
-		$names = array();
-
-		foreach ( Shop_Orders::types() as $type ) {
-			$object  = get_post_type_object( $type );
-			$names[] = $object ? $object->label : $type;
-		}
-
-		/* translators: %s: names of post types, e.g. "Bestellungen" */
-		echo '<p>' . esc_html( sprintf( __( 'Every paid order in %s is saved as a won deal from the server, with buyer, amount and products, also when the browser does not report the purchase: when cookies were declined, a tracker blocker is used or the buyer does not come back from the payment page. If the browser reports it too, both become one lead by the order number.', 'dealroot' ), implode( ', ', $names ) ) ) . '</p>';
-
-		$url = wp_nonce_url( admin_url( 'admin-post.php?action=dealroot_shop_orders_backfill' ), 'dealroot_shop_orders_backfill' );
-
-		/* translators: %d: number of days */
-		echo '<p><a class="button" href="' . esc_url( $url ) . '">' . esc_html( sprintf( __( 'Add the paid orders of the last %d days', 'dealroot' ), Shop_Orders::BACKFILL_DAYS ) ) . '</a></p>';
-		echo '<p class="description">' . esc_html__( 'Orders that are already in Dealroot are not added twice. Added orders keep their date and are not reported as new.', 'dealroot' ) . '</p>';
-	}
-
-	/**
-	 * Google Sheets section intro.
-	 */
-	public function sheets_intro() {
-		echo '<p>' . esc_html__( 'Every lead becomes a row in a Google Sheet, with where it came from. When you change its status or value, the row changes too.', 'dealroot' ) . '</p>';
-	}
-
-	/**
-	 * Connect button, or the sheet the leads go to.
-	 */
-	public function field_sheets() {
-		$state = Sheets::state();
-		$link  = static function ( $action ) {
-			return wp_nonce_url( admin_url( 'admin-post.php?action=dealroot_sheets_' . $action ), 'dealroot_sheets_' . $action );
-		};
-
-		if ( '' !== $state['error'] ) {
-			echo '<div class="notice notice-warning inline"><p>' . esc_html( $state['error'] ) . '</p></div>';
-		}
-
-		if ( ! Sheets::connected() ) {
-			echo '<p><a class="button button-primary" href="' . esc_url( $link( 'connect' ) ) . '">' . esc_html__( 'Connect Google Sheets', 'dealroot' ) . '</a></p>';
-			echo '<p class="description">' . esc_html__( 'You sign in with Google and allow Dealroot to create and edit its own sheets; it cannot open any other file in your Drive. Dealroot then creates the sheet in your Drive with the leads you have.', 'dealroot' ) . '</p>';
-			return;
-		}
-
-		if ( '' === $state['id'] ) {
-			echo '<p><a class="button button-primary" href="' . esc_url( $link( 'new_sheet' ) ) . '">' . esc_html__( 'Create a new sheet', 'dealroot' ) . '</a></p>';
-		} else {
-			echo '<p>';
-			printf(
-				/* translators: %s: link to the sheet */
-				esc_html__( 'New leads go to %s.', 'dealroot' ),
-				'<a href="' . esc_url( $state['url'] ) . '" target="_blank" rel="noopener noreferrer"><strong>' . esc_html( $state['title'] ) . '</strong></a>'
-			);
-			echo '</p>';
-			echo '<p><a class="button" href="' . esc_url( $link( 'fill' ) ) . '">' . esc_html__( 'Add all existing leads', 'dealroot' ) . '</a></p>';
-			/* translators: %s: number of leads */
-			echo '<p class="description">' . esc_html( sprintf( __( 'Leads already in the sheet are updated, not added twice. At most %s are added at once.', 'dealroot' ), number_format_i18n( Sheets::FILL_LIMIT ) ) ) . '</p>';
-		}
-
-		echo '<p><a class="button-link button-link-delete" href="' . esc_url( $link( 'disconnect' ) ) . '">' . esc_html__( 'Disconnect', 'dealroot' ) . '</a></p>';
 	}
 
 	/**

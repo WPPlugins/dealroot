@@ -674,162 +674,33 @@
 			}
 		} );
 
-		// One section at a time, picked in the menu: the page stays short and each section is
-		// found where the menu says. All sections stay in the one form, so Save keeps them all.
-		var nav = document.querySelector( '.dealroot-settings__nav' );
-		var sections = Array.prototype.slice.call( options.querySelectorAll( '.dealroot-settings__section' ) );
-		var links = nav ? Array.prototype.slice.call( nav.querySelectorAll( 'a[href^="#dealroot-section-"]' ) ) : [];
-		var find = nav ? nav.querySelector( '[data-settings-find]' ) : null;
-		var none = options.querySelector( '[data-settings-none]' );
+		var links = document.querySelectorAll( '.dealroot-settings__nav li a' );
 
-		var sectionOf = function ( id ) {
-			var target = id ? document.getElementById( id ) : null;
-
-			return target ? target.closest( '.dealroot-settings__section' ) : null;
-		};
-
-		var open = function ( section, scroll ) {
-			if ( ! section ) {
-				return;
-			}
-
-			sections.forEach( function ( item ) {
-				item.classList.toggle( 'is-shown', item === section );
-			} );
-
-			links.forEach( function ( link ) {
-				var current = link.getAttribute( 'href' ) === '#' + section.id;
-
-				link.classList.toggle( 'is-current', current && !! link.closest( 'li' ) );
-
-				if ( current && link.closest( 'li' ) ) {
-					link.setAttribute( 'aria-current', 'true' );
-				} else {
-					link.removeAttribute( 'aria-current' );
-				}
-			} );
-
-			try {
-				window.sessionStorage.setItem( 'dealroot-settings-section', section.id );
-			} catch ( error ) {
-				// Kept only while the page is open.
-			}
-
-			if ( scroll ) {
-				window.scrollTo( { top: 0 } );
-			}
-		};
-
-		if ( sections.length > 1 ) {
-			var start = sectionOf( window.location.hash.slice( 1 ) );
-
-			if ( ! start ) {
-				try {
-					start = sectionOf( window.sessionStorage.getItem( 'dealroot-settings-section' ) );
-				} catch ( error ) {
-					start = null;
-				}
-			}
-
-			options.classList.add( 'is-paged' );
-			open( start || sections[ 0 ], false );
-
-			// A link into a field, e.g. from a notice, still opens its section.
-			if ( start && window.location.hash ) {
-				var target = document.getElementById( window.location.hash.slice( 1 ) );
-
-				if ( target ) {
-					target.scrollIntoView( { block: 'start' } );
-				}
-			}
-
-			links.forEach( function ( link ) {
-				link.addEventListener( 'click', function ( event ) {
-					event.preventDefault();
-
-					if ( find && '' !== find.value ) {
-						find.value = '';
-						search( '' );
-					}
-
-					open( sectionOf( link.getAttribute( 'href' ).slice( 1 ) ), true );
-					window.history.replaceState( null, '', link.getAttribute( 'href' ) );
+		if ( links.length && 'IntersectionObserver' in window ) {
+			var sections = Array.prototype.slice.call( options.querySelectorAll( '.dealroot-settings__section' ) );
+			var shown = {};
+			var observer = new window.IntersectionObserver( function ( entries ) {
+				entries.forEach( function ( entry ) {
+					shown[ entry.target.id ] = entry.isIntersecting;
 				} );
-			} );
 
-			window.addEventListener( 'hashchange', function () {
-				open( sectionOf( window.location.hash.slice( 1 ) ), false );
-			} );
+				// The highest section in view is the current one.
+				var current = sections.filter( function ( section ) {
+					return shown[ section.id ];
+				} )[ 0 ];
 
-			// A field the browser refuses shows its section, so the message can be seen.
-			options.addEventListener( 'invalid', function ( event ) {
-				var section = event.target.closest ? event.target.closest( '.dealroot-settings__section' ) : null;
-
-				if ( section && ! options.classList.contains( 'is-searching' ) ) {
-					open( section, false );
+				if ( current ) {
+					links.forEach( function ( link ) {
+						link.classList.toggle( 'is-current', link.getAttribute( 'href' ) === '#' + current.id );
+					} );
 				}
-			}, true );
-		}
-
-		// Find a setting by any word of its label or its explanation, in every section.
-		var search = function ( query ) {
-			var words = query.toLowerCase().split( /\s+/ ).filter( Boolean );
-			var found = 0;
-
-			options.classList.toggle( 'is-searching', words.length > 0 );
+			}, { rootMargin: '-120px 0px -65% 0px' } );
 
 			sections.forEach( function ( section ) {
-				var title = section.querySelector( 'h2' );
-				var whole = words.length > 0 && words.every( function ( word ) {
-					return title && -1 !== title.textContent.toLowerCase().indexOf( word );
-				} );
-				var hits = 0;
-
-				section.querySelectorAll( '.dealroot-setting' ).forEach( function ( row ) {
-					var hit = whole || words.every( function ( word ) {
-						return -1 !== row.textContent.toLowerCase().indexOf( word );
-					} );
-
-					row.classList.toggle( 'is-hidden', words.length > 0 && ! hit );
-					hits += hit ? 1 : 0;
-				} );
-
-				section.classList.toggle( 'is-found', words.length > 0 && ( whole || hits > 0 ) );
-				found += words.length > 0 && ( whole || hits > 0 ) ? 1 : 0;
-			} );
-
-			if ( none ) {
-				none.hidden = ! words.length || found > 0;
-			}
-		};
-
-		if ( find ) {
-			find.addEventListener( 'input', function () {
-				search( find.value );
-			} );
-
-			find.addEventListener( 'keydown', function ( event ) {
-				if ( 'Escape' === event.key ) {
-					find.value = '';
-					search( '' );
-				}
+				observer.observe( section );
 			} );
 		}
 	}
-	// Quick replies: an empty row only when one more is wanted.
-	document.addEventListener( 'click', function ( event ) {
-		var add = event.target.closest ? event.target.closest( '[data-reply-add]' ) : null;
-		var rows = add ? document.querySelectorAll( '.dealroot-replies-edit__row[hidden]' ) : [];
-
-		if ( ! rows.length ) {
-			return;
-		}
-
-		rows[ 0 ].hidden = false;
-		rows[ 0 ].querySelector( 'input' ).focus();
-		add.hidden = rows.length < 2;
-	} );
-
 	// A question about the leads: the assistant turns it into a query, the numbers come from the site.
 	var ask = document.querySelector( '[data-ask]' );
 
@@ -1782,100 +1653,14 @@
 		return tab.getAttribute( 'data-key' ) === saved;
 	} );
 
-	// A link to a panel, e.g. #dealroot-pro-ads, or to a part of it opens its tab.
-	var linked = function () {
-		var target = window.location.hash ? document.getElementById( window.location.hash.slice( 1 ) ) : null;
-
-		return target ? panels.findIndex( function ( panel ) {
-			return panel.contains( target );
-		} ) : -1;
-	};
-
-	if ( linked() >= 0 ) {
-		start = linked();
-	}
-
-	// A panel that warns about something, e.g. ads that cost money without enquiries, is marked on
-	// its tab and opens first.
+	// A link to a panel, e.g. #dealroot-pro-ads, opens its tab.
 	panels.forEach( function ( panel, index ) {
-		if ( panel.hasAttribute( 'data-alert' ) ) {
-			tabs[ index ].classList.add( 'has-alert' );
-
-			if ( ! window.location.hash ) {
-				start = index;
-			}
+		if ( window.location.hash && '#' + panel.id === window.location.hash ) {
+			start = index;
 		}
 	} );
 
 	show( start >= 0 ? start : 0, false );
-
-	// The browser looked for the part while its tab was still hidden.
-	if ( linked() >= 0 ) {
-		document.getElementById( window.location.hash.slice( 1 ) ).scrollIntoView( { block: 'start' } );
-	}
-
-	window.addEventListener( 'hashchange', function () {
-		var index = linked();
-
-		if ( index >= 0 ) {
-			show( index, false );
-			document.getElementById( window.location.hash.slice( 1 ) ).scrollIntoView( { block: 'start' } );
-		}
-	} );
-} )();
-
-// Explanations of column names: shown on hover and on focus, outside tables that scroll.
-( function () {
-	var tip = null;
-
-	var hide = function () {
-		if ( tip ) {
-			tip.remove();
-			tip = null;
-		}
-	};
-
-	var show = function ( target ) {
-		var box = target.getBoundingClientRect();
-
-		hide();
-		tip = document.createElement( 'div' );
-		tip.className = 'dealroot-tip-box';
-		tip.setAttribute( 'role', 'tooltip' );
-		tip.textContent = target.getAttribute( 'data-tip' );
-		document.body.appendChild( tip );
-
-		var width = tip.offsetWidth;
-		var left = Math.min( Math.max( 8, box.left + box.width / 2 - width / 2 ), document.documentElement.clientWidth - width - 8 );
-
-		tip.style.left = ( left + window.scrollX ) + 'px';
-		tip.style.top = ( box.bottom + window.scrollY + 8 ) + 'px';
-	};
-
-	[ 'mouseover', 'focusin' ].forEach( function ( type ) {
-		document.addEventListener( type, function ( event ) {
-			var target = event.target.closest ? event.target.closest( '[data-tip]' ) : null;
-
-			if ( target ) {
-				show( target );
-			}
-		} );
-	} );
-
-	[ 'mouseout', 'focusout' ].forEach( function ( type ) {
-		document.addEventListener( type, function ( event ) {
-			if ( event.target.closest && event.target.closest( '[data-tip]' ) ) {
-				hide();
-			}
-		} );
-	} );
-
-	document.addEventListener( 'keydown', function ( event ) {
-		if ( 'Escape' === event.key ) {
-			hide();
-		}
-	} );
-	window.addEventListener( 'scroll', hide, true );
 } )();
 
 // Asks before a lead is deleted for good.

@@ -85,8 +85,6 @@ class Tracker {
 			'clicks'    => (bool) Settings::get( 'track_clicks' ),
 			'visits'    => (bool) Settings::get( 'count_visits' ),
 			'live'      => Live::enabled(),
-			// Pages of the site team themselves, marked on the live screen so a test is easy to tell apart.
-			'staff'     => is_user_logged_in() && current_user_can( 'edit_posts' ) ? 1 : 0,
 			'stats'     => (bool) Settings::get( 'form_stats' ),
 			/* translators: Shown where visitors left a checkout: they sent it but did not pay. */
 			'payment'   => __( 'Payment', 'dealroot' ),
