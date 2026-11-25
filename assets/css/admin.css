@@ -4434,8 +4434,22 @@ body.dealroot-screen #screen-meta-links {
 }
 
 .dealroot-live__body {
+	display: flex;
 	flex: 1;
+	flex-direction: column;
+	align-items: flex-start;
 	min-width: 0;
+}
+
+.dealroot-live__body > * {
+	max-width: 100%;
+}
+
+.dealroot-live__visitor-head,
+.dealroot-live__page,
+.dealroot-live__path,
+.dealroot-live__trail {
+	align-self: stretch;
 }
 
 .dealroot-live__visitor-head {
@@ -4523,6 +4537,7 @@ body.dealroot-screen #screen-meta-links {
 
 .dealroot-live__path {
 	display: flex;
+	align-items: baseline;
 	gap: 8px;
 	margin: 2px 0 0;
 	color: var(--dr-sage);
@@ -4561,6 +4576,7 @@ body.dealroot-screen #screen-meta-links {
 
 .dealroot-live__chip {
 	display: inline-flex;
+	white-space: nowrap;
 	align-items: center;
 	gap: 5px;
 	padding: 2px 8px;
@@ -4598,8 +4614,10 @@ body.dealroot-screen #screen-meta-links {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
+	align-self: stretch;
 	gap: 12px;
-	margin-top: 10px;
+	margin-top: auto;
+	padding-top: 12px;
 }
 
 .dealroot-live__actions:empty {

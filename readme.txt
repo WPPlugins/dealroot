@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.8
+Stable tag: 1.0.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -208,6 +208,10 @@ The outlines of the countries and the towns on the maps come from [Natural Earth
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 1.0.9 =
+* Live view: a new visitor shows within about two seconds of opening a page.
+* Live view: add-ons can answer the page's report, e.g. Dealroot Pro to start showing a visitor's screen the moment you want to watch it.
 
 = 1.0.8 =
 * Live view: on a long page whose menu leads to parts of it, e.g. a one-page site with "Wedding", "Funeral" and "Contact" in the menu, the card shows the part the visitor is at, and the feed when they go to another one. It changes within about two seconds while you watch, also when the visitor only scrolls.

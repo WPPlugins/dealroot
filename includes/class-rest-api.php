@@ -543,6 +543,15 @@ class Rest_Api {
 			)
 		);
 
+		/**
+		 * Filters the answer to a sign of an open page, e.g. that someone wants to follow this
+		 * browser tab live, so its recording starts without waiting for a move.
+		 *
+		 * @param array  $answer Answer: ok, push and fast.
+		 * @param string $key    Random key of the browser tab.
+		 */
+		$answer = (array) apply_filters( 'dealroot_live_answer', $answer, (string) $request->get_param( 'id' ) );
+
 		return new \WP_REST_Response( $answer, 200 );
 	}
 

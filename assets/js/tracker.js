@@ -385,6 +385,9 @@
 			if ( answer.push ) {
 				document.dispatchEvent( new CustomEvent( 'dealroot:push', { detail: { id: answer.push } } ) );
 			}
+			if ( answer.follow ) {
+				document.dispatchEvent( new CustomEvent( 'dealroot:follow' ) );
+			}
 			rememberWatched( !! answer.fast );
 			if ( !! answer.fast !== live.fast ) {
 				live.fast = !! answer.fast;
@@ -547,7 +550,7 @@
 		window.setTimeout( function () {
 			livePing();
 			schedule();
-		}, live.fast ? 0 : 4000 );
+		}, live.fast ? 0 : 1500 );
 
 		// The page is closed or left: the live screen knows within seconds. When it was another
 		// page of the site, that page reports itself before and the visitor stays.
