@@ -522,6 +522,13 @@ class Rest_Api {
 			return $denied;
 		}
 
+		// The page is being closed or left.
+		if ( $request->get_param( 'bye' ) ) {
+			Live::leave( (string) $request->get_param( 'id' ), (string) $request->get_param( 'page' ), (int) $request->get_param( 'open' ), (bool) $request->get_param( 'fast' ) );
+
+			return new \WP_REST_Response( array( 'ok' => true ), 200 );
+		}
+
 		$answer = Live::record(
 			(string) $request->get_param( 'id' ),
 			array(

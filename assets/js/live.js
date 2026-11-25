@@ -479,8 +479,10 @@
 		} ) );
 	}
 
-	// The visitors still there. A page that reports every few seconds and has been quiet for
-	// three quarters of a minute was closed; the server keeps it a little longer for the counts.
+	// The visitors still there. A closed page says so as it closes, and its last sign is then set
+	// back to just before the end, so it leaves within two seconds, while a next page of the
+	// site has time to load. A page that reports every few seconds and has been quiet for three
+	// quarters of a minute was closed without a word.
 	function present( all ) {
 		var ids = {};
 
@@ -496,7 +498,7 @@
 		return all.filter( function ( visitor ) {
 			var path = paths[ visitor.id ];
 
-			return ! ( path && path.fast && visitor.seen > 45 );
+			return visitor.seen < 147 && ! ( path && path.fast && visitor.seen > 45 && visitor.seen < 140 );
 		} );
 	}
 

@@ -98,6 +98,39 @@ class Live {
 	}
 
 	/**
+	 * A page that is being closed or left.
+	 *
+	 * @param string $key  Random key of the browser tab.
+	 * @param string $page Path of the page.
+	 * @param int    $open Seconds the page was open.
+	 * @param bool   $fast Whether the page knew that someone watches the live screen.
+	 */
+	public static function leave( $key, $page, $open, $fast ) {
+		global $wpdb;
+
+		if ( ! preg_match( '/^[a-f0-9]{32}$/', (string) $key ) ) {
+			return;
+		}
+
+		$page   = mb_substr( (string) strtok( sanitize_text_field( $page ), '?#' ), 0, 191 );
+		$opened = gmdate( 'Y-m-d H:i:s', time() - min( HOUR_IN_SECONDS, max( 0, (int) $open ) ) + 2 );
+
+		// The visitor counts as gone a few seconds from now: time enough for the next page of
+		// the site to report itself. Only while the row is still this page: the next page may
+		// have reported itself already.
+		$wpdb->query(
+			$wpdb->prepare(
+				'UPDATE %i SET updated = %s WHERE id = %s AND page = %s AND opened <= %s',
+				self::table(),
+				gmdate( 'Y-m-d H:i:s', time() - self::ACTIVE + ( $fast ? 5 : 9 ) ),
+				$key,
+				$page,
+				$opened
+			)
+		);
+	}
+
+	/**
 	 * Notes a sign of an open page.
 	 *
 	 * @param string $key  Random key of the browser tab.

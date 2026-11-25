@@ -481,6 +481,16 @@
 			schedule();
 		}, live.fast ? 0 : 4000 );
 
+		// The page is closed or left: the live screen knows within seconds. When it was another
+		// page of the site, that page reports itself before and the visitor stays.
+		window.addEventListener( 'pagehide', function () {
+			var key = liveKey();
+
+			if ( key && navigator.sendBeacon ) {
+				navigator.sendBeacon( config.endpoint.replace( /submit\/?$/, 'live' ), new Blob( [ JSON.stringify( { id: key, bye: 1, fast: live.fast ? 1 : 0, page: trim( window.location.pathname, 191 ), open: Math.round( ( Date.now() - live.opened ) / 1000 ) } ) ], { type: 'application/json' } ) );
+			}
+		} );
+
 		// A page shown again from the browser's cache with the back button runs no script anew.
 		window.addEventListener( 'pageshow', function ( event ) {
 			if ( event.persisted ) {
