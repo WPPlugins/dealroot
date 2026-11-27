@@ -248,7 +248,7 @@ class Digest {
 					<?php elseif ( $clicks ) : ?>
 						<td style="width:8px;"></td>
 						<td style="padding:12px;background:#f6f7f7;border-radius:4px;">
-							<div style="font-size:12px;color:#646970;"><?php esc_html_e( 'Contact clicks', 'dealroot' ); ?></div>
+							<div style="font-size:12px;color:#646970;"><?php esc_html_e( 'Calls and chats', 'dealroot' ); ?></div>
 							<div style="font-size:24px;font-weight:600;"><?php echo esc_html( number_format_i18n( $clicks ) ); ?></div>
 						</td>
 					<?php endif; ?>
@@ -262,7 +262,7 @@ class Digest {
 						<th align="right" style="<?php echo esc_attr( $cell ); ?>font-size:12px;color:#646970;font-weight:400;"><?php esc_html_e( 'Leads', 'dealroot' ); ?></th>
 						<th align="right" style="<?php echo esc_attr( $cell ); ?>font-size:12px;color:#646970;font-weight:400;"><?php esc_html_e( 'Won', 'dealroot' ); ?></th>
 						<?php if ( $clicks ) : ?>
-							<th align="right" style="<?php echo esc_attr( $cell ); ?>font-size:12px;color:#646970;font-weight:400;"><?php esc_html_e( 'Contact clicks', 'dealroot' ); ?></th>
+							<th align="right" style="<?php echo esc_attr( $cell ); ?>font-size:12px;color:#646970;font-weight:400;"><?php esc_html_e( 'Calls and chats', 'dealroot' ); ?></th>
 						<?php endif; ?>
 					</tr>
 					<?php foreach ( $data['channels'] as $channel => $row ) : ?>

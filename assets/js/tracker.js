@@ -327,7 +327,7 @@
 	 * and which form is being filled in, never what is typed. A random key, kept for this tab
 	 * only, tells the pages of one visitor apart.
 	 */
-	var live = { form: '', state: '', nudge: '', nudged: '', active: Date.now(), opened: Date.now(), fast: false, timer: 0, sent: 0 };
+	var live = { form: '', state: '', nudge: '', nudged: '', active: Date.now(), opened: Date.now(), reported: false, section: '', fast: false, timer: 0, sent: 0 };
 
 	function liveKey() {
 		try {
@@ -351,13 +351,17 @@
 	function livePing() {
 		var key = liveKey();
 
-		if ( ! key || 'hidden' === document.visibilityState || Date.now() - live.active > 30 * 60000 ) {
+		// A page in a background tab does not report, except once when it has just opened, e.g.
+		// after a click on a link and a quick switch to another tab: the live screen then knows
+		// that the visitor is on it, not gone.
+		if ( ! key || ( 'hidden' === document.visibilityState && live.reported ) || Date.now() - live.active > 30 * 60000 ) {
 			return;
 		}
 
 		live.sent = Date.now();
+		live.reported = true;
 
-		var data = { id: key, page: trim( window.location.pathname, 191 ), title: trim( document.title, 191 ), form: trim( live.form, 191 ), state: live.state, nudge: trim( live.nudge, 100 ), nudge_state: live.nudged, open: Math.round( ( Date.now() - live.opened ) / 1000 ) };
+		var data = { id: key, page: trim( window.location.pathname, 191 ), title: trim( document.title, 191 ), form: trim( live.form, 191 ), state: live.state, nudge: trim( live.nudge, 100 ), nudge_state: live.nudged, open: Math.round( ( Date.now() - live.opened ) / 1000 ), section: trim( live.section, 100 ), staff: config.staff ? 1 : 0 };
 
 		// The answer can hold a message sent from the live screen, and tells whether someone
 		// watches it, which makes the page report more often.
@@ -381,6 +385,9 @@
 			if ( answer.push ) {
 				document.dispatchEvent( new CustomEvent( 'dealroot:push', { detail: { id: answer.push } } ) );
 			}
+			if ( answer.follow ) {
+				document.dispatchEvent( new CustomEvent( 'dealroot:follow' ) );
+			}
 			rememberWatched( !! answer.fast );
 			if ( !! answer.fast !== live.fast ) {
 				live.fast = !! answer.fast;
@@ -389,10 +396,10 @@
 		} ).catch( function () {} );
 	}
 
-	// Whether the live screen was watched when the last page of this tab reported, for half a minute.
+	// Whether the live screen was watched when the last page of this tab reported, in the last two minutes.
 	function watchedBefore() {
 		try {
-			return Date.now() - Number( window.sessionStorage.getItem( 'dealroot_w' ) || 0 ) < 30000;
+			return Date.now() - Number( window.sessionStorage.getItem( 'dealroot_w' ) || 0 ) < 120000;
 		} catch ( e ) {
 			return false;
 		}
@@ -432,6 +439,69 @@
 		if ( key ) {
 			document.cookie = 'dealroot_live=' + key + '; path=/; SameSite=Lax' + ( 'https:' === window.location.protocol ? '; Secure' : '' );
 		}
+	}
+
+	// The part of a long page the visitor is at, e.g. "Hochzeit" on a one-page site whose menu
+	// leads to parts of the front page: a part is a <section> with an ID, or the target of a link
+	// on the page. Named after the menu link that leads to it, else after its heading.
+	function liveSection() {
+		if ( ( window.scrollY || 0 ) < window.innerHeight * 0.5 ) {
+			return '';
+		}
+
+		var parts = document.querySelectorAll( 'section[id], main [id]:not(section)' );
+		var line = window.innerHeight * 0.35;
+		var found = null;
+
+		for ( var i = 0; i < parts.length; i++ ) {
+			var box = parts[ i ].getBoundingClientRect();
+
+			if ( box.height > 120 && box.top <= line && box.bottom > line && /^[A-Za-z][\w-]{0,60}$/.test( parts[ i ].id ) && ( 'SECTION' === parts[ i ].tagName || document.querySelector( 'a[href$="#' + parts[ i ].id + '"]' ) ) ) {
+				found = parts[ i ];
+			}
+		}
+
+		if ( ! found ) {
+			return '';
+		}
+
+		var link = document.querySelector( 'a[href$="#' + found.id + '"]' );
+		var name = link ? link.textContent.replace( /\s+/g, ' ' ).trim() : '';
+
+		if ( ! name || name.length > 40 ) {
+			var heading = found.querySelector( 'h1, h2, h3' );
+			name = heading ? heading.textContent.replace( /\s+/g, ' ' ).trim() : '';
+		}
+
+		return name.slice( 0, 100 );
+	}
+
+	function watchSections() {
+		var waiting = 0;
+
+		function check() {
+			waiting = 0;
+
+			var section = liveSection();
+
+			if ( section !== live.section ) {
+				live.section = section;
+
+				// Shown on the live screen at once while someone watches it.
+				if ( live.fast ) {
+					window.clearTimeout( live.soon );
+					live.soon = window.setTimeout( livePing, Math.max( 0, 700 - ( Date.now() - live.sent ) ) );
+				}
+			}
+		}
+
+		[ 'scroll', 'hashchange' ].forEach( function ( type ) {
+			window.addEventListener( type, function () {
+				if ( ! waiting ) {
+					waiting = window.setTimeout( check, 'hashchange' === type ? 50 : 400 );
+				}
+			}, { passive: true } );
+		} );
 	}
 
 	function liveState( form, state ) {
@@ -476,10 +546,31 @@
 		// screen, the new page shows there at once.
 		live.fast = watchedBefore();
 		live.sent = Date.now();
+		watchSections();
 		window.setTimeout( function () {
 			livePing();
 			schedule();
-		}, live.fast ? 800 : 15000 );
+		}, live.fast ? 0 : 1500 );
+
+		// The page is closed or left: the live screen knows within seconds. When it was another
+		// page of the site, that page reports itself before and the visitor stays.
+		window.addEventListener( 'pagehide', function () {
+			var key = liveKey();
+
+			if ( key && navigator.sendBeacon ) {
+				navigator.sendBeacon( config.endpoint.replace( /submit\/?$/, 'live' ), new Blob( [ JSON.stringify( { id: key, bye: 1, fast: live.fast ? 1 : 0, page: trim( window.location.pathname, 191 ), open: Math.round( ( Date.now() - live.opened ) / 1000 ) } ) ], { type: 'application/json' } ) );
+			}
+		} );
+
+		// A page shown again from the browser's cache with the back button runs no script anew.
+		window.addEventListener( 'pageshow', function ( event ) {
+			if ( event.persisted ) {
+				live.opened = Date.now();
+				live.active = live.opened;
+				live.reported = false;
+				livePing();
+			}
+		} );
 
 		document.addEventListener( 'visibilitychange', function () {
 			if ( 'visible' === document.visibilityState ) {
@@ -850,9 +941,34 @@
 		} );
 	}
 
+	/*
+	 * A checkout is no enquiry: when a card is declined or the buyer goes to PayPal, the form is
+	 * sent without an order. Its contact is kept for the order that may follow, never as a lead.
+	 * Known by a payment field or widget in it, or by an address field on a cart or checkout page.
+	 */
+	var PAYMENT = 'iframe[src*="js.stripe.com"], iframe[name^="__privateStripeFrame"], .StripeElement, iframe[src*="paypal.com"], [id*="paypal-button" i], [class*="paypal-button" i], [id*="payment-element" i], [id*="card-element" i], input[autocomplete="cc-number"], input[autocomplete="cc-csc"], input[name*="cardnumber" i], input[name*="card_number" i], input[name="payment_method"], input[name*="zahlungsart" i]';
+	var ADDRESS = 'input[autocomplete^="shipping"], input[autocomplete^="billing"], input[autocomplete="street-address"], input[autocomplete="address-line1"], input[autocomplete="postal-code"], input[name*="address" i], input[name*="adresse" i], input[name*="strasse" i], input[name*="street" i], input[name*="plz" i], input[name*="postcode" i], input[name*="zip" i]';
+	var CHECKOUT_PAGE = /\/(checkout|kasse|warenkorb|cart|bezahlen|zahlung|payment|caisse|panier|carrito|pago|cassa|carrello|afrekenen|winkelwagen|koszyk|kasa|korzina|oformlenie-zakaza)(\/|$)/i;
+
+	function isCheckout( form ) {
+		try {
+			if ( form.querySelector( PAYMENT ) ) {
+				return true;
+			}
+
+			return CHECKOUT_PAGE.test( decodeURIComponent( location.pathname ) ) && !! ( document.querySelector( PAYMENT ) || form.querySelector( ADDRESS ) );
+		} catch ( e ) {
+			return false;
+		}
+	}
+
 	function captureForm( form ) {
 		try {
 			if ( ! form || ! form.matches || form.matches( HANDLED ) ) {
+				return;
+			}
+			if ( isCheckout( form ) ) {
+				leaveCheckout();
 				return;
 			}
 			if ( ! config.forms || ! inSelection( form, config.forms ) ) {
@@ -1250,6 +1366,11 @@
 	}
 
 	function formlessSent( box ) {
+		if ( isCheckout( box ) ) {
+			leaveCheckout();
+			return;
+		}
+
 		var fields = collect( box );
 
 		if ( ! hasEntry( fields ) || sentRecently( box ) ) {

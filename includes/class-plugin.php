@@ -67,6 +67,7 @@ final class Plugin {
 		( new Morning() )->register();
 		( new Telegram_Assistant() )->register();
 		( new Form_Alarm() )->register();
+		( new Outcome_Check() )->register();
 		( new Away() )->register();
 		( new Live() )->register();
 		( new Lead_Signals() )->register();
@@ -76,8 +77,10 @@ final class Plugin {
 		( new Inbox() )->register();
 		( new Messages() )->register();
 		( new Orders() )->register();
+		( new Shop_Orders() )->register();
 		( new Mail() )->register();
 		( new Webhook() )->register();
+		( new Sheets() )->register();
 		( new Rest_Api() )->register();
 		( new Mail_Tags() )->register();
 		( new Form_Fields() )->register();

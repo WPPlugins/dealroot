@@ -8,6 +8,7 @@
 namespace Dealroot\Admin;
 
 use Dealroot\Chart_Data;
+use Dealroot\Devices;
 use Dealroot\Kses;
 use Dealroot\Leads;
 use Dealroot\Reports;
@@ -141,7 +142,7 @@ class Reports_Page {
 					<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $current, $key ); ?>><?php echo esc_html( $label ); ?></option>
 				<?php endforeach; ?>
 			</select>
-			<noscript><button type="submit" class="button"><?php esc_html_e( 'Apply', 'dealroot' ); ?></button></noscript>
+			<button type="submit" class="button hide-if-js"><?php esc_html_e( 'Apply', 'dealroot' ); ?></button>
 		</form>
 		<?php
 		return (string) ob_get_clean();
@@ -167,6 +168,11 @@ class Reports_Page {
 					: esc_html__( 'As soon as someone sends one of your forms or orders in your shop, you see here where your customers come from and what they bring in.', 'dealroot' );
 				?>
 			</p>
+			<?php
+			if ( ! $any ) {
+				Onboarding::test_button();
+			}
+			?>
 		</section>
 		<?php
 	}
@@ -662,7 +668,11 @@ class Reports_Page {
 		$total = array_sum( wp_list_pluck( $devices, 'leads' ) );
 
 		// The device most enquiries came from is the darkest, the others lighter in order.
-		$devices = array_values( array_intersect_key( $devices, self::DEVICES ) );
+		$devices = array_intersect_key( $devices, self::DEVICES );
+		foreach ( array_keys( $devices ) as $type ) {
+			$devices[ $type ]['type'] = $type;
+		}
+		$devices = array_values( $devices );
 		usort(
 			$devices,
 			static function ( $a, $b ) {
@@ -674,6 +684,7 @@ class Reports_Page {
 		foreach ( $devices as $i => $row ) {
 			$parts[] = array(
 				'label' => $row['label'],
+				'icon'  => Devices::icon( $row['type'] ),
 				'value' => $row['leads'],
 				'color' => $colors[ $i ],
 				'shown' => number_format_i18n( $row['leads'] ),

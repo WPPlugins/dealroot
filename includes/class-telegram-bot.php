@@ -246,6 +246,10 @@ class Telegram_Bot {
 	private function handle( array $update ) {
 		if ( isset( $update['callback_query'] ) && is_array( $update['callback_query'] ) ) {
 			$this->pressed( $update['callback_query'] );
+		} elseif ( isset( $update['message']['reply_to_message']['message_id'] ) && get_transient( 'dealroot_tg_amount_' . (int) $update['message']['reply_to_message']['message_id'] ) ) {
+			if ( self::own_chat( $update['message']['chat']['id'] ?? null ) ) {
+				Outcome_Check::amount( (int) get_transient( 'dealroot_tg_amount_' . (int) $update['message']['reply_to_message']['message_id'] ), (string) ( $update['message']['text'] ?? '' ) );
+			}
 		} elseif ( isset( $update['message']['reply_to_message']['message_id'] ) && get_transient( 'dealroot_tg_message_' . (int) $update['message']['reply_to_message']['message_id'] ) ) {
 			$this->replied( $update['message'] );
 		} elseif ( isset( $update['message'] ) && is_array( $update['message'] ) && self::own_chat( $update['message']['chat']['id'] ?? null ) ) {
@@ -273,7 +277,7 @@ class Telegram_Bot {
 	private function pressed( array $query ) {
 		$id = (string) ( $query['id'] ?? '' );
 
-		if ( ! self::own_chat( $query['message']['chat']['id'] ?? null ) || ! preg_match( '/^(draft|send|translate|unlink):(\d+)$/', (string) ( $query['data'] ?? '' ), $match ) ) {
+		if ( ! self::own_chat( $query['message']['chat']['id'] ?? null ) || ! preg_match( '/^(draft|send|translate|unlink|won|lost|later):(\d+)$/', (string) ( $query['data'] ?? '' ), $match ) ) {
 			self::api( 'answerCallbackQuery', array( 'callback_query_id' => $id ) );
 			return;
 		}
@@ -286,6 +290,17 @@ class Telegram_Bot {
 				array(
 					'callback_query_id' => $id,
 					'text'              => __( 'This lead was deleted.', 'dealroot' ),
+				)
+			);
+			return;
+		}
+
+		if ( in_array( $match[1], array( 'won', 'lost', 'later' ), true ) ) {
+			self::api(
+				'answerCallbackQuery',
+				array(
+					'callback_query_id' => $id,
+					'text'              => Outcome_Check::pressed( $lead, $match[1], $query ),
 				)
 			);
 			return;

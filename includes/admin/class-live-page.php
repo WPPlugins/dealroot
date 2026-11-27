@@ -29,13 +29,15 @@ class Live_Page {
 	/**
 	 * Seconds between two updates of the screen.
 	 */
-	const REFRESH = 3;
+	const REFRESH = 1;
 
 	/**
 	 * Hooks.
 	 */
 	public function register() {
 		add_action( 'wp_ajax_dealroot_live', array( $this, 'ajax' ) );
+		add_action( 'wp_ajax_dealroot_live_count', array( $this, 'ajax_count' ) );
+		add_action( 'wp_ajax_dealroot_live_nonce', array( $this, 'ajax_nonce' ) );
 		add_action( 'wp_ajax_dealroot_live_push', array( $this, 'ajax_push' ) );
 	}
 
@@ -53,6 +55,8 @@ class Live_Page {
 			'strings'   => array(
 				'now'          => __( 'on your site now', 'dealroot' ),
 				'nobody'       => __( 'Nobody is on your site right now. Visitors appear here the moment they open a page.', 'dealroot' ),
+				'look'         => __( 'Open your site to see how it looks', 'dealroot' ),
+				'site'         => home_url( '/' ),
 				'filling'      => __( 'Filling in a form', 'dealroot' ),
 				'ads'          => __( 'From ads', 'dealroot' ),
 				'mobile'       => __( 'On a smartphone', 'dealroot' ),
@@ -92,6 +96,12 @@ class Live_Page {
 				'clickedShort' => __( 'Clicked', 'dealroot' ),
 				'notSent'      => __( 'The message could not be sent. The visitor may have left.', 'dealroot' ),
 				'reading'      => __( 'Reading', 'dealroot' ),
+				'you'          => __( 'You', 'dealroot' ),
+				'youTitle'     => __( 'You are logged in to WordPress in this browser tab: this is your own visit.', 'dealroot' ),
+				/* translators: %s: name of a part of the page, e.g. "Wedding" */
+				'section'      => __( 'Part of the page: %s', 'dealroot' ),
+				/* translators: 1: visitor, 2: name of a part of the page */
+				'scrolled'     => __( '%1$s went to “%2$s”', 'dealroot' ),
 				'writing'      => __( 'Filling in a form', 'dealroot' ),
 				'done'         => __( 'Sent a form', 'dealroot' ),
 				'away'         => __( 'Tab hidden or closed', 'dealroot' ),
@@ -184,6 +194,31 @@ class Live_Page {
 	}
 
 	/**
+	 * How many visitors are on the site now, for the number next to "Live" in the menu.
+	 */
+	public function ajax_count() {
+		check_ajax_referer( 'dealroot_live_count', 'nonce' );
+
+		if ( ! current_user_can( Admin::capability() ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
+		wp_send_json_success( Live::count() );
+	}
+
+	/**
+	 * A new nonce for a live screen that stayed open longer than its nonce lives, e.g. overnight.
+	 * It only reads, so the logged-in user with access is enough.
+	 */
+	public function ajax_nonce() {
+		if ( ! current_user_can( Admin::capability() ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
+		wp_send_json_success( array( 'nonce' => wp_create_nonce( 'dealroot_live' ) ) );
+	}
+
+	/**
 	 * The visitors on the site now and the leads of the last quarter of an hour.
 	 */
 	public function ajax() {
@@ -216,6 +251,8 @@ class Live_Page {
 					'nudged'  => (string) $row->nudge_state,
 					'page'    => (string) $row->page,
 					'title'   => '' !== $row->title ? html_entity_decode( (string) $row->title, ENT_QUOTES, 'UTF-8' ) : (string) $row->page,
+					'staff'   => ! empty( $row->staff ),
+					'section' => isset( $row->section ) ? html_entity_decode( (string) $row->section, ENT_QUOTES, 'UTF-8' ) : '',
 					'form'    => (string) $row->form,
 					'state'   => (string) $row->state,
 					'pages'   => (int) $row->pages,

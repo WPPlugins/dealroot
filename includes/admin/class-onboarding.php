@@ -36,14 +36,7 @@ class Onboarding {
 		}
 
 		$integrations = Health::active_integrations();
-		$test_url     = add_query_arg(
-			array(
-				'utm_source'   => 'dealroot',
-				'utm_medium'   => 'test',
-				'utm_campaign' => 'setup-check',
-			),
-			home_url( '/' )
-		);
+		$test_url     = self::test_url();
 		$telegram     = Settings::get( 'telegram_enabled' ) && Settings::get( 'telegram_token' );
 		$webhook      = '' !== Settings::get( 'webhook_url' );
 		$scanned      = null !== Form_Scan::last();
@@ -107,7 +100,40 @@ class Onboarding {
 					<a class="button" href="<?php echo esc_url( admin_url( 'admin.php?page=' . Admin::SETTINGS_PAGE . '#dealroot-section-tracking' ) ); ?>"><?php esc_html_e( 'Open settings', 'dealroot' ); ?></a>
 				</li>
 			</ol>
+			<?php if ( current_user_can( 'manage_options' ) ) : ?>
+				<p class="dealroot-onboarding__more">
+					<a href="<?php echo esc_url( Features_Page::url() ); ?>"><?php esc_html_e( 'See everything Dealroot can do, and switch it on in one click', 'dealroot' ); ?></a>
+				</p>
+			<?php endif; ?>
 		</section>
+		<?php
+	}
+
+	/**
+	 * Address of the site that marks the next enquiry as a test, with the campaign setup-check.
+	 *
+	 * @return string
+	 */
+	public static function test_url() {
+		return add_query_arg(
+			array(
+				'utm_source'   => 'dealroot',
+				'utm_medium'   => 'test',
+				'utm_campaign' => Setup_Page::TEST_CAMPAIGN,
+			),
+			home_url( '/' )
+		);
+	}
+
+	/**
+	 * A button that opens the site for a test enquiry, with what happens next.
+	 */
+	public static function test_button() {
+		?>
+		<p class="dealroot-empty-action">
+			<a class="dealroot-button" href="<?php echo esc_url( self::test_url() ); ?>" target="_blank" rel="noopener"><?php esc_html_e( 'Send a test enquiry', 'dealroot' ); ?></a>
+			<span class="dealroot-muted"><?php esc_html_e( 'Opens your site in a new tab. Send any of your forms there, then reload this page.', 'dealroot' ); ?></span>
+		</p>
 		<?php
 	}
 

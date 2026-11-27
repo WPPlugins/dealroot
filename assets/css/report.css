@@ -412,3 +412,9 @@ body {
 		break-inside: avoid;
 	}
 }
+
+.report__name .dealroot-device-icon {
+	margin-right: 6px;
+	vertical-align: -3px;
+	color: #56695f;
+}

@@ -41,6 +41,11 @@ class Overview_Page {
 	const MAX_ROWS = 250;
 
 	/**
+	 * Things to do shown at once; the others stay one click away.
+	 */
+	const ATTENTION = 3;
+
+	/**
 	 * Page output.
 	 */
 	public function render() {
@@ -102,6 +107,7 @@ class Overview_Page {
 
 		// What needs doing now comes first, then where the enquiries come from.
 		$this->attention();
+		\Dealroot\Outcome_Check::panel();
 
 		/**
 		 * Fires at the top of the overview, below what needs attention, e.g. the time away.
@@ -306,7 +312,7 @@ class Overview_Page {
 					<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $state['period'], $key ); ?>><?php echo esc_html( $label ); ?></option>
 				<?php endforeach; ?>
 			</select>
-			<noscript><button type="submit" class="button"><?php esc_html_e( 'Apply', 'dealroot' ); ?></button></noscript>
+			<button type="submit" class="button hide-if-js"><?php esc_html_e( 'Apply', 'dealroot' ); ?></button>
 		</form>
 		<?php
 		return (string) ob_get_clean();
@@ -396,7 +402,7 @@ class Overview_Page {
 				</div>
 			<?php else : ?>
 				<div class="dealroot-kpi">
-					<span class="dealroot-kpi__label"><?php esc_html_e( 'Contact clicks', 'dealroot' ); ?></span>
+					<span class="dealroot-kpi__label"><?php esc_html_e( 'Calls and chats', 'dealroot' ); ?></span>
 					<span class="dealroot-kpi__value"><?php echo esc_html( number_format_i18n( $clicks ) ); ?></span>
 					<?php if ( $detail ) : ?>
 						<span class="dealroot-kpi__meta"><?php echo esc_html( implode( ', ', $detail ) ); ?></span>
@@ -417,7 +423,7 @@ class Overview_Page {
 				$more[ __( 'Visits', 'dealroot' ) ] = number_format_i18n( $visits );
 			}
 			if ( $has_cost || ( $visits >= $totals['leads'] && $visits > 0 ) ) {
-				$more[ __( 'Contact clicks', 'dealroot' ) ] = number_format_i18n( $clicks );
+				$more[ __( 'Calls and chats', 'dealroot' ) ] = number_format_i18n( $clicks );
 			}
 			$hints = array();
 			if ( $has_cost ) {
@@ -660,7 +666,7 @@ class Overview_Page {
 		$items = self::attention_items();
 		?>
 		<section class="dealroot-panel dealroot-attention-panel<?php echo $items ? '' : ' is-calm'; ?>" aria-labelledby="dealroot-attention-title">
-			<h2 id="dealroot-attention-title"><?php esc_html_e( 'Needs your attention', 'dealroot' ); ?></h2>
+			<h2 id="dealroot-attention-title"><?php esc_html_e( 'What to do now', 'dealroot' ); ?></h2>
 			<?php if ( ! $items ) : ?>
 				<p class="dealroot-calm">
 					<span class="dealroot-attention__mark" aria-hidden="true">
@@ -673,16 +679,16 @@ class Overview_Page {
 				</p>
 			<?php else : ?>
 				<ul class="dealroot-attention">
-					<?php foreach ( array_slice( $items, 0, 4 ) as $item ) : ?>
+					<?php foreach ( array_slice( $items, 0, self::ATTENTION ) as $item ) : ?>
 						<?php $this->attention_item( (array) $item ); ?>
 					<?php endforeach; ?>
 				</ul>
-				<?php if ( count( $items ) > 4 ) : ?>
+				<?php if ( count( $items ) > self::ATTENTION ) : ?>
 					<details class="dealroot-attention__more">
 						<?php /* translators: %s: number of items */ ?>
-						<summary><?php echo esc_html( sprintf( _n( '%s more', '%s more', count( $items ) - 4, 'dealroot' ), number_format_i18n( count( $items ) - 4 ) ) ); ?></summary>
+						<summary><?php echo esc_html( sprintf( _n( '%s more', '%s more', count( $items ) - self::ATTENTION, 'dealroot' ), number_format_i18n( count( $items ) - self::ATTENTION ) ) ); ?></summary>
 						<ul class="dealroot-attention">
-							<?php foreach ( array_slice( $items, 4 ) as $item ) : ?>
+							<?php foreach ( array_slice( $items, self::ATTENTION ) as $item ) : ?>
 								<?php $this->attention_item( (array) $item ); ?>
 							<?php endforeach; ?>
 						</ul>
@@ -943,11 +949,11 @@ class Overview_Page {
 					</nav>
 					<?php if ( in_array( $state['dimension'], array( 'channel', 'source', 'campaign' ), true ) ) : ?>
 						<nav class="dealroot-segmented dealroot-segmented--small" aria-label="<?php esc_attr_e( 'Attribution', 'dealroot' ); ?>">
-							<a href="<?php echo esc_url( add_query_arg( array_merge( $base, array( 'model' => 'first' ) ), admin_url( 'admin.php' ) ) ); ?>"<?php echo 'first' === $state['model'] ? ' class="is-active" aria-current="true"' : ''; ?> title="<?php esc_attr_e( 'Credit the way the visitor first found you', 'dealroot' ); ?>"><?php esc_html_e( 'How they first came', 'dealroot' ); ?></a>
-							<a href="<?php echo esc_url( add_query_arg( array_merge( $base, array( 'model' => 'last' ) ), admin_url( 'admin.php' ) ) ); ?>"<?php echo 'last' === $state['model'] ? ' class="is-active" aria-current="true"' : ''; ?> title="<?php esc_attr_e( 'Credit the visit right before the enquiry', 'dealroot' ); ?>"><?php esc_html_e( 'Just before writing', 'dealroot' ); ?></a>
-							<a href="<?php echo esc_url( add_query_arg( array_merge( $base, array( 'model' => 'shared' ) ), admin_url( 'admin.php' ) ) ); ?>"<?php echo 'shared' === $state['model'] ? ' class="is-active" aria-current="true"' : ''; ?> title="<?php esc_attr_e( 'Half of each lead to the way the visitor first came, half to the visit before writing', 'dealroot' ); ?>"><?php esc_html_e( 'Both, half each', 'dealroot' ); ?></a>
+							<a href="<?php echo esc_url( add_query_arg( array_merge( $base, array( 'model' => 'first' ) ), admin_url( 'admin.php' ) ) ); ?>"<?php echo 'first' === $state['model'] ? ' class="is-active" aria-current="true"' : ''; ?> data-tip="<?php esc_attr_e( 'Credit the way the visitor first found you', 'dealroot' ); ?>"><?php esc_html_e( 'How they first came', 'dealroot' ); ?></a>
+							<a href="<?php echo esc_url( add_query_arg( array_merge( $base, array( 'model' => 'last' ) ), admin_url( 'admin.php' ) ) ); ?>"<?php echo 'last' === $state['model'] ? ' class="is-active" aria-current="true"' : ''; ?> data-tip="<?php esc_attr_e( 'Credit the visit right before the enquiry', 'dealroot' ); ?>"><?php esc_html_e( 'Just before writing', 'dealroot' ); ?></a>
+							<a href="<?php echo esc_url( add_query_arg( array_merge( $base, array( 'model' => 'shared' ) ), admin_url( 'admin.php' ) ) ); ?>"<?php echo 'shared' === $state['model'] ? ' class="is-active" aria-current="true"' : ''; ?> data-tip="<?php esc_attr_e( 'Half of each lead to the way the visitor first came, half to the visit before writing', 'dealroot' ); ?>"><?php esc_html_e( 'Both, half each', 'dealroot' ); ?></a>
 							<?php if ( 'channel' === $state['dimension'] ) : ?>
-								<a href="<?php echo esc_url( add_query_arg( array_merge( $base, array( 'model' => 'path' ) ), admin_url( 'admin.php' ) ) ); ?>"<?php echo 'path' === $state['model'] ? ' class="is-active" aria-current="true"' : ''; ?> title="<?php esc_attr_e( 'An equal share for every visit with a campaign or from another website on the way to the enquiry', 'dealroot' ); ?>"><?php esc_html_e( 'Every visit', 'dealroot' ); ?></a>
+								<a href="<?php echo esc_url( add_query_arg( array_merge( $base, array( 'model' => 'path' ) ), admin_url( 'admin.php' ) ) ); ?>"<?php echo 'path' === $state['model'] ? ' class="is-active" aria-current="true"' : ''; ?> data-tip="<?php esc_attr_e( 'An equal share for every visit with a campaign or from another website on the way to the enquiry', 'dealroot' ); ?>"><?php esc_html_e( 'Every visit', 'dealroot' ); ?></a>
 							<?php endif; ?>
 						</nav>
 					<?php endif; ?>
@@ -1034,28 +1040,28 @@ class Overview_Page {
 					<tr>
 						<th scope="col"><?php echo esc_html( $dimensions[ $state['dimension'] ] ); ?></th>
 						<?php if ( $has_visits ) : ?>
-							<th scope="col" class="num"><abbr title="<?php esc_attr_e( 'Visits to your site in the period, also those that sent nothing', 'dealroot' ); ?>"><?php esc_html_e( 'Visits', 'dealroot' ); ?></abbr></th>
+							<th scope="col" class="num"><span class="dealroot-tip" tabindex="0" data-tip="<?php esc_attr_e( 'Visits to your site in the period, also those that sent nothing', 'dealroot' ); ?>"><?php esc_html_e( 'Visits', 'dealroot' ); ?></span></th>
 						<?php endif; ?>
 						<th scope="col" class="dealroot-breakdown__bar-col"><?php esc_html_e( 'Leads', 'dealroot' ); ?></th>
 						<?php if ( $has_visits ) : ?>
-							<th scope="col" class="num"><abbr title="<?php esc_attr_e( 'The share of the visits that sent an enquiry. Point at a number to see how many of how many.', 'dealroot' ); ?>"><?php esc_html_e( 'Conversion rate', 'dealroot' ); ?></abbr></th>
+							<th scope="col" class="num"><span class="dealroot-tip" tabindex="0" data-tip="<?php esc_attr_e( 'The share of the visits that sent an enquiry. Point at a number to see how many of how many.', 'dealroot' ); ?>"><?php esc_html_e( 'Conversion rate', 'dealroot' ); ?></span></th>
 						<?php endif; ?>
-						<th scope="col" class="num"><abbr title="<?php esc_attr_e( 'Leads that became customers', 'dealroot' ); ?>"><?php esc_html_e( 'Won', 'dealroot' ); ?></abbr></th>
-						<th scope="col" class="num"><abbr title="<?php esc_attr_e( 'The share of the leads that became customers. Point at a number to see how many of how many.', 'dealroot' ); ?>"><?php esc_html_e( 'Win rate', 'dealroot' ); ?></abbr></th>
-						<th scope="col" class="num"><abbr title="<?php esc_attr_e( 'Value of the deals won from these leads', 'dealroot' ); ?>"><?php esc_html_e( 'Revenue', 'dealroot' ); ?></abbr></th>
+						<th scope="col" class="num"><span class="dealroot-tip" tabindex="0" data-tip="<?php esc_attr_e( 'Leads that became customers', 'dealroot' ); ?>"><?php esc_html_e( 'Won', 'dealroot' ); ?></span></th>
+						<th scope="col" class="num"><span class="dealroot-tip" tabindex="0" data-tip="<?php esc_attr_e( 'The share of the leads that became customers. Point at a number to see how many of how many.', 'dealroot' ); ?>"><?php esc_html_e( 'Win rate', 'dealroot' ); ?></span></th>
+						<th scope="col" class="num"><span class="dealroot-tip" tabindex="0" data-tip="<?php esc_attr_e( 'Value of the deals won from these leads', 'dealroot' ); ?>"><?php esc_html_e( 'Revenue', 'dealroot' ); ?></span></th>
 						<?php if ( $has_profit ) : ?>
 							<th scope="col" class="num"><?php esc_html_e( 'Gross profit', 'dealroot' ); ?></th>
 						<?php endif; ?>
 						<?php if ( $has_cost ) : ?>
-							<th scope="col" class="num"><abbr title="<?php esc_attr_e( 'What the ads cost in the period, as the ad platforms report it', 'dealroot' ); ?>"><?php esc_html_e( 'Ad spend', 'dealroot' ); ?></abbr></th>
-							<th scope="col" class="num"><abbr title="<?php esc_attr_e( 'Ad spend divided by the leads', 'dealroot' ); ?>"><?php esc_html_e( 'Cost per lead', 'dealroot' ); ?></abbr></th>
-							<th scope="col" class="num"><abbr title="<?php esc_attr_e( 'Return on ad spend: revenue from won deals divided by ad spend. 3× means 3 back for each 1 spent.', 'dealroot' ); ?>"><?php esc_html_e( 'ROAS', 'dealroot' ); ?></abbr></th>
+							<th scope="col" class="num"><span class="dealroot-tip" tabindex="0" data-tip="<?php esc_attr_e( 'What the ads cost in the period, as the ad platforms report it', 'dealroot' ); ?>"><?php esc_html_e( 'Ad spend', 'dealroot' ); ?></span></th>
+							<th scope="col" class="num"><span class="dealroot-tip" tabindex="0" data-tip="<?php esc_attr_e( 'Ad spend divided by the leads', 'dealroot' ); ?>"><?php esc_html_e( 'Cost per lead', 'dealroot' ); ?></span></th>
+							<th scope="col" class="num"><span class="dealroot-tip" tabindex="0" data-tip="<?php esc_attr_e( 'Revenue from won deals for each 1 spent on ads: 3× means 3 back for each 1 spent.', 'dealroot' ); ?>"><?php esc_html_e( 'Return on ads', 'dealroot' ); ?></span></th>
 							<?php if ( $has_profit ) : ?>
-								<th scope="col" class="num"><abbr title="<?php esc_attr_e( 'Profit on ad spend: gross profit from won deals divided by ad spend', 'dealroot' ); ?>"><?php esc_html_e( 'POAS', 'dealroot' ); ?></abbr></th>
+								<th scope="col" class="num"><span class="dealroot-tip" tabindex="0" data-tip="<?php esc_attr_e( 'Profit on ad spend: gross profit from won deals divided by ad spend', 'dealroot' ); ?>"><?php esc_html_e( 'Profit on ads', 'dealroot' ); ?></span></th>
 							<?php endif; ?>
 						<?php endif; ?>
 						<?php if ( $has_clicks ) : ?>
-							<th scope="col" class="num"><abbr title="<?php esc_attr_e( 'Clicks on your phone number, WhatsApp, email address or map', 'dealroot' ); ?>"><?php esc_html_e( 'Contact clicks', 'dealroot' ); ?></abbr></th>
+							<th scope="col" class="num"><span class="dealroot-tip" tabindex="0" data-tip="<?php esc_attr_e( 'Clicks on your phone number, WhatsApp, email address or map: people who got in touch without a form', 'dealroot' ); ?>"><?php esc_html_e( 'Calls and chats', 'dealroot' ); ?></span></th>
 						<?php endif; ?>
 					</tr>
 				</thead>
@@ -1083,7 +1089,8 @@ class Overview_Page {
 						$name  = esc_html( $label );
 
 						if ( 'channel' === $state['dimension'] ) {
-							$name = '<span class="dealroot-channel dealroot-channel--' . esc_attr( '' !== (string) $key ? (string) $key : 'none' ) . '">' . $name . '</span>';
+							$hint = Attribution::channel_hints()[ (string) $key ] ?? '';
+							$name = '<span class="dealroot-channel dealroot-channel--' . esc_attr( '' !== (string) $key ? (string) $key : 'none' ) . '"' . ( '' !== $hint ? ' data-tip="' . esc_attr( $hint ) . '"' : '' ) . '>' . $name . '</span>';
 						}
 
 						if ( $row['leads'] > 0 ) {

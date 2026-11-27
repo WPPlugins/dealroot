@@ -10,6 +10,7 @@ namespace Dealroot\Admin;
 
 use Dealroot\Attribution;
 use Dealroot\Chart_Data;
+use Dealroot\Devices;
 use Dealroot\Installer;
 use Dealroot\Kses;
 use Dealroot\Lost_Reasons;
@@ -547,7 +548,7 @@ class Report_Page {
 					<?php if ( $costs ) : ?>
 						<th scope="col"><?php esc_html_e( 'Ad costs', 'dealroot' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Cost per enquiry', 'dealroot' ); ?></th>
-						<th scope="col"><abbr title="<?php esc_attr_e( 'Return on ad spend: revenue from won deals divided by ad spend', 'dealroot' ); ?>"><?php esc_html_e( 'ROAS', 'dealroot' ); ?></abbr></th>
+						<th scope="col"><abbr title="<?php esc_attr_e( 'Return on ad spend: revenue from won deals divided by ad spend', 'dealroot' ); ?>"><?php esc_html_e( 'Return on ads', 'dealroot' ); ?></abbr></th>
 					<?php endif; ?>
 				</tr>
 			</thead>
@@ -665,7 +666,14 @@ class Report_Page {
 							}
 							?>
 							<tr>
-								<th scope="row"><span class="report__name"><?php echo esc_html( Reports::label( $dimension, (string) $key ) ); ?></span></th>
+								<th scope="row">
+									<span class="report__name">
+										<?php if ( 'device' === $dimension ) : ?>
+											<?php echo wp_kses( Devices::icon( (string) $key ), Kses::screen() ); ?>
+										<?php endif; ?>
+										<?php echo esc_html( Reports::label( $dimension, (string) $key ) ); ?>
+									</span>
+								</th>
 								<td><?php echo esc_html( number_format_i18n( $row['leads'] ) . ' · ' . Format::percent( $row['leads'], $total ) ); ?></td>
 								<?php if ( $visits ) : ?>
 									<td><?php echo esc_html( $row['visits'] ? Format::percent( $row['visits'], $seen ) : '—' ); ?></td>

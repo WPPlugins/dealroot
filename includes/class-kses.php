@@ -129,7 +129,7 @@ class Kses {
 
 		// The charts and the icons are drawn in SVG.
 		$svg = array(
-			'svg'      => array( 'viewbox', 'width', 'height', 'xmlns', 'fill', 'focusable', 'preserveaspectratio', 'overflow' ),
+			'svg'      => array( 'viewbox', 'width', 'height', 'xmlns', 'fill', 'focusable', 'preserveaspectratio', 'overflow', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin' ),
 			'g'        => array( 'fill', 'stroke', 'transform', 'opacity' ),
 			'path'     => array( 'd', 'fill', 'fill-rule', 'clip-rule', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'opacity', 'transform' ),
 			'rect'     => array( 'x', 'y', 'width', 'height', 'rx', 'ry', 'fill', 'stroke', 'stroke-width', 'opacity' ),

@@ -2,9 +2,9 @@
 Contributors: leadwon
 Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -15,6 +15,8 @@ Track where every lead comes from: UTM, gclid, ads and searches for Contact Form
 Dealroot is a lead tracking and UTM attribution plugin for WordPress. It saves every enquiry from Contact Form 7, WPForms, Gravity Forms, Elementor forms and 20 more form plugins with its source: UTM parameters, gclid and the other click IDs, the referrer and the landing page.
 
 Most small businesses know how many visitors they get, but not which of them became customers. Dealroot closes that gap without a CRM.
+
+https://www.youtube.com/watch?v=WUpZVI_ou2I
 
 When someone sends one of your forms, Dealroot stores the enquiry with how that person found you: the ad, the search engine, the social post or the website that linked to you. Mark the lead as contacted, won or lost with its value, and see which channels earn you money. You do not need to run ads: organic search, social media, AI assistants, newsletters and referrals are tracked from the first visit.
 
@@ -29,7 +31,7 @@ When someone sends one of your forms, Dealroot stores the enquiry with how that 
 * **Live view and map** – who is on your site right now, and where your visitors and leads come from.
 * **AI assistant, one switch** – every enquiry summed up, sorted and checked for spam, drafts of your answers, a confirmation within a minute, and questions about your leads in plain words. Optional, see External services.
 * **The source in your own forms** – hidden fields such as utm_source, gclid or dealroot_channel are filled when a form is sent, so the source reaches any CRM your form plugin is connected to, and it can be added below the notification emails of every form.
-* **Telegram and webhooks** – every new lead on your phone, or in Make, Zapier, n8n or your own system.
+* **Telegram, Google Sheets and webhooks** – every new lead on your phone, as a row in your own Google Sheet, or in Make, Zapier, n8n or your own system.
 * **WooCommerce and other shops** – paid orders become won deals with their source.
 * **Offline conversions** – won leads exported in the format Google Ads, Microsoft Advertising and Meta import.
 * **Google Tag Manager** – optionally a generate_lead event in the dataLayer for every sent form, with source, campaign and keyword, so your own tags can use it. Works alongside GTM4WP.
@@ -45,7 +47,7 @@ Everything above is free and stays free. [Dealroot Pro](https://dealroot.net/pri
 * **Phone calls** – calls from CallRail, WhatConverts or any other call tracker become leads with the ad that brought them.
 * **Ad spend and return on ad spend** – costs are imported from Google Ads, Microsoft Advertising and Meta every hour, for the cost per lead, the cost per customer and the return on ad spend of each channel, source and campaign.
 * **Profit, not only revenue** – margins per product category or the cost of goods in WooCommerce, for the profit on ad spend.
-* **CRM and email marketing** – HubSpot, Pipedrive, monday.com, ActiveCampaign, Zendesk Sell, Insightly, Nutshell, Bitrix24, Brevo and Mailchimp, connected with one click or one key, in both directions. Any other CRM by webhook.
+* **CRM and email marketing** – HubSpot, Pipedrive, HighLevel, monday.com, ActiveCampaign, Zendesk Sell, Insightly, Nutshell, Bitrix24, Brevo and Mailchimp, connected with one click or one key, in both directions. Any other CRM by webhook.
 * **Spam filter** – sales pitches and bot submissions are put aside automatically.
 * **Team and reminders** – owners, follow-up dates, reminders, and new leads in Slack or Microsoft Teams.
 * **For agencies** – all client sites on one screen, white label and a monthly report for each client.
@@ -60,6 +62,18 @@ Everything above is free and stays free. [Dealroot Pro](https://dealroot.net/pri
 * Embedded HubSpot and Tally forms with the answers; Typeform and Calendly with their source
 * Any other HTML form: tick it after the form scan, or add `data-dealroot` to the form tag
 * Custom code via `do_action( 'dealroot_capture', $form_id, $form_name, $fields )`
+
+= Video tutorials =
+
+Short how-to videos on the [Dealroot YouTube channel](https://www.youtube.com/@dealroot):
+
+* [Track UTM parameters and gclid in Contact Form 7](https://www.youtube.com/watch?v=DToD4FHOcpE)
+* [Track UTM parameters and gclid in WPForms](https://www.youtube.com/watch?v=CQN2hfYBO_o)
+* [See the Google Ads keyword of every lead](https://www.youtube.com/watch?v=nL99fhhObZo)
+* [Send won leads to Google Ads as offline conversions](https://www.youtube.com/watch?v=I7x5GIK5Fak)
+* [Track phone and WhatsApp clicks by ad and campaign](https://www.youtube.com/watch?v=ow8mXiRjW94)
+* [See who is on your site right now](https://www.youtube.com/watch?v=RFkQCjnTcWU)
+* [Which ad brought this WooCommerce order?](https://www.youtube.com/watch?v=0e2iS8lGR_s)
 
 = Translations =
 
@@ -157,6 +171,10 @@ When you connect Telegram under Leads → Settings, your site talks to the Teleg
 
 When you enter a webhook URL under Leads → Settings, every new lead and every status change, and the test lead you send from there, are posted to that URL with the lead's contact details, the fields that were sent and how the visitor found your site. The service at that address is chosen by you, for example Make, Zapier or n8n, and its own terms and privacy policy apply.
 
+= Google Sheets =
+
+Only when you click "Connect Google Sheets" under Leads → Settings, your site signs up at Dealroot Cloud (https://cloud.dealroot.net) as described under "Dealroot AI assistant" below, and you sign in to Google through it. Dealroot Cloud holds the OAuth client of Dealroot and gives your site a sealed token that only works together with the cloud; the permission asked for is drive.file, so the plugin can only open the sheets it created itself. Your site then fetches an access token for about an hour from Dealroot Cloud and sends the leads to the Google Sheets API (sheets.googleapis.com) itself: every lead that is not spam, and the lead again when its status or value changes, with its ID, date, name, email address, phone number, form, status, value, how the visitor found your site, the landing page and the fields that were sent. No lead passes through Dealroot Cloud. Google's [terms of service](https://policies.google.com/terms) and [privacy policy](https://policies.google.com/privacy) apply, and the [privacy policy of Dealroot](https://dealroot.net/privacy-policy/) applies to Dealroot Cloud.
+
 = Website icons =
 
 Only when you turn on "Website icons" under Leads → Settings → Privacy, or click "Show website icons" below the report of sources, your server loads the icon (favicon.ico, or the icon the home page links to) of each search engine, social network or website in that report from the website itself, for example https://google.com/favicon.ico, and keeps it for a month. The request comes from your server, not from the browser of the person looking at the report, and contains no data about your site, its visitors or its users. The terms and privacy policy of each of these websites apply.
@@ -208,6 +226,65 @@ The outlines of the countries and the towns on the maps come from [Natural Earth
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 1.1.0 =
+* Orders of shops built into a theme are now also saved from the server: when an order of a post type such as "Bestellungen" or "Orders" is paid, Dealroot saves it as a won deal with buyer, amount and products, also when the browser never reports the purchase (cookies declined, a tracker blocker, or a buyer who does not come back from PayPal). Number, amount, buyer and payment status are found by the names of the fields, without setup. If the browser reports the order too, both become one lead. Under Settings → Sales, a button adds the paid orders of the last 60 days that are missing.
+* Google Sheets with one click: under Leads → Settings → Google Sheets, sign in with Google, and Dealroot creates a sheet in your Drive with the leads you have. Every new lead becomes a row with its source, campaign and keyword, and the row changes with its status and value. Dealroot can only open the sheets it created.
+* Contact details: a field such as "Bestellnummer" (order number) is no longer taken for the phone number because its name contains "tel"; a phone field needs a value that looks like a phone number.
+* Live: a Live screen left open for hours, e.g. overnight, gets a new security token by itself and keeps showing the visitors, instead of staying empty until it is opened again; a tab brought back to the front is updated at once.
+* Settings: one section at a time instead of one long page – pick it on the left, and the page shows only that section. A search field finds any setting by a word of its name or explanation, e.g. "Telegram" or "consent", across all sections. Saving still saves all of them.
+* Fix: a checkout of a shop without WooCommerce no longer becomes a lead when the payment fails, e.g. a card number that is incomplete, or when the buyer goes on to PayPal. A form with a payment field or widget (Stripe, PayPal, card fields), or with an address on a cart or checkout page, is a checkout: its contact is only kept for the order that may follow. The server checks this as well.
+* Lead: fields the form sends by itself – the language of the page, hidden fields, IDs – are folded away under "Technical fields"; a ticked box shows as Yes and the key of a choice, e.g. client_sites, as its words.
+* First steps: a link to everything Dealroot can do.
+* Overview: "What to do now" at the top shows the three most important things – leads waiting for an answer, deals without an amount, and with Pro the ads that cost money without enquiries – the rest one click away.
+* Empty screens lead on: Leads and Reports offer "Send a test enquiry", Live a link to open your site.
+* Explanations when pointing at a channel (e.g. Direct: typed the address, a bookmark or an app like WhatsApp), at a status of a lead and at the ways of counting a lead.
+* All features: a new tab under Settings with every feature as a card – what it does in one sentence, whether it is on, and a switch or a link to set it up. With Dealroot Pro, its features are listed too.
+* Settings: each section in the menu shows whether it is on, off or not set up yet, e.g. "Telegram notifications – Not set up".
+* Overview: plain column names with an explanation on hover or focus – "Return on ads" instead of ROAS, "Calls and chats" instead of contact clicks.
+* Quick replies: only the replies you have are shown; "Add a reply" opens a new one.
+* Overview: a tab of advice that warns about something gets a red dot and opens first.
+* Forms on the overview: the share of visitors who left a form at a field can no longer be shown above 100 %.
+* A shorter menu: six places instead of a long list – Overview, Leads, Reports, Your website, Ads and Settings. Screens that belong together are tabs of one place, e.g. Live under Leads and "Ask a question" under Reports; the counts of new leads and live visitors stay on the menu.
+* Did they become customers? A few days after an enquiry, Dealroot asks on the overview whether it became a customer: one click for "Yes" with the amount, "Not yet" or "No". With the Telegram bot connected, the question also comes there with the same buttons, and the amount is a reply to the message. Asked once a week at most for each enquiry, and only for 60 days. Can be switched off under Settings → Sales.
+* Fix: a few buttons and forms after the period picker on the overview, on Reports and on Leads could do nothing when they followed it on the page.
+
+= 1.0.12 =
+* WPForms: the smart tag {dealroot_attribution} keeps its line breaks in the HTML emails of WPForms, and the source is no longer added a second time below an email that already contains the tag.
+* The source in notification emails, Telegram and the other notifications also shows the keyword (utm_term) of the visit.
+* Form scan: the Themes Editor that WPForms shows logged-in users on the site is no longer listed as a form.
+* Tested with WordPress 7.2.
+
+= 1.0.11 =
+* The number next to "Live" in the menu changes together with the live screen, and every 15 seconds on the other screens of Dealroot. A visitor who closed the page leaves that number within two seconds too.
+
+= 1.0.10 =
+* Live view: your own visits, in a browser in which you are logged in to WordPress, are marked "You", so a test is easy to tell apart from a customer, also with several tabs open.
+* Live view: the buttons of all cards are on one line at the bottom.
+
+= 1.0.9 =
+* Live view: a new visitor shows within about two seconds of opening a page.
+* Live view: add-ons can answer the page's report, e.g. Dealroot Pro to start showing a visitor's screen the moment you want to watch it.
+
+= 1.0.8 =
+* Live view: on a long page whose menu leads to parts of it, e.g. a one-page site with "Wedding", "Funeral" and "Contact" in the menu, the card shows the part the visitor is at, and the feed when they go to another one. It changes within about two seconds while you watch, also when the visitor only scrolls.
+
+= 1.0.7 =
+* Live view: a page that opens in a tab in the background, e.g. after a click on a link and a quick switch to another tab, reports itself once, so the visitor shows on the new page instead of disappearing.
+
+= 1.0.6 =
+* Live view: a visitor who closes the tab or leaves the site goes from the list and the count within about two seconds, instead of up to two and a half minutes. The page says so as it closes; going on to another page of the site does not count as leaving.
+
+= 1.0.5 =
+* Live view: a page a visitor opens shows within about a second while you watch; the screen updates every second.
+* The limit on how often a browser may report counts per ten minutes. Before, the count went on as long as a visitor kept the site open, so after about an hour of watching the live view the reports of that visitor could be refused.
+
+= 1.0.4 =
+* Live view: a page a visitor opens shows within about three seconds, also when you opened the live screen in the middle of the visit. Before, a new page could take 15 seconds until it showed. The screen updates every two seconds.
+* Live view: a page shown again with the back button reports at once.
+
+= 1.0.3 =
+* A picture of the device, computer, tablet or smartphone, next to its name: in the "Phone or computer" chart, in the list of leads, in the report and on the page of a lead.
 
 = 1.0.2 =
 * Live view: a visitor who sends a form shows as "Sent a form" with every form plugin, Contact Form 7, Elementor, WPForms and the others, and stays so on the thank-you page and the pages after. Before, only forms found on the page itself did.

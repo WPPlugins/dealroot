@@ -445,7 +445,12 @@ class Charts {
 				<?php foreach ( $parts as $part ) : ?>
 					<li>
 						<span class="dealroot-chart__swatch" style="background: <?php echo esc_attr( $part['color'] ); ?>"></span>
-						<span class="dealroot-chart__name"><?php echo esc_html( $part['label'] ); ?></span>
+						<span class="dealroot-chart__name">
+							<?php if ( ! empty( $part['icon'] ) ) : ?>
+								<?php echo wp_kses( $part['icon'], Kses::screen() ); ?>
+							<?php endif; ?>
+							<?php echo esc_html( $part['label'] ); ?>
+						</span>
 						<span class="dealroot-chart__value"><?php echo esc_html( $part['shown'] ); ?></span>
 						<span class="dealroot-chart__share"><?php echo esc_html( Format::percent( $part['value'], $total ) ); ?></span>
 					</li>

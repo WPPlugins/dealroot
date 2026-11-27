@@ -283,7 +283,8 @@ class Leads_Table extends \WP_List_Table {
 			return;
 		}
 
-		esc_html_e( 'No leads yet. They appear here as soon as someone submits one of your forms.', 'dealroot' );
+		echo '<p>' . esc_html__( 'No leads yet. They appear here as soon as someone submits one of your forms.', 'dealroot' ) . '</p>';
+		Onboarding::test_button();
 	}
 
 	/**
@@ -429,7 +430,8 @@ class Leads_Table extends \WP_List_Table {
 	protected function column_created_at( $item ) {
 		$timestamp = strtotime( $item->created_at . ' UTC' );
 		$city      = (string) ( $item->city ?? '' );
-		$where     = array_filter( array( Devices::type_label( (string) ( $item->device ?? '' ) ), '' !== $city ? $city : Geo::country_name( (string) ( $item->country ?? '' ) ) ) );
+		$device    = (string) ( $item->device ?? '' );
+		$where     = array_filter( array( Devices::type_label( $device ), '' !== $city ? $city : Geo::country_name( (string) ( $item->country ?? '' ) ) ) );
 
 		return sprintf(
 			'<time datetime="%s" title="%s">%s</time>',
@@ -437,7 +439,7 @@ class Leads_Table extends \WP_List_Table {
 			esc_attr( wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $timestamp ) ),
 			/* translators: %s: human-readable time difference. */
 			esc_html( sprintf( __( '%s ago', 'dealroot' ), human_time_diff( $timestamp ) ) )
-		) . ( $where ? '<span class="dealroot-sub">' . esc_html( implode( ', ', $where ) ) . '</span>' : '' );
+		) . ( $where ? '<span class="dealroot-sub dealroot-with-device">' . Devices::icon( $device, 14 ) . esc_html( implode( ', ', $where ) ) . '</span>' : '' );
 	}
 
 	/**

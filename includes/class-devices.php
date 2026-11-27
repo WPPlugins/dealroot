@@ -106,6 +106,31 @@ class Devices {
 	}
 
 	/**
+	 * Small picture of a kind of device: a computer, a tablet or a smartphone.
+	 *
+	 * @param string $type mobile, tablet or desktop.
+	 * @param int    $size Width and height in pixels.
+	 * @return string SVG, or an empty string for an unknown kind.
+	 */
+	public static function icon( $type, $size = 16 ) {
+		$shapes = array(
+			'mobile'  => '<rect x="5.5" y="2" width="9" height="16" rx="2"/><path d="M9 15.2h2"/>',
+			'tablet'  => '<rect x="3.5" y="2.5" width="13" height="15" rx="2"/><path d="M9 14.8h2"/>',
+			'desktop' => '<rect x="2" y="3.5" width="16" height="10.5" rx="1.6"/><path d="M7 17h6M10 14v3"/>',
+		);
+
+		if ( ! isset( $shapes[ $type ] ) ) {
+			return '';
+		}
+
+		return sprintf(
+			'<svg class="dealroot-device-icon" width="%1$d" height="%1$d" viewBox="0 0 20 20" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">%2$s</svg>',
+			(int) $size,
+			$shapes[ $type ]
+		);
+	}
+
+	/**
 	 * Name of a kind of device.
 	 *
 	 * @param string $type mobile, tablet or desktop.

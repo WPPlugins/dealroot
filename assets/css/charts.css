@@ -622,3 +622,17 @@
 	font-size: 11.5px;
 	font-weight: 600;
 }
+
+/* A picture of the device next to its name. */
+.dealroot-chart__name {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+}
+
+.dealroot-chart .dealroot-chart__name .dealroot-device-icon {
+	flex: none;
+	width: 16px;
+	height: 16px;
+	color: var(--dr-sage, #56695f);
+}
