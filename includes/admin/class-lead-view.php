@@ -317,7 +317,7 @@ class Lead_View {
 							$current = $position === $index;
 							?>
 							<li class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>">
-								<button type="<?php echo $current ? 'button' : 'submit'; ?>" class="dealroot-stage__step" name="status" value="<?php echo esc_attr( $stage ); ?>"<?php echo $current ? ' aria-current="step"' : ''; ?><?php echo 'won' === $stage ? ' data-dealroot-won' : ''; ?>>
+								<button type="<?php echo $current ? 'button' : 'submit'; ?>" class="dealroot-stage__step" name="status" value="<?php echo esc_attr( $stage ); ?>" data-tip="<?php echo esc_attr( Leads::status_hints()[ $stage ] ?? '' ); ?>"<?php echo $current ? ' aria-current="step"' : ''; ?><?php echo 'won' === $stage ? ' data-dealroot-won' : ''; ?>>
 									<?php echo esc_html( $labels[ $stage ] ); ?>
 								</button>
 							</li>
@@ -782,42 +782,105 @@ class Lead_View {
 	 * @param object $lead Lead.
 	 */
 	private function fields( $lead ) {
-		$fields = (array) json_decode( (string) $lead->fields, true );
+		$main      = array();
+		$technical = array();
+
+		foreach ( (array) json_decode( (string) $lead->fields, true ) as $field ) {
+			if ( ! is_array( $field ) ) {
+				continue;
+			}
+
+			if ( self::is_technical( $field ) ) {
+				$technical[] = $field;
+			} else {
+				$main[] = $field;
+			}
+		}
 		?>
 		<table class="dealroot-fields">
 			<tbody>
-				<?php foreach ( $fields as $field ) : ?>
-					<?php
-					$value = (string) ( $field['value'] ?? '' );
-					if ( is_email( $value ) ) {
-						$value_html = '<a href="mailto:' . esc_attr( $value ) . '">' . esc_html( $value ) . '</a>';
-					} elseif ( in_array( $field['type'] ?? '', array( 'tel', 'phone' ), true ) ) {
-						$value_html = '<a href="tel:' . esc_attr( preg_replace( '/[^\d+]/', '', $value ) ) . '">' . esc_html( $value ) . '</a>';
-					} else {
-						$value_html = nl2br( esc_html( $value ) );
-					}
-					?>
-					<tr>
-						<th scope="row"><?php echo esc_html( $field['label'] ?? '' ); ?></th>
-						<td>
-							<?php
-							echo wp_kses(
-								$value_html,
-								array(
-									'a'  => array( 'href' => array() ),
-									'br' => array(),
-								)
-							);
-							?>
-						</td>
-					</tr>
-				<?php endforeach; ?>
+				<?php
+				foreach ( $main as $field ) {
+					$this->field_row( $field );
+				}
+				?>
 				<tr>
 					<th scope="row"><?php esc_html_e( 'Form', 'dealroot' ); ?></th>
 					<td><?php echo esc_html( trim( $lead->form_name . ', ' . $this->form_plugin_label( $lead->form_plugin ), ', ' ) ); ?></td>
 				</tr>
 			</tbody>
 		</table>
+		<?php if ( $technical ) : ?>
+			<details class="dealroot-fields__more">
+				<?php /* translators: %s: number of fields */ ?>
+				<summary><?php echo esc_html( sprintf( _n( '%s technical field', '%s technical fields', count( $technical ), 'dealroot' ), number_format_i18n( count( $technical ) ) ) ); ?></summary>
+				<table class="dealroot-fields">
+					<tbody>
+						<?php
+						foreach ( $technical as $field ) {
+							$this->field_row( $field );
+						}
+						?>
+					</tbody>
+				</table>
+			</details>
+		<?php endif; ?>
+		<?php
+	}
+
+	/**
+	 * Whether a field was sent by the form itself rather than typed: hidden fields, the language
+	 * of the page, IDs and addresses. They stay one click away.
+	 *
+	 * @param array $field Field.
+	 * @return bool
+	 */
+	private static function is_technical( array $field ) {
+		$name = strtolower( (string) ( $field['name'] ?? '' ) . ' ' . (string) ( $field['label'] ?? '' ) );
+
+		return 'hidden' === ( $field['type'] ?? '' )
+			|| (bool) preg_match( '/\b(locale|lang|language|referr?er|user[ _-]?agent|ip|ip[ _-]?address|page[ _-]?(url|id|title)|post[ _-]?id|form[ _-]?id|source[ _-]?url|timestamp|timezone|time[ _-]?zone|screen|device)\b/', $name );
+	}
+
+	/**
+	 * One field: links for an email address or a phone number, Yes for a ticked box.
+	 *
+	 * @param array $field Field.
+	 */
+	private function field_row( array $field ) {
+		$value = $field['value'] ?? '';
+		$value = is_array( $value ) ? implode( ', ', array_map( 'strval', $value ) ) : (string) $value;
+
+		if ( is_email( $value ) ) {
+			$value_html = '<a href="mailto:' . esc_attr( $value ) . '">' . esc_html( $value ) . '</a>';
+		} elseif ( in_array( $field['type'] ?? '', array( 'tel', 'phone' ), true ) ) {
+			$value_html = '<a href="tel:' . esc_attr( preg_replace( '/[^\d+]/', '', $value ) ) . '">' . esc_html( $value ) . '</a>';
+		} elseif ( in_array( strtolower( $value ), array( '1', 'on', 'true', 'yes' ), true ) && ! in_array( $field['type'] ?? '', array( 'number', 'hidden' ), true ) && ! preg_match( '/\b(number|anzahl|menge|count|qty|quantity|personen|people|guests)\b/i', (string) ( $field['label'] ?? '' ) ) ) {
+			$value_html = esc_html__( 'Yes', 'dealroot' );
+		} elseif ( preg_match( '/^[a-z0-9]+(_[a-z0-9]+)+$/', $value ) ) {
+			// The key of a choice, e.g. client_sites, reads as its words.
+			$value_html = esc_html( ucfirst( str_replace( '_', ' ', $value ) ) );
+		} else {
+			$value_html = nl2br( esc_html( $value ) );
+		}
+
+		$label = (string) ( $field['label'] ?? '' );
+		$label = mb_strtoupper( mb_substr( $label, 0, 1 ) ) . mb_substr( $label, 1 );
+		?>
+		<tr>
+			<th scope="row"><?php echo esc_html( $label ); ?></th>
+			<td>
+				<?php
+				echo wp_kses(
+					$value_html,
+					array(
+						'a'  => array( 'href' => array() ),
+						'br' => array(),
+					)
+				);
+				?>
+			</td>
+		</tr>
 		<?php
 	}
 

@@ -215,16 +215,44 @@ class Ai {
 	}
 
 	/**
-	 * Leaves the assistant; the service forgets the site.
+	 * Leaves the assistant; the service forgets the site. While Google Sheets is connected the
+	 * site stays signed up, as the connection belongs to it, and only the assistant stops.
 	 */
 	public static function disconnect() {
+		wp_unschedule_hook( self::ANALYZE_HOOK );
+		wp_unschedule_hook( self::CONFIRM_HOOK );
+
+		if ( Sheets::connected() ) {
+			return;
+		}
+
 		if ( '' !== self::state()['site_id'] ) {
 			self::send( 'DELETE', '/v1/ai/site', null, true, 15 );
 		}
 
 		delete_option( self::OPTION );
-		wp_unschedule_hook( self::ANALYZE_HOOK );
-		wp_unschedule_hook( self::CONFIRM_HOOK );
+	}
+
+	/**
+	 * A signed request to Dealroot Cloud for another part of the plugin, e.g. Google Sheets. The
+	 * site signs up first when it has not yet, also with the assistant turned off.
+	 *
+	 * @param string $method  HTTP method.
+	 * @param string $path    Path, e.g. /v1/sheets/token.
+	 * @param array  $payload Request.
+	 * @param int    $timeout Seconds.
+	 * @return array|\WP_Error
+	 */
+	public static function cloud( $method, $path, array $payload, $timeout = 30 ) {
+		if ( '' === self::state()['site_id'] ) {
+			$signed_up = self::connect();
+
+			if ( is_wp_error( $signed_up ) ) {
+				return $signed_up;
+			}
+		}
+
+		return self::send( $method, $path, $payload, true, $timeout );
 	}
 
 	/**

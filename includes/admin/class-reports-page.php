@@ -142,7 +142,7 @@ class Reports_Page {
 					<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $current, $key ); ?>><?php echo esc_html( $label ); ?></option>
 				<?php endforeach; ?>
 			</select>
-			<noscript><button type="submit" class="button"><?php esc_html_e( 'Apply', 'dealroot' ); ?></button></noscript>
+			<button type="submit" class="button hide-if-js"><?php esc_html_e( 'Apply', 'dealroot' ); ?></button>
 		</form>
 		<?php
 		return (string) ob_get_clean();
@@ -168,6 +168,11 @@ class Reports_Page {
 					: esc_html__( 'As soon as someone sends one of your forms or orders in your shop, you see here where your customers come from and what they bring in.', 'dealroot' );
 				?>
 			</p>
+			<?php
+			if ( ! $any ) {
+				Onboarding::test_button();
+			}
+			?>
 		</section>
 		<?php
 	}

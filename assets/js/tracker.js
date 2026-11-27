@@ -941,9 +941,34 @@
 		} );
 	}
 
+	/*
+	 * A checkout is no enquiry: when a card is declined or the buyer goes to PayPal, the form is
+	 * sent without an order. Its contact is kept for the order that may follow, never as a lead.
+	 * Known by a payment field or widget in it, or by an address field on a cart or checkout page.
+	 */
+	var PAYMENT = 'iframe[src*="js.stripe.com"], iframe[name^="__privateStripeFrame"], .StripeElement, iframe[src*="paypal.com"], [id*="paypal-button" i], [class*="paypal-button" i], [id*="payment-element" i], [id*="card-element" i], input[autocomplete="cc-number"], input[autocomplete="cc-csc"], input[name*="cardnumber" i], input[name*="card_number" i], input[name="payment_method"], input[name*="zahlungsart" i]';
+	var ADDRESS = 'input[autocomplete^="shipping"], input[autocomplete^="billing"], input[autocomplete="street-address"], input[autocomplete="address-line1"], input[autocomplete="postal-code"], input[name*="address" i], input[name*="adresse" i], input[name*="strasse" i], input[name*="street" i], input[name*="plz" i], input[name*="postcode" i], input[name*="zip" i]';
+	var CHECKOUT_PAGE = /\/(checkout|kasse|warenkorb|cart|bezahlen|zahlung|payment|caisse|panier|carrito|pago|cassa|carrello|afrekenen|winkelwagen|koszyk|kasa|korzina|oformlenie-zakaza)(\/|$)/i;
+
+	function isCheckout( form ) {
+		try {
+			if ( form.querySelector( PAYMENT ) ) {
+				return true;
+			}
+
+			return CHECKOUT_PAGE.test( decodeURIComponent( location.pathname ) ) && !! ( document.querySelector( PAYMENT ) || form.querySelector( ADDRESS ) );
+		} catch ( e ) {
+			return false;
+		}
+	}
+
 	function captureForm( form ) {
 		try {
 			if ( ! form || ! form.matches || form.matches( HANDLED ) ) {
+				return;
+			}
+			if ( isCheckout( form ) ) {
+				leaveCheckout();
 				return;
 			}
 			if ( ! config.forms || ! inSelection( form, config.forms ) ) {
@@ -1341,6 +1366,11 @@
 	}
 
 	function formlessSent( box ) {
+		if ( isCheckout( box ) ) {
+			leaveCheckout();
+			return;
+		}
+
 		var fields = collect( box );
 
 		if ( ! hasEntry( fields ) || sentRecently( box ) ) {

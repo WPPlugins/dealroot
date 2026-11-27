@@ -277,7 +277,7 @@ class Leads_Page {
 			 */
 			do_action( 'dealroot_lead_filter_fields', $filters );
 			?>
-			<noscript><button type="submit" class="button"><?php esc_html_e( 'Apply', 'dealroot' ); ?></button></noscript>
+			<button type="submit" class="button hide-if-js"><?php esc_html_e( 'Apply', 'dealroot' ); ?></button>
 
 			<div class="dealroot-filters__end">
 				<nav class="dealroot-segmented" aria-label="<?php esc_attr_e( 'View', 'dealroot' ); ?>">
@@ -513,7 +513,7 @@ class Leads_Page {
 					<option value="<?php echo (int) $choice; ?>" <?php selected( $current, $choice ); ?>><?php echo esc_html( number_format_i18n( $choice ) ); ?></option>
 				<?php endforeach; ?>
 			</select>
-			<noscript><button type="submit" class="button"><?php esc_html_e( 'Apply', 'dealroot' ); ?></button></noscript>
+			<button type="submit" class="button hide-if-js"><?php esc_html_e( 'Apply', 'dealroot' ); ?></button>
 		</form>
 		<?php
 	}

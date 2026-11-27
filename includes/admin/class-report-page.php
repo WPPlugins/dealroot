@@ -548,7 +548,7 @@ class Report_Page {
 					<?php if ( $costs ) : ?>
 						<th scope="col"><?php esc_html_e( 'Ad costs', 'dealroot' ); ?></th>
 						<th scope="col"><?php esc_html_e( 'Cost per enquiry', 'dealroot' ); ?></th>
-						<th scope="col"><abbr title="<?php esc_attr_e( 'Return on ad spend: revenue from won deals divided by ad spend', 'dealroot' ); ?>"><?php esc_html_e( 'ROAS', 'dealroot' ); ?></abbr></th>
+						<th scope="col"><abbr title="<?php esc_attr_e( 'Return on ad spend: revenue from won deals divided by ad spend', 'dealroot' ); ?>"><?php esc_html_e( 'Return on ads', 'dealroot' ); ?></abbr></th>
 					<?php endif; ?>
 				</tr>
 			</thead>

@@ -19,6 +19,11 @@ class Rest_Api {
 	const RATE_WINDOW  = 600;
 
 	/**
+	 * Addresses of a cart or checkout, in the languages of Dealroot.
+	 */
+	const CHECKOUT_PATH = '#/(checkout|kasse|warenkorb|cart|bezahlen|zahlung|payment|caisse|panier|carrito|pago|cassa|carrello|afrekenen|winkelwagen|koszyk|kasa|korzina|oformlenie-zakaza)(/|$)#iu';
+
+	/**
 	 * Hooks.
 	 */
 	public function register() {
@@ -345,6 +350,16 @@ class Rest_Api {
 		$embed = sanitize_key( (string) $request->get_param( 'embed' ) );
 		$found = (string) $request->get_param( 'found' );
 
+		// A checkout is no enquiry, also when the payment fails and the buyer tries again: its
+		// name and address are only kept for the order that may follow.
+		if ( '' === $embed && self::is_checkout( (string) $request->get_header( 'referer' ) ) ) {
+			if ( Orders::enabled() ) {
+				Orders::checkout_contact( sanitize_key( (string) $request->get_param( 'key' ) ), Capture::contact_of( $fields ) );
+			}
+
+			return new \WP_REST_Response( array( 'ok' => false ), 200 );
+		}
+
 		// A form the scan did not find is only saved when it was switched on by itself or on
 		// the Forms screen; a newsletter sign-up never is.
 		if ( '' !== $found && ! Form_Discovery::record( $found, $form, (string) $request->get_header( 'referer' ), (string) $request->get_param( 'title' ), self::is_newsletter( $fields ) ) ) {
@@ -462,6 +477,32 @@ class Rest_Api {
 		Orders::checkout_contact( sanitize_key( (string) $request->get_param( 'key' ) ), Capture::contact_of( self::fields_of( $request ) ) );
 
 		return new \WP_REST_Response( array( 'ok' => true ), 200 );
+	}
+
+	/**
+	 * Whether a page is the cart or checkout of a shop, by its address.
+	 *
+	 * @param string $url Address of the page the form was sent on.
+	 * @return bool
+	 */
+	public static function is_checkout( $url ) {
+		$path = (string) wp_parse_url( $url, PHP_URL_PATH );
+
+		if ( '' === $path ) {
+			return false;
+		}
+
+		if ( function_exists( 'wc_get_page_id' ) ) {
+			foreach ( array( 'checkout', 'cart' ) as $page ) {
+				$link = get_permalink( wc_get_page_id( $page ) );
+
+				if ( $link && untrailingslashit( (string) wp_parse_url( $link, PHP_URL_PATH ) ) === untrailingslashit( $path ) ) {
+					return true;
+				}
+			}
+		}
+
+		return (bool) preg_match( self::CHECKOUT_PATH, rawurldecode( $path ) );
 	}
 
 	/**

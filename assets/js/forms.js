@@ -66,6 +66,10 @@
 	// Searches, logins, comments and shop forms are never enquiries.
 	var TECHNICAL = '[role="search"], .search-form, .searchform, #searchform, .woocommerce-product-search, .wp-block-search, .comment-form, #commentform, #loginform, .login-form, .woocommerce-form-login, .woocommerce-form-register, .woocommerce-ResetPassword, .lost_reset_password, .post-password-form, form.cart, form.checkout, .woocommerce-cart-form, .woocommerce-ordering, .variations_form, form[action*="wp-login.php"], form[action*="wp-comments-post.php"]';
 
+	// Tools that only logged-in users see on the site, e.g. the toolbar and the WPForms Themes Editor;
+	// the rendered scan runs logged in, so their fields are no forms of the site.
+	var LOGGED_IN_UI = '#wpadminbar, #wpforms-themes-editor, #query-monitor-main, #qm';
+
 	var NEWSLETTER = '.mc4wp-form, .mailpoet_form, .tnp-subscription, .tnp-form, [id^="sib_signup_form"], .sib_signup_form, .newsletter-form, .klaviyo-form, .ml-block-form, form[id*="newsletter" i], form[class*="newsletter" i], form[action*="newsletter" i], form[id*="subscribe" i], form[action*="subscribe" i]';
 
 	var EMBEDS = [
@@ -484,8 +488,7 @@
 		var found = [];
 
 		doc.querySelectorAll( 'form' ).forEach( function ( form ) {
-			// The WordPress toolbar of a logged-in scan.
-			if ( closest( form, '#wpadminbar' ) ) {
+			if ( closest( form, LOGGED_IN_UI ) ) {
 				return;
 			}
 
@@ -532,7 +535,7 @@
 		// also holds a button, e.g. a pop-up whose script sends what was typed.
 		var boxes = [];
 		doc.querySelectorAll( 'input[type="email"], input[type="tel"], textarea' ).forEach( function ( field ) {
-			if ( closest( field, 'form' ) || closest( field, '#wpadminbar' ) ) {
+			if ( closest( field, 'form' ) || closest( field, LOGGED_IN_UI ) ) {
 				return;
 			}
 

@@ -37,6 +37,7 @@ class Live_Page {
 	public function register() {
 		add_action( 'wp_ajax_dealroot_live', array( $this, 'ajax' ) );
 		add_action( 'wp_ajax_dealroot_live_count', array( $this, 'ajax_count' ) );
+		add_action( 'wp_ajax_dealroot_live_nonce', array( $this, 'ajax_nonce' ) );
 		add_action( 'wp_ajax_dealroot_live_push', array( $this, 'ajax_push' ) );
 	}
 
@@ -54,6 +55,8 @@ class Live_Page {
 			'strings'   => array(
 				'now'          => __( 'on your site now', 'dealroot' ),
 				'nobody'       => __( 'Nobody is on your site right now. Visitors appear here the moment they open a page.', 'dealroot' ),
+				'look'         => __( 'Open your site to see how it looks', 'dealroot' ),
+				'site'         => home_url( '/' ),
 				'filling'      => __( 'Filling in a form', 'dealroot' ),
 				'ads'          => __( 'From ads', 'dealroot' ),
 				'mobile'       => __( 'On a smartphone', 'dealroot' ),
@@ -201,6 +204,18 @@ class Live_Page {
 		}
 
 		wp_send_json_success( Live::count() );
+	}
+
+	/**
+	 * A new nonce for a live screen that stayed open longer than its nonce lives, e.g. overnight.
+	 * It only reads, so the logged-in user with access is enough.
+	 */
+	public function ajax_nonce() {
+		if ( ! current_user_can( Admin::capability() ) ) {
+			wp_send_json_error( null, 403 );
+		}
+
+		wp_send_json_success( array( 'nonce' => wp_create_nonce( 'dealroot_live' ) ) );
 	}
 
 	/**

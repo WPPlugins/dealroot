@@ -18,6 +18,9 @@
 	var seenLeads = {};
 	var events = [];
 	var failures = 0;
+	var timer = 0;
+	var busy = false;
+	var nonce = config.nonce;
 
 	function el( name, className, content ) {
 		var node = document.createElement( name );
@@ -262,7 +265,16 @@
 		} );
 
 		empty.hidden = visitors.length > 0;
-		empty.textContent = text.nobody;
+
+		if ( ! empty.firstChild ) {
+			var open = el( 'a', '', text.look );
+
+			open.href = text.site;
+			open.target = '_blank';
+			open.rel = 'noopener';
+			empty.appendChild( document.createTextNode( text.nobody + ' ' ) );
+			empty.appendChild( open );
+		}
 
 		visitors.forEach( function ( visitor ) {
 			var path = follow( visitor );
@@ -520,14 +532,51 @@
 		} );
 	}
 
-	function update() {
+	function post( action, data ) {
 		var body = new URLSearchParams();
-		body.append( 'action', 'dealroot_live' );
-		body.append( 'nonce', config.nonce );
 
-		window.fetch( config.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body } ).then( function ( response ) {
+		body.append( 'action', action );
+		Object.keys( data ).forEach( function ( key ) {
+			body.append( key, data[ key ] );
+		} );
+
+		return window.fetch( config.ajaxUrl, { method: 'POST', credentials: 'same-origin', body: body } );
+	}
+
+	// A screen left open overnight outlives its nonce; it gets a new one and goes on, instead of
+	// staying empty until the page is opened again.
+	function renew() {
+		return post( 'dealroot_live_nonce', {} ).then( function ( response ) {
 			return response.json();
 		} ).then( function ( result ) {
+			if ( ! result || ! result.success ) {
+				throw new Error( 'live' );
+			}
+			nonce = result.data.nonce;
+		} );
+	}
+
+	function ask( retry ) {
+		return post( 'dealroot_live', { nonce: nonce } ).then( function ( response ) {
+			if ( 403 === response.status && retry ) {
+				return renew().then( function () {
+					return ask( false );
+				} );
+			}
+
+			return response.json();
+		} );
+	}
+
+	function update() {
+		if ( busy ) {
+			return;
+		}
+
+		busy = true;
+		window.clearTimeout( timer );
+
+		ask( true ).then( function ( result ) {
 			if ( ! result || ! result.success ) {
 				throw new Error( 'live' );
 			}
@@ -549,9 +598,19 @@
 		} ).then( function () {
 			// Slower while the tab is in the background or the connection fails.
 			var wait = 'hidden' === document.visibilityState ? config.refresh * 4 : config.refresh * Math.min( 8, 1 + failures );
-			window.setTimeout( update, wait );
+
+			busy = false;
+			timer = window.setTimeout( update, wait );
 		} );
 	}
+
+	// The browser slows the timer of a tab in the background down to once a minute or less; back
+	// in front, the screen is brought up to date at once.
+	document.addEventListener( 'visibilitychange', function () {
+		if ( 'visible' === document.visibilityState ) {
+			update();
+		}
+	} );
 
 	update();
 } )();

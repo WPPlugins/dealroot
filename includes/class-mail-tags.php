@@ -24,6 +24,13 @@ class Mail_Tags {
 	private static $own = 0;
 
 	/**
+	 * Whether a form plugin already put the source into an email of this request through its own tag.
+	 *
+	 * @var bool
+	 */
+	private static $placed = false;
+
+	/**
 	 * Hooks.
 	 */
 	public function register() {
@@ -44,6 +51,14 @@ class Mail_Tags {
 		} finally {
 			--self::$own;
 		}
+	}
+
+	/**
+	 * Notes that a form plugin's own tag, e.g. the smart tag of WPForms, placed the source in an
+	 * email, so it is not added a second time below that email.
+	 */
+	public static function placed() {
+		self::$placed = true;
 	}
 
 	/**
@@ -102,7 +117,7 @@ class Mail_Tags {
 	private function add_source( array $mail ) {
 		$summary = (string) ( Form_Fields::values()['dealroot_attribution'] ?? '' );
 
-		if ( '' === $summary || ! $this->is_form_mail( $mail ) ) {
+		if ( '' === $summary || self::$placed || ! $this->is_form_mail( $mail ) ) {
 			return $mail;
 		}
 

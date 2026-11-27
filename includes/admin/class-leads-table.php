@@ -283,7 +283,8 @@ class Leads_Table extends \WP_List_Table {
 			return;
 		}
 
-		esc_html_e( 'No leads yet. They appear here as soon as someone submits one of your forms.', 'dealroot' );
+		echo '<p>' . esc_html__( 'No leads yet. They appear here as soon as someone submits one of your forms.', 'dealroot' ) . '</p>';
+		Onboarding::test_button();
 	}
 
 	/**
