@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.3
+Stable tag: 1.1.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -217,6 +217,9 @@ Dealroot does not add Clarity. If the Clarity tag is already on a page, visits i
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 1.1.4 =
+* Orders of shops built into a theme: when the shop cancels or refunds an order ("storniert", "cancelled", "refunded"), its deal turns lost; when the order is moved to the bin, e.g. a test order, its lead is removed from Dealroot, and counted again if the order is restored.
 
 = 1.1.3 =
 * Fix: Forms on the overview counted a checkout as left at its last field when it was paid with a button in its own frame, such as PayPal's, although the order came through. The order now turns it into a sent checkout.

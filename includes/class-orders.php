@@ -540,6 +540,31 @@ class Orders {
 	}
 
 	/**
+	 * Undoes the sale of an order the shop cancelled or binned.
+	 *
+	 * @param string $number Order number.
+	 * @param bool   $remove Removes the lead: the order was binned, e.g. a test. Else the
+	 *                       deal is marked lost, it stays an enquiry.
+	 */
+	public static function undone( $number, $remove ) {
+		$id   = self::lead_of( (string) $number );
+		$lead = $id ? Leads::get( $id ) : null;
+
+		if ( ! $lead ) {
+			return;
+		}
+
+		// An order that grew from an enquiry of the buyer keeps that enquiry.
+		if ( $remove && 'order' === $lead->form_plugin ) {
+			Leads::delete( array( $id ) );
+		} elseif ( 'lost' !== $lead->status ) {
+			Leads::update( $id, array( 'status' => 'lost' ) );
+		}
+
+		delete_transient( 'dealroot_ordsrv_' . md5( (string) $number ) );
+	}
+
+	/**
 	 * An order the server told about in the last day that still waits for its source, of the
 	 * same buyer and amount.
 	 *

@@ -49,6 +49,11 @@ class Shop_Orders {
 	const TYPE_WORDS = '/(order|bestellung|commande|pedido|ordine|bestelling|zamowieni|zamówieni|заказ|замовлен)/iu';
 
 	/**
+	 * Words of a status that undoes a sale.
+	 */
+	const CANCEL_WORDS = '/^(cancell?ed|refunded|voided|storniert|erstattet|rückerstattet|zurückerstattet|annulée?|remboursée?|cancelad[oa]|reembolsad[oa]|annullat[oa]|rimborsat[oa]|geannuleerd|terugbetaald|anulowan[aey]?|zwrócon[aey]?|отмен[её]н[оа]?|возвращ[её]н[оа]?|скасован[оа]?|повернут[оа]?)$/iu';
+
+	/**
 	 * Values of a status that mean paid.
 	 */
 	const PAID_WORDS = '/^(paid|bezahlt|completed?|complete|succeeded|payé|paye|pagado|pagato|betaald|opłacon[aey]?|oplacon[aey]?|оплачен[оа]?|сплачен[оа]?)$/iu';
@@ -74,6 +79,8 @@ class Shop_Orders {
 		add_action( 'added_post_meta', array( __CLASS__, 'meta_saved' ), 30, 2 );
 		add_action( 'updated_post_meta', array( __CLASS__, 'meta_saved' ), 30, 2 );
 		add_action( 'wp_after_insert_post', array( __CLASS__, 'check' ), 30 );
+		add_action( 'wp_trash_post', array( __CLASS__, 'binned' ) );
+		add_action( 'before_delete_post', array( __CLASS__, 'binned' ) );
 		add_action( 'admin_post_dealroot_shop_orders_backfill', array( __CLASS__, 'handle_backfill' ) );
 	}
 
@@ -143,7 +150,7 @@ class Shop_Orders {
 
 		$type = get_post_type( $post_id );
 
-		if ( ! $type || ! in_array( $type, self::types(), true ) || get_post_meta( $post_id, self::DONE, true ) ) {
+		if ( ! $type || ! in_array( $type, self::types(), true ) ) {
 			return;
 		}
 
@@ -166,9 +173,17 @@ class Shop_Orders {
 		foreach ( $pending as $post_id ) {
 			clean_post_cache( $post_id );
 
+			// A sale told before that the shop cancelled or refunded since.
+			if ( get_post_meta( $post_id, self::DONE, true ) ) {
+				if ( self::cancelled( $post_id ) ) {
+					Orders::undone( self::number( $post_id, self::fields( $post_id ) ), false );
+				}
+				continue;
+			}
+
 			$created = (int) get_post_time( 'U', true, $post_id );
 
-			if ( get_post_meta( $post_id, self::DONE, true ) || time() - $created > self::FRESH || $created < self::since() ) {
+			if ( time() - $created > self::FRESH || $created < self::since() ) {
 				continue;
 			}
 
@@ -206,12 +221,48 @@ class Shop_Orders {
 	}
 
 	/**
-	 * The order of a post when it is paid: number, amount, currency, products and buyer.
+	 * An order told before that was moved to the bin or deleted: a test or a mistake, so its
+	 * lead goes too. Shops cancel real orders with a status, see cancelled().
 	 *
 	 * @param int $post_id Post ID.
-	 * @return array|null Null when it is not a paid order.
 	 */
-	public static function read( $post_id ) {
+	public static function binned( $post_id ) {
+		$post_id = (int) $post_id;
+		$type    = get_post_type( $post_id );
+
+		if ( ! $type || ! in_array( $type, self::types(), true ) || ! get_post_meta( $post_id, self::DONE, true ) ) {
+			return;
+		}
+
+		Orders::undone( self::number( $post_id, self::fields( $post_id ) ), true );
+
+		// Restored from the bin, it is read again like a new order.
+		delete_post_meta( $post_id, self::DONE );
+	}
+
+	/**
+	 * Whether the status of an order says it was cancelled or refunded.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return bool
+	 */
+	private static function cancelled( $post_id ) {
+		foreach ( self::fields( $post_id ) as $path => $value ) {
+			if ( preg_match( '/(^|_)(status|state|zustand)$/', self::last( $path ) ) && is_scalar( $value ) && preg_match( self::CANCEL_WORDS, trim( (string) $value ) ) ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Custom fields of a post, flattened, without the hidden ones.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return array<string, mixed> Path => value.
+	 */
+	private static function fields( $post_id ) {
 		$fields = array();
 
 		foreach ( (array) get_post_meta( $post_id ) as $key => $values ) {
@@ -222,6 +273,17 @@ class Shop_Orders {
 			self::flatten( (string) $key, maybe_unserialize( $values[0] ), $fields );
 		}
 
+		return $fields;
+	}
+
+	/**
+	 * The order of a post when it is paid: number, amount, currency, products and buyer.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return array|null Null when it is not a paid order.
+	 */
+	public static function read( $post_id ) {
+		$fields  = self::fields( $post_id );
 		$status  = '';
 		$payment = '';
 		$test    = false;
