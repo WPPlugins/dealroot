@@ -153,6 +153,20 @@ class Orders {
 			delete_transient( 'dealroot_ct_' . md5( $key ) );
 		}
 
+		// The server told about this order under another number, e.g. an ID next to the number
+		// the buyer saw: the same buyer and amount within a day is the same order.
+		if ( ! $lead && $buyer ) {
+			$told = self::told_by_server( (string) ( $buyer['email'] ?? '' ), (string) ( $buyer['phone'] ?? '' ), $value );
+
+			if ( $told ) {
+				delete_transient( 'dealroot_ordsrv_' . md5( (string) $told->form_id ) );
+				self::renumber( $told, $number );
+				self::attribute( (int) $told->id );
+
+				return (int) $told->id;
+			}
+		}
+
 		// The open enquiry of the buyer, e.g. their checkout form, is the order.
 		if ( ! $lead && $buyer ) {
 			$lead    = self::open_of( (string) ( $buyer['email'] ?? '' ), (string) ( $buyer['phone'] ?? '' ) );
@@ -523,6 +537,82 @@ class Orders {
 		}
 
 		return null;
+	}
+
+	/**
+	 * An order the server told about in the last day that still waits for its source, of the
+	 * same buyer and amount.
+	 *
+	 * @param string $email Email address.
+	 * @param string $phone Phone number.
+	 * @param float  $value Amount.
+	 * @return object|null Lead.
+	 */
+	private static function told_by_server( $email, $phone, $value ) {
+		global $wpdb;
+
+		$digits = substr( (string) preg_replace( '/\D/', '', $phone ), -9 );
+
+		if ( '' === $email && strlen( $digits ) < 6 ) {
+			return null;
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$rows = (array) $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT * FROM %i WHERE form_plugin = 'order' AND channel = '' AND value = %f AND created_at >= %s ORDER BY id DESC LIMIT 20",
+				Installer::table(),
+				$value,
+				gmdate( 'Y-m-d H:i:s', time() - DAY_IN_SECONDS )
+			)
+		);
+
+		foreach ( $rows as $row ) {
+			if ( ! get_transient( 'dealroot_ordsrv_' . md5( (string) $row->form_id ) ) ) {
+				continue;
+			}
+
+			if ( ( '' !== $email && 0 === strcasecmp( (string) $row->email, $email ) ) || ( strlen( $digits ) >= 6 && substr( (string) preg_replace( '/\D/', '', (string) $row->phone ), -9 ) === $digits ) ) {
+				return $row;
+			}
+		}
+
+		return null;
+	}
+
+	/**
+	 * Gives an order lead the number the buyer saw, and keeps it findable by both numbers.
+	 *
+	 * @param object $lead   Lead of the order.
+	 * @param string $number Number told by the browser.
+	 */
+	private static function renumber( $lead, $number ) {
+		global $wpdb;
+
+		$old    = (string) $lead->form_id;
+		$fields = json_decode( (string) $lead->fields, true );
+		$fields = is_array( $fields ) ? $fields : array();
+
+		foreach ( $fields as $index => $field ) {
+			if ( 'order' === ( $field['name'] ?? '' ) ) {
+				$fields[ $index ]['value'] = $number;
+			}
+		}
+
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->update(
+			Installer::table(),
+			array(
+				'form_id' => $number,
+				'fields'  => wp_json_encode( $fields ),
+				'note'    => str_replace( $old, $number, (string) $lead->note ),
+			),
+			array( 'id' => (int) $lead->id )
+		);
+
+		self::remember_lead( $old, (int) $lead->id );
+		self::remember_lead( $number, (int) $lead->id );
+		set_transient( 'dealroot_ord_' . md5( $number ), 1, self::KEEP_DAYS * DAY_IN_SECONDS );
 	}
 
 	/**

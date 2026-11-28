@@ -317,7 +317,7 @@ class Lead_View {
 							$current = $position === $index;
 							?>
 							<li class="<?php echo esc_attr( implode( ' ', $classes ) ); ?>">
-								<button type="<?php echo $current ? 'button' : 'submit'; ?>" class="dealroot-stage__step" name="status" value="<?php echo esc_attr( $stage ); ?>" data-tip="<?php echo esc_attr( Leads::status_hints()[ $stage ] ?? '' ); ?>"<?php echo $current ? ' aria-current="step"' : ''; ?><?php echo 'won' === $stage ? ' data-dealroot-won' : ''; ?>>
+								<button type="<?php echo $current ? 'button' : 'submit'; ?>" class="dealroot-stage__step" name="status" value="<?php echo esc_attr( $stage ); ?>" data-hint="<?php echo esc_attr( Leads::status_hints()[ $stage ] ?? '' ); ?>"<?php echo $current ? ' aria-current="step"' : ''; ?><?php echo 'won' === $stage ? ' data-dealroot-won' : ''; ?>>
 									<?php echo esc_html( $labels[ $stage ] ); ?>
 								</button>
 							</li>

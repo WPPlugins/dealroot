@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.1.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,7 +81,7 @@ English, German, French, Spanish, Italian, Dutch, Polish, Ukrainian and Russian 
 
 = Credits =
 
-The Dealroot screens use the Geologica typeface by the Geologica Project Authors, licensed under the SIL Open Font License 1.1, included in the plugin.
+The Dealroot screens use the Geologica typeface by the Geologica Project Authors, licensed under the SIL Open Font License 1.1, included in the plugin. The outlines of countries and towns on the maps come from [Natural Earth](https://www.naturalearthdata.com/), in the public domain, and ship with the plugin; the maps load nothing from other servers.
 
 == Installation ==
 
@@ -165,56 +165,47 @@ Dealroot stores leads, visits and contact clicks in your WordPress database. Not
 
 = Telegram =
 
-When you connect Telegram under Leads → Settings, your site talks to the Telegram Bot API (api.telegram.org) with the bot token you enter. Every new lead is sent to the chat you choose, with the lead's name, email address and phone number, the form, how the visitor found your site and the message they wrote; "Send test message" sends a sample the same way. Your site also sets itself as the webhook of the bot, so Telegram passes on what you write or press in that chat: buttons, replies, forwarded chats and voice messages. Your site downloads a voice message or a forwarded file from api.telegram.org to read it, see "Dealroot AI assistant" below. Telegram's [terms of service](https://telegram.org/tos) and [privacy policy](https://telegram.org/privacy) apply.
+When you connect Telegram under Leads → Settings, your site uses the Telegram Bot API (api.telegram.org) with the bot token you enter. Each new lead is sent to the chat you choose with its name, email address, phone number, form, source and message; "Send test message" sends a sample. Your site sets itself as the webhook of the bot, so Telegram passes on what you write or press in that chat: buttons, replies, forwarded chats and voice messages. Voice messages and forwarded files are downloaded from api.telegram.org to read them, see "Dealroot AI assistant". Telegram's [terms of service](https://telegram.org/tos) and [privacy policy](https://telegram.org/privacy) apply.
 
 = Webhook =
 
-When you enter a webhook URL under Leads → Settings, every new lead and every status change, and the test lead you send from there, are posted to that URL with the lead's contact details, the fields that were sent and how the visitor found your site. The service at that address is chosen by you, for example Make, Zapier or n8n, and its own terms and privacy policy apply.
+When you enter a webhook URL under Leads → Settings, every new lead, every status change and the test lead are posted to that URL with the contact details, the fields sent and the source. You choose the service, e.g. Make, Zapier or n8n, and its own terms and privacy policy apply.
 
 = Google Sheets =
 
-Only when you click "Connect Google Sheets" under Leads → Settings, your site signs up at Dealroot Cloud (https://cloud.dealroot.net) as described under "Dealroot AI assistant" below, and you sign in to Google through it. Dealroot Cloud holds the OAuth client of Dealroot and gives your site a sealed token that only works together with the cloud; the permission asked for is drive.file, so the plugin can only open the sheets it created itself. Your site then fetches an access token for about an hour from Dealroot Cloud and sends the leads to the Google Sheets API (sheets.googleapis.com) itself: every lead that is not spam, and the lead again when its status or value changes, with its ID, date, name, email address, phone number, form, status, value, how the visitor found your site, the landing page and the fields that were sent. No lead passes through Dealroot Cloud. Google's [terms of service](https://policies.google.com/terms) and [privacy policy](https://policies.google.com/privacy) apply, and the [privacy policy of Dealroot](https://dealroot.net/privacy-policy/) applies to Dealroot Cloud.
+Only when you click "Connect Google Sheets" under Leads → Settings, your site signs up at Dealroot Cloud (https://cloud.dealroot.net), see "Dealroot AI assistant", and you sign in to Google through it. The only permission asked for is drive.file: the plugin can open only the sheets it created. Your site gets a short-lived access token from Dealroot Cloud and sends the leads to the Google Sheets API (sheets.googleapis.com) itself – every lead that is not spam, again when its status or value changes, with ID, date, name, email address, phone number, form, status, value, source, landing page and the fields sent. No lead passes through Dealroot Cloud. Google's [terms](https://policies.google.com/terms) and [privacy policy](https://policies.google.com/privacy) apply, and the [Dealroot privacy policy](https://dealroot.net/privacy-policy/) to Dealroot Cloud.
 
 = Website icons =
 
-Only when you turn on "Website icons" under Leads → Settings → Privacy, or click "Show website icons" below the report of sources, your server loads the icon (favicon.ico, or the icon the home page links to) of each search engine, social network or website in that report from the website itself, for example https://google.com/favicon.ico, and keeps it for a month. The request comes from your server, not from the browser of the person looking at the report, and contains no data about your site, its visitors or its users. The terms and privacy policy of each of these websites apply.
-
-= DB-IP Lite location database =
-
-Only when you turn on "Cities of visitors" under Leads → Settings → Tracking, your server downloads the free IP to City Lite database from DB-IP (https://download.db-ip.com/free/), once right away and then once a month, and keeps it in wp-content/uploads/dealroot. The download is a plain file request that contains no data about your site or its visitors; the city of each visitor is then looked up on your own server. The database is licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) by [DB-IP](https://db-ip.com); DB-IP's [privacy policy](https://db-ip.com/privacy.php) applies to the download. Turning the setting off deletes the file.
+Only when you turn on "Website icons" under Leads → Settings → Privacy, or click "Show website icons" below the sources report, your server loads the icon of each website in that report from the website itself, e.g. https://google.com/favicon.ico, and keeps it for a month. The request contains no data about your site, its visitors or its users. The terms and privacy policy of each website apply.
 
 = Dealroot AI assistant (optional) =
 
-Only when you turn on the AI assistant under Leads → Settings, your site signs up once at Dealroot Cloud (https://cloud.dealroot.net), the service of the makers of this plugin in the European Union: the service fetches a one-time proof from your site's address to confirm it, then gives the site a key to sign its requests. From then on, texts are sent there only to get an answer for a feature you use:
+Only when you turn on the AI assistant under Leads → Settings, your site signs up once at Dealroot Cloud (https://cloud.dealroot.net), the service of the makers of this plugin in the European Union: it fetches a one-time proof from your site's address, then gives the site a key to sign its requests. Texts are then sent only for a feature you use:
 
-* each new enquiry, with the form name, your site's language and the topics used before, for its summary, topics and kind, and for the confirmation email if you turn it on;
-* when you click "Write with AI" or go through new enquiries, the enquiry with the person's name, your name, your site's name and your own quick replies, for a draft of your answer; "Translate" sends the text to translate;
-* a question or order under "Ask about your leads" or in Telegram, with the questions before it, your site's name and address, the names of your channels, topics and forms, a few totals such as the enquiries of this month, and for orders the names of your recent leads, so the assistant knows who you mean; the numbers of an answer are counted on your site;
-* a chat, text file or email you forward in Telegram to turn it into a lead;
-* a voice message you record in the plugin or send in Telegram, as audio, to write it down;
-* once a week, the summaries of enquiries about frequent topics and the figures of "Your week in short", for questions people ask and the advice of the week; with Dealroot Pro, also the texts of its own AI features.
+* each new enquiry with the form name, your site's language and the topics used before, for its summary, topics and kind, and for the confirmation email if you turn it on;
+* for "Write with AI" and "Translate", the enquiry with the person's name, your name, your site's name and your quick replies, or the text to translate;
+* a question under "Ask about your leads" or in Telegram, with the questions before it, your site's name and address, the names of your channels, topics and forms, a few totals, and for orders the names of recent leads; the numbers of an answer are counted on your site;
+* a chat, text file, email or voice message you forward in Telegram or record in the plugin;
+* once a week, the summaries of enquiries about frequent topics and the figures of "Your week in short"; with Dealroot Pro, the texts of its own AI features.
 
-Email addresses, phone numbers and fields such as consent boxes are left out by the plugin, and contact details that remain in a text are removed by the service before a language model sees it. The service passes the text to the language model of Mistral AI (Paris, France), which runs in the European Union; when Mistral AI is not available or the monthly allowance of the site is used up, a model on Dealroot's own server answers instead. Voice messages are written down on Dealroot's own server. Dealroot Cloud does not store or log texts, audio or answers, and they are not used for training; Mistral AI processes them as a processor under its [commercial terms](https://legal.mistral.ai/terms/commercial-terms-of-service) and [privacy policy](https://legal.mistral.ai/terms/privacy-policy).
+Email addresses, phone numbers and consent fields are left out, and contact details left in a text are removed before a language model sees it. The text goes to Mistral AI (Paris, France), running in the European Union; when it is not available or the monthly allowance is used up, a model on Dealroot's own server answers. Voice messages are written down on Dealroot's own server. Dealroot Cloud does not store or log texts, audio or answers, and they are not used for training. Mistral AI processes them under its [commercial terms](https://legal.mistral.ai/terms/commercial-terms-of-service) and [privacy policy](https://legal.mistral.ai/terms/privacy-policy).
 
-With Dealroot Pro you can instead enter your own API key of OpenAI, Google Gemini, Anthropic Claude or Mistral AI. The key is sent to Dealroot Cloud, checked with the provider once and kept there encrypted, and the texts above then go through Dealroot Cloud to that provider under your own contract with it: [OpenAI terms](https://openai.com/policies/) and [privacy policy](https://openai.com/policies/privacy-policy/), [Google Gemini API terms](https://ai.google.dev/gemini-api/terms) and [Google privacy policy](https://policies.google.com/privacy), [Anthropic commercial terms](https://www.anthropic.com/legal/commercial-terms) and [privacy policy](https://www.anthropic.com/legal/privacy).
+With Dealroot Pro you can enter your own API key of OpenAI, Google Gemini, Anthropic Claude or Mistral AI instead. It is checked once and kept encrypted at Dealroot Cloud, and the texts go through Dealroot Cloud to that provider under your contract with it: [OpenAI](https://openai.com/policies/) ([privacy](https://openai.com/policies/privacy-policy/)), [Google Gemini API](https://ai.google.dev/gemini-api/terms) ([privacy](https://policies.google.com/privacy)), [Anthropic](https://www.anthropic.com/legal/commercial-terms) ([privacy](https://www.anthropic.com/legal/privacy)).
 
 Turning the assistant off removes the sign-up. Dealroot Cloud [terms](https://dealroot.net/terms/) and [privacy policy](https://dealroot.net/privacy-policy/).
 
-= MaxMind GeoLite2 City (optional) =
+= City databases (optional) =
 
-Only when you enter a MaxMind account ID and license key under Leads → Settings → Tracking → Cities of visitors, your server downloads the GeoLite2 City database from MaxMind (https://download.maxmind.com), right away and then once a week, and keeps it in wp-content/uploads/dealroot. The request carries your account ID and license key so MaxMind can check them; it contains no data about your site's visitors, whose cities are looked up on your own server. The database is used under the [GeoLite2 End User License Agreement](https://www.maxmind.com/en/geolite2/eula) of MaxMind; MaxMind's [privacy policy](https://www.maxmind.com/en/privacy-policy) applies to the download. This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com. Removing the key or turning off cities deletes the file.
+Only when you turn on "Cities of visitors" under Leads → Settings → Tracking, your server downloads location files into wp-content/uploads/dealroot, and the city of each visitor or lead is looked up on your own server. Turning the setting off deletes them. The downloads contain no data about your site or its visitors.
 
-= GeoNames postcode lists =
-
-When "Cities of visitors" is on, your server downloads the free postcode list of a country from GeoNames (https://download.geonames.org/export/zip/): the one of your site's country, and that of another country the first time a lead from there gives a postcode or a town. The lists are replaced every three months and kept in wp-content/uploads/dealroot; they place leads by the postcode or town they gave. The download is a plain file request without data about your site or its visitors. The lists are licensed under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/) by [GeoNames](https://www.geonames.org). Turning the setting off deletes them.
+* The free IP to City Lite database of [DB-IP](https://db-ip.com) (https://download.db-ip.com/free/), right away and then monthly, under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/); DB-IP's [privacy policy](https://db-ip.com/privacy.php) applies.
+* The postcode list of your site's country from [GeoNames](https://www.geonames.org) (https://download.geonames.org/export/zip/), and of another country when a lead from there gives a postcode or town, renewed every three months, under [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+* Only if you enter a MaxMind account ID and license key: GeoLite2 City from MaxMind (https://download.maxmind.com), right away and then weekly; the request carries your ID and key. Used under the [GeoLite2 EULA](https://www.maxmind.com/en/geolite2/eula); MaxMind's [privacy policy](https://www.maxmind.com/en/privacy-policy) applies. This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.
 
 = Microsoft Clarity =
 
-Dealroot does not add Clarity to your site. If the Clarity tag is already on a page, the tracker marks visits in which a form was sent or a phone, WhatsApp or email link was clicked with the events "dealroot_form_sent" and "dealroot_contact_click" through Clarity's own script, and asks Clarity to keep these recordings, so you can open the recording from the lead. Only these event names are passed on, no form data. Microsoft's [Clarity terms](https://clarity.microsoft.com/terms) and [privacy statement](https://privacy.microsoft.com/privacystatement) apply.
-
-= Map outlines =
-
-The outlines of the countries and the towns on the maps come from [Natural Earth](https://www.naturalearthdata.com/), which is in the public domain, and ship with the plugin. The map loads nothing from other servers.
+Dealroot does not add Clarity. If the Clarity tag is already on a page, visits in which a form was sent or a contact link was clicked are marked with the events "dealroot_form_sent" and "dealroot_contact_click" through Clarity's own script and kept, so you can open the recording from the lead. No form data is passed on. Microsoft's [Clarity terms](https://clarity.microsoft.com/terms) and [privacy statement](https://privacy.microsoft.com/privacystatement) apply.
 
 == Screenshots ==
 
@@ -226,6 +217,12 @@ The outlines of the countries and the towns on the maps come from [Natural Earth
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 1.1.2 =
+* Fix: an order of a shop built into a theme could show up twice – once told by the server under an internal number, once by the browser under the number the buyer sees. The number in the title of the order, e.g. "BZ-2026-000148", now wins over a bare internal number, the order is read once all its fields are saved, and an order the browser reports under another number joins the order of the same buyer and amount from the last day.
+
+= 1.1.1 =
+* Fix: the tooltips of the charts in Reports and on the overview show the day and the figures again instead of code.
 
 = 1.1.0 =
 * Orders of shops built into a theme are now also saved from the server: when an order of a post type such as "Bestellungen" or "Orders" is paid, Dealroot saves it as a won deal with buyer, amount and products, also when the browser never reports the purchase (cookies declined, a tracker blocker, or a buyer who does not come back from PayPal). Number, amount, buyer and payment status are found by the names of the fields, without setup. If the browser reports the order too, both become one lead. Under Settings → Sales, a button adds the paid orders of the last 60 days that are missing.

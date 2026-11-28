@@ -1842,7 +1842,7 @@
 		tip = document.createElement( 'div' );
 		tip.className = 'dealroot-tip-box';
 		tip.setAttribute( 'role', 'tooltip' );
-		tip.textContent = target.getAttribute( 'data-tip' );
+		tip.textContent = target.getAttribute( 'data-hint' );
 		document.body.appendChild( tip );
 
 		var width = tip.offsetWidth;
@@ -1854,7 +1854,7 @@
 
 	[ 'mouseover', 'focusin' ].forEach( function ( type ) {
 		document.addEventListener( type, function ( event ) {
-			var target = event.target.closest ? event.target.closest( '[data-tip]' ) : null;
+			var target = event.target.closest ? event.target.closest( '[data-hint]' ) : null;
 
 			if ( target ) {
 				show( target );
@@ -1864,7 +1864,7 @@
 
 	[ 'mouseout', 'focusout' ].forEach( function ( type ) {
 		document.addEventListener( type, function ( event ) {
-			if ( event.target.closest && event.target.closest( '[data-tip]' ) ) {
+			if ( event.target.closest && event.target.closest( '[data-hint]' ) ) {
 				hide();
 			}
 		} );

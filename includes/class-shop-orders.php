@@ -54,11 +54,11 @@ class Shop_Orders {
 	const PAID_WORDS = '/^(paid|bezahlt|completed?|complete|succeeded|payé|paye|pagado|pagato|betaald|opłacon[aey]?|oplacon[aey]?|оплачен[оа]?|сплачен[оа]?)$/iu';
 
 	/**
-	 * Post types checked in this request, so meta written in a row is read once per change.
+	 * Orders changed in this request, read once at its end.
 	 *
 	 * @var array<int, bool>
 	 */
-	private static $checking = array();
+	private static $pending = array();
 
 	/**
 	 * Post types that hold orders, once found.
@@ -137,7 +137,7 @@ class Shop_Orders {
 	public static function check( $post_id ) {
 		$post_id = (int) $post_id;
 
-		if ( isset( self::$checking[ $post_id ] ) || ! self::enabled() ) {
+		if ( isset( self::$pending[ $post_id ] ) || ! self::enabled() ) {
 			return;
 		}
 
@@ -147,15 +147,33 @@ class Shop_Orders {
 			return;
 		}
 
-		$created = (int) get_post_time( 'U', true, $post_id );
-
-		if ( time() - $created > self::FRESH || $created < self::since() ) {
-			return;
+		// Shops write the status, the number and the title one after another, often in this
+		// order: the order is read when the request is done, with all of them in place.
+		if ( ! self::$pending ) {
+			add_action( 'shutdown', array( __CLASS__, 'hand_over_pending' ), 5 );
 		}
 
-		self::$checking[ $post_id ] = true;
-		self::hand_over( $post_id, false );
-		unset( self::$checking[ $post_id ] );
+		self::$pending[ $post_id ] = true;
+	}
+
+	/**
+	 * Hands over the orders changed in this request.
+	 */
+	public static function hand_over_pending() {
+		$pending       = array_keys( self::$pending );
+		self::$pending = array();
+
+		foreach ( $pending as $post_id ) {
+			clean_post_cache( $post_id );
+
+			$created = (int) get_post_time( 'U', true, $post_id );
+
+			if ( get_post_meta( $post_id, self::DONE, true ) || time() - $created > self::FRESH || $created < self::since() ) {
+				continue;
+			}
+
+			self::hand_over( $post_id, false );
+		}
 	}
 
 	/**
@@ -311,11 +329,21 @@ class Shop_Orders {
 	 */
 	private static function number( $post_id, array $fields ) {
 		$found = '';
+		$title = preg_match( '/[A-Z]{1,6}[-_]?\d[\w-]{2,40}|#\d{2,20}/', (string) get_the_title( $post_id ), $match ) ? ltrim( $match[0], '#' ) : '';
+
+		// The number in the title, e.g. "BZ-2026-000148 – Leon", is the one the buyer sees on the
+		// thank-you page and in the email, so the browser reports it too; a bare digit field
+		// next to it is an internal counter or ID.
+		$counter = '' !== $title && ! ctype_digit( $title );
 
 		foreach ( $fields as $path => $value ) {
 			$last = self::last( $path );
 
 			if ( ! preg_match( '/(nummer|number|numero|número|nr|no|num|номер)$/u', $last ) || ! preg_match( '/^[\w.\-#\/:]{1,64}$/', $value ) || self::other_person( $path ) || preg_match( '/(haus|house|street|strasse|straße|plz|zip|postal|(^|_|-)(tel|telefon|phone|handy|mobil)|kunden|customer|client|ust_?id|vat|tax|steuer|iban|konto|account|card|karte|transak|transact)/u', $last ) ) {
+				continue;
+			}
+
+			if ( $counter && ctype_digit( $value ) ) {
 				continue;
 			}
 
@@ -331,11 +359,7 @@ class Shop_Orders {
 			return $found;
 		}
 
-		if ( preg_match( '/[A-Z]{1,6}[-_]?\d[\w-]{2,40}|#\d{2,20}/', (string) get_the_title( $post_id ), $match ) ) {
-			return ltrim( $match[0], '#' );
-		}
-
-		return (string) $post_id;
+		return '' !== $title ? $title : (string) $post_id;
 	}
 
 	/**
