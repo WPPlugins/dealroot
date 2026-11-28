@@ -1907,13 +1907,18 @@
 			var field = trim( config.payment || 'Payment', 191 );
 
 			send( 'form', { form: name, source: formSource( form ), sent: false, field: field } );
-			try {
-				window.sessionStorage.setItem( 'dealroot_pay', JSON.stringify( { form: name, source: formSource( form ), field: field, at: Date.now() } ) );
-			} catch ( e ) {}
+			holdForPayment( form, field );
 			return;
 		}
 
 		report( form, { sent: true } );
+	}
+
+	// Remembers a checkout counted as left, for the order page of this tab.
+	function holdForPayment( form, field ) {
+		try {
+			window.sessionStorage.setItem( 'dealroot_pay', JSON.stringify( { form: trim( formName( form ), 191 ), source: formSource( form ), field: field, at: Date.now() } ) );
+		} catch ( e ) {}
 	}
 
 	function isCheckout( form ) {
@@ -2056,6 +2061,12 @@
 				if ( ! state.reported ) {
 					state.reported = true;
 					report( state.form, { sent: false, field: trim( state.field, 191 ) } );
+
+					// A checkout paid with a button the page does not see, e.g. PayPal's in its own
+					// frame, is left for the payment: the order that follows makes it a sent one.
+					if ( config.checkout && isCheckout( state.form ) ) {
+						holdForPayment( state.form, trim( state.field, 191 ) );
+					}
 				}
 			} );
 		} );
