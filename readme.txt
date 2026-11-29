@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.8
+Stable tag: 1.1.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -137,6 +137,10 @@ Dealroot counts clicks on phone, WhatsApp, email, Telegram, Viber and map links 
 
 Your existing conversions, for example form submissions counted by the Google tag, cannot receive uploaded sales, so you create one more conversion of the type "Import → Track conversions from clicks". Leads → Settings → Sales shows each step and the name to paste, for Google Ads and for Microsoft Advertising. Then use **Export conversions** on the Leads screen and upload the file in Google Ads under Goals → Conversions → Uploads. Dealroot Pro does all of this automatically.
 
+= The deal closes by phone weeks later. Who tells Dealroot? =
+
+You do, with one click: open the lead and mark it as won with the amount. Dealroot reminds you of enquiries you have not followed up. With Dealroot Pro it can happen by itself: when the deal is won in your CRM (HubSpot, Pipedrive and others), or when the customer from the enquiry gets an invoice in Stripe, Lexware Office or sevDesk, the lead is marked as won with the amount and the sale is reported to your ads.
+
 = Can I capture a form from my theme or page builder? =
 
 Yes. Scan your site under Leads → Forms and tick the form, or add `data-dealroot="Quote request"` to the `<form>` tag. Dealroot then saves the submission in the background without changing how the form works.
@@ -217,6 +221,9 @@ Dealroot does not add Clarity. If the Clarity tag is already on a page, visits i
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 1.1.9 =
+* Readme: how a deal closed by phone weeks later is marked as won.
 
 = 1.1.8 =
 * Changed: the request for a review is quieter. It shows once, right after an enquiry from your site is marked as won, and at most twice in all.
