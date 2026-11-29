@@ -91,6 +91,8 @@ class Lead_View {
 			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Lead updated.', 'dealroot' ); ?></p></div>
 		<?php endif; ?>
 
+		<?php Review_Ask::after_sale( $lead ); ?>
+
 		<?php $this->stage( $lead ); ?>
 
 		<div class="dealroot-lead__grid">

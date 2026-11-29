@@ -7881,3 +7881,29 @@ body.dealroot-screen #screen-meta-links {
 .js .dealroot-leads .wp-list-table tbody tr:has(a.row-title):hover > * {
 	background: #f3f7f4;
 }
+
+/* A quiet request for a review after a sale. */
+.dealroot-review-note {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px 18px;
+	align-items: center;
+	justify-content: space-between;
+	margin: 0 0 18px;
+	padding: 10px 16px;
+	border: 1px solid var(--dr-line-soft);
+	border-radius: 10px;
+	background: #f6f9f7;
+	color: var(--dr-sage);
+	font-size: 13px;
+}
+
+.dealroot-review-note p {
+	flex: 1 1 420px;
+	margin: 0;
+}
+
+.dealroot-review-note__link {
+	color: var(--dr-forest);
+	font-weight: 600;
+}

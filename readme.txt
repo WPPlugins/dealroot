@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.7
+Stable tag: 1.1.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -217,6 +217,9 @@ Dealroot does not add Clarity. If the Clarity tag is already on a page, visits i
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 1.1.8 =
+* Changed: the request for a review is quieter. It shows once, right after an enquiry from your site is marked as won, and at most twice in all.
 
 = 1.1.7 =
 * Improved: click anywhere in a lead row to open the lead, not only on its name.

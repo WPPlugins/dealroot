@@ -12,8 +12,8 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2);\n"
 "X-Domain: dealroot\n"
 
-#: includes/admin/class-admin.php:153 includes/admin/class-admin.php:154
-#: includes/admin/class-admin.php:163 includes/admin/class-admin.php:369
+#: includes/admin/class-admin.php:152 includes/admin/class-admin.php:153
+#: includes/admin/class-admin.php:162 includes/admin/class-admin.php:368
 #: includes/admin/class-ai-view.php:454
 #: includes/admin/class-dashboard-widget.php:48
 #: includes/admin/class-forms-page.php:449
@@ -21,10 +21,9 @@ msgstr ""
 #: includes/admin/class-overview-page.php:253
 #: includes/admin/class-overview-page.php:344
 #: includes/admin/class-overview-page.php:1045
-#: includes/admin/class-shell.php:61 includes/admin/class-shell.php:155
-#: includes/class-abilities.php:39 includes/class-ai-ask.php:516
-#: includes/class-digest.php:221 includes/class-digest.php:262
-#: includes/class-sheets.php:292
+#: includes/admin/class-shell.php:51 includes/class-abilities.php:39
+#: includes/class-ai-ask.php:516 includes/class-digest.php:221
+#: includes/class-digest.php:262 includes/class-sheets.php:292
 msgid "Leads"
 msgstr "Ліди"
 
@@ -46,8 +45,8 @@ msgstr "Список лідів"
 msgid "Get lead"
 msgstr "Отримати лід"
 
-#: includes/admin/class-export.php:76 includes/admin/class-lead-view.php:353
-#: includes/admin/class-lead-view.php:633
+#: includes/admin/class-export.php:76 includes/admin/class-lead-view.php:355
+#: includes/admin/class-lead-view.php:635
 #: includes/admin/class-leads-table.php:86
 #: includes/admin/class-reports-page.php:546
 #: includes/admin/class-reports-page.php:582 includes/class-ai-ask.php:1102
@@ -57,23 +56,23 @@ msgstr "Отримати лід"
 msgid "Channel"
 msgstr "Канал"
 
-#: includes/admin/class-export.php:77 includes/admin/class-lead-view.php:621
-#: includes/admin/class-lead-view.php:900
-#: includes/admin/class-lead-view.php:1334 includes/class-ai-ask.php:1103
+#: includes/admin/class-export.php:77 includes/admin/class-lead-view.php:623
+#: includes/admin/class-lead-view.php:902
+#: includes/admin/class-lead-view.php:1336 includes/class-ai-ask.php:1103
 #: includes/class-attribution.php:577 includes/class-reports.php:52
 #: includes/class-sheets.php:162
 msgid "Source"
 msgstr "Джерело"
 
-#: includes/admin/class-export.php:78 includes/admin/class-lead-view.php:1335
+#: includes/admin/class-export.php:78 includes/admin/class-lead-view.php:1337
 #: includes/class-attribution.php:578 includes/class-sheets.php:163
 msgid "Medium"
 msgstr "Тип трафіку"
 
-#: includes/admin/class-export.php:79 includes/admin/class-lead-view.php:358
-#: includes/admin/class-lead-view.php:622
-#: includes/admin/class-lead-view.php:901
-#: includes/admin/class-lead-view.php:1336
+#: includes/admin/class-export.php:79 includes/admin/class-lead-view.php:360
+#: includes/admin/class-lead-view.php:624
+#: includes/admin/class-lead-view.php:903
+#: includes/admin/class-lead-view.php:1338
 #: includes/admin/class-leads-table.php:87 includes/class-ai-ask.php:1104
 #: includes/class-attribution.php:579 includes/class-reports.php:53
 #: includes/class-sheets.php:164
@@ -114,12 +113,12 @@ msgstr "Органічні соцмережі"
 msgid "AI assistants"
 msgstr "AI-асистенти"
 
-#: includes/admin/class-admin.php:565 includes/admin/class-export.php:70
-#: includes/admin/class-lead-view.php:619
-#: includes/admin/class-lead-view.php:660
+#: includes/admin/class-admin.php:564 includes/admin/class-export.php:70
+#: includes/admin/class-lead-view.php:621
+#: includes/admin/class-lead-view.php:662
 #: includes/admin/class-settings-page.php:272
 #: includes/class-attribution.php:641 includes/class-notifier.php:195
-#: includes/class-orders.php:433 includes/class-sheets.php:154
+#: includes/class-orders.php:447 includes/class-sheets.php:154
 #: includes/class-sources.php:314 includes/class-sources.php:384
 #: includes/class-telegram-assistant.php:561
 #: includes/forms/class-beaver-builder.php:63
@@ -175,9 +174,9 @@ msgstr "Останні 7 днів"
 msgid "%s vs. previous week"
 msgstr "%s порівняно з минулим тижнем"
 
-#: includes/admin/class-admin.php:370 includes/admin/class-ai-view.php:455
+#: includes/admin/class-admin.php:369 includes/admin/class-ai-view.php:455
 #: includes/admin/class-dashboard-widget.php:49
-#: includes/admin/class-lead-view.php:966
+#: includes/admin/class-lead-view.php:968
 #: includes/admin/class-overview-page.php:350
 #: includes/admin/class-overview-page.php:1049 includes/class-digest.php:232
 #: includes/class-digest.php:263 includes/class-leads.php:51
@@ -297,7 +296,7 @@ msgstr "Кваліфікований"
 msgid "Lost"
 msgstr "Втрачено"
 
-#: includes/admin/class-lead-view.php:335 includes/class-leads.php:53
+#: includes/admin/class-lead-view.php:337 includes/class-leads.php:53
 msgid "Spam"
 msgstr "Спам"
 
@@ -319,7 +318,7 @@ msgstr "Новий лід на %s"
 #. translators: %s: name of the form
 #: includes/admin/class-export.php:72 includes/admin/class-forms-page.php:125
 #: includes/admin/class-forms-page.php:446
-#: includes/admin/class-lead-view.php:808
+#: includes/admin/class-lead-view.php:810
 #: includes/admin/class-leads-table.php:88
 #: includes/admin/class-overview-page.php:1280 includes/class-ai-ask.php:1106
 #: includes/class-messages.php:627 includes/class-notifier.php:197
@@ -340,7 +339,7 @@ msgstr "Відкрити лід"
 msgid "Dealroot leads"
 msgstr "Ліди Dealroot"
 
-#: includes/admin/class-export.php:68 includes/admin/class-lead-view.php:240
+#: includes/admin/class-export.php:68 includes/admin/class-lead-view.php:242
 #: includes/admin/class-leads-table.php:91 includes/class-privacy.php:69
 #: includes/class-sheets.php:152
 msgid "Date"
@@ -436,41 +435,41 @@ msgstr "URL вебхука не вказано."
 msgid "The endpoint answered with HTTP %d."
 msgstr "Сервер відповів кодом HTTP %d."
 
-#: includes/admin/class-admin.php:163 includes/admin/class-ask-page.php:66
+#: includes/admin/class-admin.php:162 includes/admin/class-ask-page.php:66
 #: includes/admin/class-lead-view.php:66
-#: includes/admin/class-lead-view.php:196
+#: includes/admin/class-lead-view.php:198
 #: includes/admin/class-overview-page.php:899 includes/class-inbox.php:523
 msgid "All leads"
 msgstr "Усі ліди"
 
-#: includes/admin/class-admin.php:167 includes/admin/class-forms-page.php:303
+#: includes/admin/class-admin.php:166 includes/admin/class-forms-page.php:303
 #: includes/admin/class-overview-page.php:1272
 #: includes/admin/class-report-page.php:176
 #: includes/admin/class-settings-page.php:125
-#: includes/admin/class-setup-page.php:77 includes/admin/class-shell.php:83
+#: includes/admin/class-setup-page.php:77 includes/admin/class-shell.php:70
 msgid "Forms"
 msgstr "Форми"
 
-#: includes/admin/class-admin.php:168
+#: includes/admin/class-admin.php:167
 msgid "Dealroot settings"
 msgstr "Налаштування Dealroot"
 
-#: includes/admin/class-admin.php:168 includes/admin/class-admin.php:774
+#: includes/admin/class-admin.php:167 includes/admin/class-admin.php:773
 #: includes/admin/class-settings-page.php:419
-#: includes/admin/class-shell.php:90 includes/admin/class-shell.php:159
+#: includes/admin/class-shell.php:76
 msgid "Settings"
 msgstr "Налаштування"
 
-#: includes/admin/class-admin.php:395
+#: includes/admin/class-admin.php:394
 msgid "Saved"
 msgstr "Збережено"
 
-#: includes/admin/class-admin.php:396
+#: includes/admin/class-admin.php:395
 msgid "Could not save. Please reload the page."
 msgstr "Не вдалося зберегти. Перезавантажте сторінку."
 
-#: includes/admin/class-admin.php:456 includes/admin/class-admin.php:482
-#: includes/admin/class-admin.php:545 includes/admin/class-leads-table.php:140
+#: includes/admin/class-admin.php:455 includes/admin/class-admin.php:481
+#: includes/admin/class-admin.php:544 includes/admin/class-leads-table.php:140
 #: includes/admin/class-onboarding.php:147 includes/class-inbox.php:352
 #: includes/class-inbox.php:376 includes/class-inbox.php:403
 #: includes/class-lost-reasons.php:114 includes/class-messages.php:369
@@ -478,19 +477,19 @@ msgstr "Не вдалося зберегти. Перезавантажте ст�
 msgid "You are not allowed to edit leads."
 msgstr "У вас немає прав редагувати ліди."
 
-#: includes/admin/class-admin.php:564 includes/admin/class-export.php:69
-#: includes/admin/class-lead-view.php:618
+#: includes/admin/class-admin.php:563 includes/admin/class-export.php:69
+#: includes/admin/class-lead-view.php:620
 #: includes/admin/class-settings-page.php:1148
-#: includes/admin/class-settings-page.php:1390 includes/class-orders.php:432
+#: includes/admin/class-settings-page.php:1390 includes/class-orders.php:446
 #: includes/class-sheets.php:153 includes/class-telegram-assistant.php:560
 #: includes/forms/class-beaver-builder.php:62
 #: includes/forms/class-thrive.php:60
 msgid "Name"
 msgstr "Ім’я"
 
-#: includes/admin/class-admin.php:566 includes/admin/class-export.php:71
-#: includes/admin/class-lead-view.php:620 includes/class-notifier.php:196
-#: includes/class-orders.php:434 includes/class-sheets.php:155
+#: includes/admin/class-admin.php:565 includes/admin/class-export.php:71
+#: includes/admin/class-lead-view.php:622 includes/class-notifier.php:196
+#: includes/class-orders.php:448 includes/class-sheets.php:155
 #: includes/class-telegram-assistant.php:562
 #: includes/forms/class-beaver-builder.php:64
 #: includes/forms/class-mc4wp.php:71 includes/forms/class-thrive.php:66
@@ -498,29 +497,29 @@ msgstr "Ім’я"
 msgid "Phone"
 msgstr "Телефон"
 
-#: includes/admin/class-admin.php:579 includes/admin/class-lead-view.php:236
-#: includes/admin/class-lead-view.php:731 includes/class-sheets.php:167
+#: includes/admin/class-admin.php:578 includes/admin/class-lead-view.php:238
+#: includes/admin/class-lead-view.php:733 includes/class-sheets.php:167
 #: includes/class-telegram-assistant.php:563
 #: includes/forms/class-beaver-builder.php:66
 msgid "Message"
 msgstr "Повідомлення"
 
-#: includes/admin/class-admin.php:590
+#: includes/admin/class-admin.php:589
 msgid "Added manually"
 msgstr "Додано вручну"
 
-#: includes/admin/class-admin.php:686 includes/admin/class-admin.php:710
-#: includes/admin/class-admin.php:739 includes/admin/class-forms-page.php:180
+#: includes/admin/class-admin.php:685 includes/admin/class-admin.php:709
+#: includes/admin/class-admin.php:738 includes/admin/class-forms-page.php:180
 #: includes/admin/class-forms-page.php:237
-#: includes/admin/class-review-ask.php:129
+#: includes/admin/class-review-ask.php:215
 #: includes/admin/class-setup-page.php:187
 #: includes/admin/class-setup-page.php:289 includes/class-geo.php:235
-#: includes/class-sheets.php:607 includes/class-shop-orders.php:488
+#: includes/class-sheets.php:607 includes/class-shop-orders.php:574
 msgid "You are not allowed to change these settings."
 msgstr "У вас немає прав змінювати ці налаштування."
 
 #. translators: %s: site name.
-#: includes/admin/class-admin.php:717 includes/admin/class-setup-page.php:472
+#: includes/admin/class-admin.php:716 includes/admin/class-setup-page.php:472
 msgid "Dealroot is connected to %s. New leads will appear here."
 msgstr "Dealroot підключено до %s. Нові ліди з’являтимуться тут."
 
@@ -579,8 +578,8 @@ msgstr "У вас немає прав експортувати ліди."
 msgid "ID"
 msgstr "ID"
 
-#: includes/admin/class-export.php:73 includes/admin/class-lead-view.php:250
-#: includes/admin/class-lead-view.php:301
+#: includes/admin/class-export.php:73 includes/admin/class-lead-view.php:252
+#: includes/admin/class-lead-view.php:303
 #: includes/admin/class-leads-table.php:89 includes/class-ai-ask.php:1118
 #: includes/class-sheets.php:157
 msgid "Status"
@@ -591,8 +590,8 @@ msgstr "Статус"
 msgid "Value"
 msgstr "Сума"
 
-#: includes/admin/class-export.php:75 includes/admin/class-lead-view.php:1427
-#: includes/admin/class-shell.php:439 includes/class-sheets.php:159
+#: includes/admin/class-export.php:75 includes/admin/class-lead-view.php:1429
+#: includes/admin/class-shell.php:290 includes/class-sheets.php:159
 msgid "Currency"
 msgstr "Валюта"
 
@@ -604,11 +603,11 @@ msgstr "Останнє джерело"
 msgid "Last campaign"
 msgstr "Остання кампанія"
 
-#: includes/admin/class-export.php:91 includes/admin/class-lead-view.php:1441
+#: includes/admin/class-export.php:91 includes/admin/class-lead-view.php:1443
 msgid "Note"
 msgstr "Нотатка"
 
-#: includes/admin/class-export.php:92 includes/admin/class-lead-view.php:106
+#: includes/admin/class-export.php:92 includes/admin/class-lead-view.php:108
 msgid "Submission"
 msgstr "Звернення"
 
@@ -729,8 +728,8 @@ msgid "Found on"
 msgstr "Де знайдено"
 
 #: includes/admin/class-forms-page.php:462
-#: includes/admin/class-lead-view.php:605
-#: includes/admin/class-lead-view.php:1395
+#: includes/admin/class-lead-view.php:607
+#: includes/admin/class-lead-view.php:1397
 msgid "Save"
 msgstr "Зберегти"
 
@@ -811,65 +810,66 @@ msgstr "Лід не знайдено"
 msgid "Lead updated."
 msgstr "Лід оновлено."
 
-#: includes/admin/class-lead-view.php:115
+#: includes/admin/class-lead-view.php:117
 msgid "How they found you"
 msgstr "Як вас знайшли"
 
-#: includes/admin/class-ask-page.php:87 includes/admin/class-lead-view.php:191
-#: includes/admin/class-lead-view.php:259
+#: includes/admin/class-ask-page.php:87 includes/admin/class-lead-view.php:193
+#: includes/admin/class-lead-view.php:261
 #: includes/admin/class-leads-page.php:105
 #: includes/admin/class-overview-page.php:67
 msgid "Add lead"
 msgstr "Додати лід"
 
-#: includes/admin/class-lead-view.php:193
+#: includes/admin/class-lead-view.php:195
 msgid ""
 "For enquiries that did not come through a form, such as phone calls, visits "
 "or recommendations."
 msgstr ""
 "Для звернень, які прийшли не через форму: дзвінків, візитів чи рекомендацій."
 
-#: includes/admin/class-lead-view.php:222
+#: includes/admin/class-lead-view.php:224
 msgid "Contact"
 msgstr "Контакт"
 
-#: includes/admin/class-lead-view.php:248
+#: includes/admin/class-lead-view.php:250
 msgid "Outcome"
 msgstr "Результат"
 
 #. translators: %d: number of other enquiries.
-#: includes/admin/class-lead-view.php:500
+#: includes/admin/class-lead-view.php:502
 msgid "%d more enquiry from this person"
 msgid_plural "%d more enquiries from this person"
 msgstr[0] "Ще %d звернення від цієї людини"
 msgstr[1] "Ще %d звернення від цієї людини"
 msgstr[2] "Ще %d звернень від цієї людини"
 
-#: includes/admin/class-lead-view.php:597
+#: includes/admin/class-lead-view.php:599
 msgid "Edit contact and source"
 msgstr "Редагувати контакт і джерело"
 
-#: includes/admin/class-lead-view.php:664
+#: includes/admin/class-lead-view.php:666
 msgid "Call"
 msgstr "Подзвонити"
 
-#: includes/admin/class-lead-view.php:922
+#: includes/admin/class-lead-view.php:924
 msgid "First visit"
 msgstr "Перший візит"
 
-#: includes/admin/class-lead-view.php:931
+#: includes/admin/class-lead-view.php:933
 msgid "Most recent visit"
 msgstr "Останній візит"
 
-#: includes/admin/class-lead-view.php:1307
+#: includes/admin/class-lead-view.php:1309
 msgid "Watch in Microsoft Clarity"
 msgstr "Дивитися в Microsoft Clarity"
 
-#: includes/admin/class-lead-view.php:1308
+#: includes/admin/class-lead-view.php:1310
+#: includes/admin/class-review-ask.php:147
 msgid "(opens in a new tab)"
 msgstr "(відкриється в новій вкладці)"
 
-#: includes/admin/class-lead-view.php:1314
+#: includes/admin/class-lead-view.php:1316
 msgid ""
 "Microsoft Clarity recorded this visit, but its project was not known yet, so"
 " there is no direct link. Open Clarity and look for recordings at the time "
@@ -879,7 +879,7 @@ msgstr ""
 " прямого посилання немає. Відкрийте Clarity і знайдіть записи за часом "
 "звернення."
 
-#: includes/admin/class-lead-view.php:1316
+#: includes/admin/class-lead-view.php:1318
 msgid ""
 "Clarity keeps recordings for 30 days unless you mark them as favourites, so "
 "this one may be gone."
@@ -887,7 +887,7 @@ msgstr ""
 "Clarity зберігає записи 30 днів, якщо не додати їх до обраного, тож цей "
 "запис, можливо, уже видалено."
 
-#: includes/admin/class-lead-view.php:1318
+#: includes/admin/class-lead-view.php:1320
 msgid ""
 "Shows how the visitor used your site before sending the form. Mark it as a "
 "favourite in Clarity to keep it longer than 30 days."
@@ -895,37 +895,37 @@ msgstr ""
 "Показує, як відвідувач користувався сайтом перед надсиланням форми. Додайте "
 "запис до обраного в Clarity, щоб зберігати його довше 30 днів."
 
-#: includes/admin/class-lead-view.php:416
-#: includes/admin/class-lead-view.php:1337 includes/class-attribution.php:580
+#: includes/admin/class-lead-view.php:418
+#: includes/admin/class-lead-view.php:1339 includes/class-attribution.php:580
 #: includes/class-sheets.php:165
 msgid "Keyword"
 msgstr "Ключове слово"
 
-#: includes/admin/class-lead-view.php:1338
+#: includes/admin/class-lead-view.php:1340
 msgid "Ad content"
 msgstr "Вміст оголошення"
 
-#: includes/admin/class-lead-view.php:1339
+#: includes/admin/class-lead-view.php:1341
 msgid "Referrer"
 msgstr "Сайт-джерело"
 
 #. translators: 1: amount, 2: margin such as 32%
-#: includes/admin/class-lead-view.php:1380
+#: includes/admin/class-lead-view.php:1382
 msgid "Gross profit: %1$s (%2$s margin)"
 msgstr "Валовий прибуток: %1$s (маржа %2$s)"
 
-#: includes/admin/class-lead-view.php:1407
+#: includes/admin/class-lead-view.php:1409
 msgid ""
 "This lead came from a Google Ads click and can be reported as a conversion."
 msgstr ""
 "Цей лід прийшов з кліку в Google Ads, і його можна передати як конверсію."
 
-#: includes/admin/class-lead-view.php:366
-#: includes/admin/class-lead-view.php:1424 includes/admin/class-shell.php:436
+#: includes/admin/class-lead-view.php:368
+#: includes/admin/class-lead-view.php:1426 includes/admin/class-shell.php:287
 msgid "Deal value"
 msgstr "Сума угоди"
 
-#: includes/admin/class-lead-view.php:1434
+#: includes/admin/class-lead-view.php:1436
 msgid ""
 "Set the status to Won and enter the amount. The sale then counts in your "
 "reports and can be reported to Google Ads."
@@ -933,11 +933,11 @@ msgstr ""
 "Встановіть статус «Виграно» і вкажіть суму. Продаж буде враховано у звітах, "
 "і його можна буде передати в Google Ads."
 
-#: includes/admin/class-lead-view.php:1461
+#: includes/admin/class-lead-view.php:1463
 msgid "Website form"
 msgstr "Форма сайту"
 
-#: includes/admin/class-lead-view.php:1462
+#: includes/admin/class-lead-view.php:1464
 msgid "Custom form"
 msgstr "Власна форма"
 
@@ -1015,7 +1015,7 @@ msgstr "Зараховувати спосіб, яким відвідувач у�
 msgid "Credit the visit right before the enquiry"
 msgstr "Зараховувати візит безпосередньо перед зверненням"
 
-#: includes/admin/class-admin.php:368
+#: includes/admin/class-admin.php:367
 #: includes/admin/class-overview-page.php:423
 #: includes/admin/class-overview-page.php:1043
 #: includes/admin/class-report-page.php:346
@@ -1484,7 +1484,7 @@ msgstr ""
 msgid "Name of the conversion"
 msgstr "Назва конверсії"
 
-#: includes/admin/class-admin.php:420
+#: includes/admin/class-admin.php:419
 #: includes/admin/class-settings-page.php:883
 msgid "Copied"
 msgstr "Скопійовано"
@@ -1633,8 +1633,8 @@ msgstr "Компанія"
 msgid "Country"
 msgstr "Країна"
 
-#: includes/class-orders.php:201 includes/class-orders.php:330
-#: includes/class-orders.php:404 includes/forms/class-woocommerce.php:118
+#: includes/class-orders.php:215 includes/class-orders.php:344
+#: includes/class-orders.php:418 includes/forms/class-woocommerce.php:118
 msgid "Products"
 msgstr "Товари"
 
@@ -1644,8 +1644,8 @@ msgid "Order #%s"
 msgstr "Замовлення №%s"
 
 #. Author of the plugin
-#: dealroot.php includes/admin/class-shell.php:307
-#: includes/admin/class-shell.php:316 includes/class-messages.php:582
+#: dealroot.php includes/admin/class-shell.php:211
+#: includes/admin/class-shell.php:220 includes/class-messages.php:582
 msgid "Dealroot"
 msgstr "Dealroot"
 
@@ -1668,15 +1668,14 @@ msgstr "https://dealroot.net/docs/"
 msgid "https://dealroot.net/"
 msgstr "https://dealroot.net/"
 
-#: includes/admin/class-admin.php:162 includes/admin/class-ask-page.php:94
+#: includes/admin/class-admin.php:161 includes/admin/class-ask-page.php:94
 #: includes/admin/class-ask-page.php:101
 #: includes/admin/class-overview-page.php:64
-#: includes/admin/class-setup-page.php:530 includes/admin/class-shell.php:46
-#: includes/admin/class-shell.php:154
+#: includes/admin/class-setup-page.php:530 includes/admin/class-shell.php:38
 msgid "Overview"
 msgstr "Огляд"
 
-#: includes/admin/class-admin.php:397
+#: includes/admin/class-admin.php:396
 #: includes/admin/class-settings-page.php:480
 msgid "You have changes that are not saved yet."
 msgstr "У вас є зміни, які ще не збережено."
@@ -1693,47 +1692,47 @@ msgid "This lead was deleted, or the link is not complete."
 msgstr "Цей лід видалено, або посилання неповне."
 
 #. translators: %s: date and time
-#: includes/admin/class-lead-view.php:279
+#: includes/admin/class-lead-view.php:281
 msgid "Added by hand on %s."
 msgstr "Додано вручну %s."
 
 #. translators: 1: name of the form, 2: date and time
-#: includes/admin/class-lead-view.php:284
+#: includes/admin/class-lead-view.php:286
 msgid "Sent the form “%1$s” on %2$s."
 msgstr "Форму «%1$s» надіслано %2$s."
 
 #. translators: %s: date and time
-#: includes/admin/class-lead-view.php:288
+#: includes/admin/class-lead-view.php:290
 msgid "Received on %s."
 msgstr "Отримано %s."
 
-#: includes/admin/class-lead-view.php:332
+#: includes/admin/class-lead-view.php:334
 msgid "Mark as lost"
 msgstr "Позначити як втрачений"
 
-#: includes/admin/class-lead-view.php:384
-#: includes/admin/class-lead-view.php:956
+#: includes/admin/class-lead-view.php:386
+#: includes/admin/class-lead-view.php:958
 msgid "First response"
 msgstr "Перша реакція"
 
 #. translators: %s: duration such as "2 h 15 min".
-#: includes/admin/class-lead-view.php:388
+#: includes/admin/class-lead-view.php:390
 msgid "after %s"
 msgstr "через %s"
 
-#: includes/admin/class-lead-view.php:908
+#: includes/admin/class-lead-view.php:910
 msgid "Added by hand"
 msgstr "Додано вручну"
 
-#: includes/admin/class-lead-view.php:908
+#: includes/admin/class-lead-view.php:910
 msgid "Source entered by hand"
 msgstr "Джерело вказано вручну"
 
-#: includes/admin/class-lead-view.php:915
+#: includes/admin/class-lead-view.php:917
 msgid "No tracking data"
 msgstr "Немає даних відстеження"
 
-#: includes/admin/class-lead-view.php:916
+#: includes/admin/class-lead-view.php:918
 msgid ""
 "The visitor may have declined cookies, or the form was submitted before "
 "tracking was enabled."
@@ -1742,25 +1741,25 @@ msgstr ""
 "ввімкнення відстеження."
 
 #. translators: %s: name of the form
-#: includes/admin/class-lead-view.php:943
+#: includes/admin/class-lead-view.php:945
 msgid "Sent “%s”"
 msgstr "Надіслано «%s»"
 
-#: includes/admin/class-lead-view.php:944
+#: includes/admin/class-lead-view.php:946
 msgid "Enquiry received"
 msgstr "Звернення отримано"
 
 #. translators: %s: duration such as "2 h 15 min".
-#: includes/admin/class-lead-view.php:958
+#: includes/admin/class-lead-view.php:960
 msgid "%s after the enquiry"
 msgstr "через %s після звернення"
 
-#: includes/admin/class-lead-view.php:967
+#: includes/admin/class-lead-view.php:969
 msgid "No amount yet."
 msgstr "Суму ще не вказано."
 
 #. translators: 1: number of visits, 2: number of days
-#: includes/admin/class-lead-view.php:1267
+#: includes/admin/class-lead-view.php:1269
 msgid "%1$s visit in %2$s days"
 msgid_plural "%1$s visits in %2$s days"
 msgstr[0] "%1$s візит за %2$s дн."
@@ -1768,14 +1767,14 @@ msgstr[1] "%1$s візити за %2$s дн."
 msgstr[2] "%1$s візитів за %2$s дн."
 
 #. translators: %s: number of visits
-#: includes/admin/class-lead-view.php:1271
+#: includes/admin/class-lead-view.php:1273
 msgid "%s visit on the day of the enquiry"
 msgid_plural "%s visits on the day of the enquiry"
 msgstr[0] "%s візит у день звернення"
 msgstr[1] "%s візити у день звернення"
 msgstr[2] "%s візитів у день звернення"
 
-#: includes/admin/class-lead-view.php:1387
+#: includes/admin/class-lead-view.php:1389
 msgid "Deal"
 msgstr "Угода"
 
@@ -2007,11 +2006,11 @@ msgstr ""
 "конверсія типу «Імпорт». Налаштуйте її один раз, потім отримайте файл через "
 "«Експорт» на екрані «Ліди» та імпортуйте його в цю конверсію."
 
-#: includes/admin/class-shell.php:434 includes/admin/class-shell.php:443
+#: includes/admin/class-shell.php:285 includes/admin/class-shell.php:294
 msgid "Mark as won"
 msgstr "Позначити як виграний"
 
-#: includes/admin/class-shell.php:435
+#: includes/admin/class-shell.php:286
 msgid ""
 "Enter the amount of the deal. It counts in your revenue and can be reported "
 "to your ad platforms. You can add it later, too."
@@ -2019,7 +2018,7 @@ msgstr ""
 "Укажіть суму угоди. Вона враховується в доході й може бути передана "
 "рекламним платформам. Її можна додати й пізніше."
 
-#: includes/admin/class-shell.php:442
+#: includes/admin/class-shell.php:293
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -2141,20 +2140,20 @@ msgid ""
 msgstr "Оновлення списку для цієї версії Dealroot: сторінка %1$s з %2$s…"
 
 #. translators: 1: first row shown, 2: last row shown, 3: number of rows
-#: includes/admin/class-admin.php:401
+#: includes/admin/class-admin.php:400
 msgid "%1$s–%2$s of %3$s"
 msgstr "%1$s–%2$s з %3$s"
 
 #. translators: %s: page number
-#: includes/admin/class-admin.php:403
+#: includes/admin/class-admin.php:402
 msgid "Page %s"
 msgstr "Сторінка %s"
 
-#: includes/admin/class-admin.php:404
+#: includes/admin/class-admin.php:403
 msgid "Previous page"
 msgstr "Попередня сторінка"
 
-#: includes/admin/class-admin.php:405
+#: includes/admin/class-admin.php:404
 msgid "Next page"
 msgstr "Наступна сторінка"
 
@@ -2253,7 +2252,7 @@ msgid "%1$s of %2$s rows are listed: those with the most leads and visits."
 msgstr ""
 "Показано %1$s з %2$s рядків: ті, що мають найбільше лідів і відвідувань."
 
-#: includes/admin/class-lead-view.php:373
+#: includes/admin/class-lead-view.php:375
 #: includes/admin/class-leads-table.php:418
 msgid "Lost deal, not counted in revenue"
 msgstr "Втрачена угода, не враховується у виручці"
@@ -2296,12 +2295,12 @@ msgstr ""
 msgid "About Dealroot Pro"
 msgstr "Про Dealroot Pro"
 
-#: includes/admin/class-lead-view.php:1245
+#: includes/admin/class-lead-view.php:1247
 msgid "Opened a page"
 msgstr "Відкрив сторінку"
 
 #. translators: %s: duration such as "7 min"
-#: includes/admin/class-lead-view.php:1208
+#: includes/admin/class-lead-view.php:1210
 msgid "%s after arriving on the site"
 msgstr "через %s після переходу на сайт"
 
@@ -2357,7 +2356,7 @@ msgstr[0] "Надіслано %s раз відвідувачем, сканува
 msgstr[1] "Надіслано %s рази відвідувачами, сканування не знайшло:"
 msgstr[2] "Надіслано %s разів відвідувачами, сканування не знайшло:"
 
-#: includes/admin/class-lead-view.php:1463
+#: includes/admin/class-lead-view.php:1465
 msgid "Purchase event of the shop"
 msgstr "Подія покупки магазину"
 
@@ -2398,13 +2397,13 @@ msgstr ""
 msgid "Order %s, reported by the purchase event of the shop."
 msgstr "Замовлення %s, передане подією покупки магазину."
 
-#: includes/class-orders.php:190 includes/class-orders.php:310
-#: includes/class-orders.php:395
+#: includes/class-orders.php:204 includes/class-orders.php:324
+#: includes/class-orders.php:409
 msgid "Order number"
 msgstr "Номер замовлення"
 
-#: includes/admin/class-ai-view.php:58 includes/class-orders.php:211
-#: includes/class-orders.php:340
+#: includes/admin/class-ai-view.php:58 includes/class-orders.php:225
+#: includes/class-orders.php:354
 msgid "Order"
 msgstr "Замовлення"
 
@@ -2544,20 +2543,20 @@ msgstr ""
 "або часовим поясом браузера; саму IP-адресу не зберігають і нікому не "
 "передають."
 
-#: includes/admin/class-admin.php:371
+#: includes/admin/class-admin.php:370
 msgid "The map could not be loaded."
 msgstr "Не вдалося завантажити карту."
 
-#: includes/admin/class-admin.php:374
+#: includes/admin/class-admin.php:373
 msgid "Zoom in"
 msgstr "Наблизити"
 
-#: includes/admin/class-admin.php:375
+#: includes/admin/class-admin.php:374
 msgid "Zoom out"
 msgstr "Віддалити"
 
 #. translators: %s: name of a city or country
-#: includes/admin/class-admin.php:377
+#: includes/admin/class-admin.php:376
 msgid "Show the leads from %s"
 msgstr "Показати ліди з %s"
 
@@ -2606,8 +2605,8 @@ msgstr ""
 msgid "Turn on cities"
 msgstr "Увімкніть міста"
 
-#: includes/admin/class-admin.php:165 includes/admin/class-live-page.php:129
-#: includes/admin/class-setup-page.php:734 includes/admin/class-shell.php:53
+#: includes/admin/class-admin.php:164 includes/admin/class-live-page.php:129
+#: includes/admin/class-setup-page.php:734 includes/admin/class-shell.php:44
 msgid "Live"
 msgstr "Наживо"
 
@@ -2785,7 +2784,7 @@ msgstr ""
 "провайдери відомі лише за країною."
 
 #. translators: %s: countries with their visits, e.g. "Germany (3)"
-#: includes/admin/class-admin.php:373
+#: includes/admin/class-admin.php:372
 msgid "Visits without a known city, not on the map: %s"
 msgstr "Візити без відомого міста, не на карті: %s"
 
@@ -2838,11 +2837,11 @@ msgstr "Без кампанії: %s"
 msgid "No campaign"
 msgstr "Без кампанії"
 
-#: includes/admin/class-admin.php:174 includes/admin/class-setup-page.php:524
+#: includes/admin/class-admin.php:173 includes/admin/class-setup-page.php:524
 msgid "Set up Dealroot"
 msgstr "Налаштування Dealroot"
 
-#: includes/admin/class-admin.php:778
+#: includes/admin/class-admin.php:777
 #: includes/admin/class-features-page.php:247
 #: includes/admin/class-features-page.php:364
 msgid "Set up"
@@ -2927,7 +2926,7 @@ msgstr "Відкрити лід"
 msgid "Looking for your chat…"
 msgstr "Шукаємо ваш чат…"
 
-#: includes/admin/class-admin.php:430 includes/admin/class-setup-page.php:276
+#: includes/admin/class-admin.php:429 includes/admin/class-setup-page.php:276
 msgid "Sending…"
 msgstr "Надсилання…"
 
@@ -2935,7 +2934,7 @@ msgstr "Надсилання…"
 msgid "Sent. Check Telegram."
 msgstr "Надіслано. Перевірте Telegram."
 
-#: includes/admin/class-admin.php:415 includes/admin/class-setup-page.php:278
+#: includes/admin/class-admin.php:414 includes/admin/class-setup-page.php:278
 #: includes/class-ai.php:1619 includes/class-telegram-assistant.php:387
 #: includes/class-telegram-assistant.php:451
 msgid "Something went wrong. Please reload the page and try again."
@@ -3370,37 +3369,37 @@ msgstr ""
 "Повідомлень боту не знайдено. Напишіть будь-яке повідомлення своєму боту в "
 "Telegram і спробуйте ще раз."
 
-#: includes/admin/class-admin.php:406
+#: includes/admin/class-admin.php:405
 msgid "Marked as contacted."
 msgstr "Позначено як «Зв’язалися»."
 
-#: includes/admin/class-lead-view.php:705
+#: includes/admin/class-lead-view.php:707
 msgid "Reply"
 msgstr "Відповісти"
 
-#: includes/admin/class-lead-view.php:707
+#: includes/admin/class-lead-view.php:709
 msgid "Edit replies"
 msgstr "Редагувати відповіді"
 
-#: includes/admin/class-lead-view.php:710
+#: includes/admin/class-lead-view.php:712
 #: includes/admin/class-settings-page.php:283
 msgid "Quick replies"
 msgstr "Швидкі відповіді"
 
-#: includes/admin/class-lead-view.php:726
+#: includes/admin/class-lead-view.php:728
 #: includes/admin/class-settings-page.php:1152
 msgid "Email subject"
 msgstr "Тема листа"
 
-#: includes/admin/class-lead-view.php:745 includes/class-inbox.php:604
+#: includes/admin/class-lead-view.php:747 includes/class-inbox.php:604
 msgid "Send by email"
 msgstr "Надіслати email"
 
-#: includes/admin/class-lead-view.php:748
+#: includes/admin/class-lead-view.php:750
 msgid "Send on WhatsApp"
 msgstr "Надіслати у WhatsApp"
 
-#: includes/admin/class-lead-view.php:741
+#: includes/admin/class-lead-view.php:743
 msgid "Copy text"
 msgstr "Скопіювати текст"
 
@@ -3646,11 +3645,11 @@ msgstr ""
 "{my_name}\n"
 "{site}"
 
-#: includes/admin/class-lead-view.php:1194
+#: includes/admin/class-lead-view.php:1196
 msgid "from the address in the enquiry"
 msgstr "за адресою у зверненні"
 
-#: includes/admin/class-lead-view.php:1194
+#: includes/admin/class-lead-view.php:1196
 msgid "about, from the internet connection"
 msgstr "приблизно, за інтернет-з’єднанням"
 
@@ -3777,11 +3776,11 @@ msgstr "Не вдалося зберегти список індексів."
 msgid "Postcode"
 msgstr "Поштовий індекс"
 
-#: includes/admin/class-admin.php:413
+#: includes/admin/class-admin.php:412
 msgid "The AI assistant is writing. This can take up to a minute…"
 msgstr "ШІ-помічник пише. Це може тривати до хвилини…"
 
-#: includes/admin/class-admin.php:414
+#: includes/admin/class-admin.php:413
 msgid ""
 "Draft written. Read it and change what does not fit before you send it."
 msgstr ""
@@ -3937,7 +3936,7 @@ msgstr ""
 "не використовується для навчання моделі."
 
 #. translators: %s: number or amount
-#: includes/admin/class-admin.php:412
+#: includes/admin/class-admin.php:411
 msgid "In all: %s"
 msgstr "Усього: %s"
 
@@ -4044,7 +4043,7 @@ msgstr "Скільки звернень було минулого місяця, 
 msgid "How fast did we answer in the last 30 days?"
 msgstr "Як швидко ми відповідали за останні 30 днів?"
 
-#: includes/admin/class-admin.php:166 includes/admin/class-ai-view.php:666
+#: includes/admin/class-admin.php:165 includes/admin/class-ai-view.php:666
 #: includes/admin/class-ask-page.php:32
 #: includes/admin/class-features-page.php:179
 msgid "Ask about your leads"
@@ -4054,11 +4053,12 @@ msgstr "Запитайте про свої ліди"
 msgid "Your question"
 msgstr "Ваше запитання"
 
-#: includes/admin/class-admin.php:166 includes/admin/class-ai-view.php:686
+#: includes/admin/class-admin.php:165 includes/admin/class-ai-view.php:686
+#: includes/admin/class-shell.php:58
 msgid "Ask"
 msgstr "Запитати"
 
-#: includes/admin/class-lead-view.php:1432
+#: includes/admin/class-lead-view.php:1434
 msgid ""
 "Filled in from the budget named in the enquiry. Change it to the real amount"
 " when the deal is won."
@@ -4233,7 +4233,7 @@ msgid "The email could not be sent. Check the email settings of your site."
 msgstr "Не вдалося надіслати email. Перевірте налаштування пошти сайту."
 
 #. translators: 1: number of purchases, 2: amount, 3: date
-#: includes/admin/class-lead-view.php:509
+#: includes/admin/class-lead-view.php:511
 msgid "Bought %1$s time for %2$s, customer since %3$s."
 msgid_plural "Bought %1$s times for %2$s, customer since %3$s."
 msgstr[0] "Купив %1$s раз на %2$s, клієнт з %3$s."
@@ -4241,30 +4241,30 @@ msgstr[1] "Купив %1$s рази на %2$s, клієнт з %3$s."
 msgstr[2] "Купив %1$s разів на %2$s, клієнт з %3$s."
 
 #. translators: 1: number of enquiries won, 2: number of enquiries
-#: includes/admin/class-lead-view.php:548
+#: includes/admin/class-lead-view.php:550
 msgid "%1$s of %2$s became customers"
 msgstr "%1$s з %2$s стали клієнтами"
 
 #. translators: %s: amount
-#: includes/admin/class-lead-view.php:557
+#: includes/admin/class-lead-view.php:559
 msgid "usually for %s"
 msgstr "зазвичай за %s"
 
 #. translators: 1: lower amount, 2: upper amount
-#: includes/admin/class-lead-view.php:559
+#: includes/admin/class-lead-view.php:561
 msgid "usually for %1$s to %2$s"
 msgstr "зазвичай за %1$s–%2$s"
 
 #. translators: 1: won, 2: answered within an hour, 3: won, 4: answered later
-#: includes/admin/class-lead-view.php:569
+#: includes/admin/class-lead-view.php:571
 msgid "Answered within an hour: %1$s of %2$s won. Later: %3$s of %4$s."
 msgstr "Відповідь протягом години: виграно %1$s з %2$s. Пізніше: %3$s з %4$s."
 
-#: includes/admin/class-lead-view.php:578
+#: includes/admin/class-lead-view.php:580
 msgid "Similar enquiries"
 msgstr "Схожі звернення"
 
-#: includes/admin/class-lead-view.php:584
+#: includes/admin/class-lead-view.php:586
 msgid "Enquiries of the last year about the same topic. Only you see this."
 msgstr "Звернення за останній рік на ту саму тему. Бачите лише ви."
 
@@ -4354,11 +4354,11 @@ msgstr ""
 "У вас клієнтами стали %1$s звернень, на які відповіли протягом години, проти"
 " %2$s тих, на які відповіли пізніше."
 
-#: includes/admin/class-admin.php:421
+#: includes/admin/class-admin.php:420
 msgid "The AI assistant is translating…"
 msgstr "ШІ-помічник перекладає…"
 
-#: includes/admin/class-admin.php:422 includes/admin/class-lead-view.php:171
+#: includes/admin/class-admin.php:421 includes/admin/class-lead-view.php:173
 msgid "Open the privacy tools"
 msgstr "Відкрити інструменти приватності"
 
@@ -4385,31 +4385,31 @@ msgstr "Написано мовою: %s."
 msgid "Translate into %s"
 msgstr "Перекласти мовою: %s"
 
-#: includes/admin/class-lead-view.php:161
+#: includes/admin/class-lead-view.php:163
 msgid "Started. Waiting until the person confirms the request by email."
 msgstr "Розпочато. Чекаємо, поки людина підтвердить запит листом."
 
-#: includes/admin/class-lead-view.php:162
+#: includes/admin/class-lead-view.php:164
 msgid "Confirmed by the person. Finish it under Tools with one click."
 msgstr "Підтверджено. Завершіть у розділі «Інструменти» одним кліком."
 
-#: includes/admin/class-lead-view.php:163
+#: includes/admin/class-lead-view.php:165
 msgid "Done."
 msgstr "Готово."
 
-#: includes/admin/class-lead-view.php:164
+#: includes/admin/class-lead-view.php:166
 msgid "The request failed. Look at it under Tools."
 msgstr "Запит не вдався. Перегляньте його в розділі «Інструменти»."
 
-#: includes/admin/class-lead-view.php:168
+#: includes/admin/class-lead-view.php:170
 msgid "Request to delete personal data"
 msgstr "Запит на видалення персональних даних"
 
-#: includes/admin/class-lead-view.php:168
+#: includes/admin/class-lead-view.php:170
 msgid "Request for a copy of personal data"
 msgstr "Запит на копію персональних даних"
 
-#: includes/admin/class-lead-view.php:173
+#: includes/admin/class-lead-view.php:175
 msgid ""
 "WordPress sends the person a link to confirm that the address is theirs. "
 "After that, one click exports or erases everything your site keeps about "
@@ -4419,7 +4419,7 @@ msgstr ""
 "цього один клік експортує або видаляє все, що сайт зберігає про неї, разом "
 "із цими лідами."
 
-#: includes/admin/class-lead-view.php:176
+#: includes/admin/class-lead-view.php:178
 msgid "Start the request in WordPress"
 msgstr "Розпочати запит у WordPress"
 
@@ -4657,11 +4657,11 @@ msgstr "ШІ-помічник перекладає. Зараз буде."
 msgid "Enquiry of %1$s, translated from %2$s"
 msgstr "Звернення від %1$s, переклад з мови: %2$s"
 
-#: includes/admin/class-admin.php:423
+#: includes/admin/class-admin.php:422
 msgid "The AI assistant is reading…"
 msgstr "ШІ-помічник читає…"
 
-#: includes/admin/class-admin.php:424
+#: includes/admin/class-admin.php:423
 msgid "Filled in. Check the fields before you save."
 msgstr "Заповнено. Перевірте поля перед збереженням."
 
@@ -4669,11 +4669,11 @@ msgstr "Заповнено. Перевірте поля перед збереж�
 msgid "Paste the conversation first."
 msgstr "Спершу вставте розмову."
 
-#: includes/admin/class-lead-view.php:209
+#: includes/admin/class-lead-view.php:211
 msgid "From a conversation"
 msgstr "З розмови"
 
-#: includes/admin/class-lead-view.php:210
+#: includes/admin/class-lead-view.php:212
 msgid ""
 "Paste a chat, e.g. copied from WhatsApp, or an email. The AI assistant fills"
 " in the fields below; check them before you save."
@@ -4681,11 +4681,11 @@ msgstr ""
 "Вставте чат, напр. скопійований з WhatsApp, або лист. ШІ-помічник заповнить "
 "поля нижче; перевірте їх перед збереженням."
 
-#: includes/admin/class-lead-view.php:212 includes/class-messages.php:621
+#: includes/admin/class-lead-view.php:214 includes/class-messages.php:621
 msgid "Conversation"
 msgstr "Розмова"
 
-#: includes/admin/class-lead-view.php:216
+#: includes/admin/class-lead-view.php:218
 msgid "Fill in from the conversation"
 msgstr "Заповнити з розмови"
 
@@ -4870,11 +4870,11 @@ msgstr "Цей файл завеликий."
 msgid "The file could not be fetched from Telegram. Please send it again."
 msgstr "Не вдалося отримати файл з Telegram. Надішліть його ще раз."
 
-#: includes/admin/class-admin.php:427
+#: includes/admin/class-admin.php:426
 msgid "Writing down what you said…"
 msgstr "Записую, що ви сказали…"
 
-#: includes/admin/class-admin.php:428
+#: includes/admin/class-admin.php:427
 msgid ""
 "The microphone could not be used. Allow it for this site in your browser."
 msgstr ""
@@ -4892,7 +4892,7 @@ msgstr ""
 "Відсіяно як спам без ШІ-помічника: у повідомленні кілька посилань або типові"
 " слова масової реклами. Якщо це справжнє звернення, поверніть статус."
 
-#: includes/admin/class-admin.php:429
+#: includes/admin/class-admin.php:428
 msgid "Checking with the provider…"
 msgstr "Перевіряємо в провайдера…"
 
@@ -5758,7 +5758,7 @@ msgstr ""
 "Ви отримуєте цей лист, бо в налаштуваннях Dealroot увімкнено «Надсилати мені"
 " кожне нове звернення листом»."
 
-#: includes/admin/class-lead-view.php:348
+#: includes/admin/class-lead-view.php:350
 msgid ""
 "Filled in at the checkout, but no order followed – perhaps the payment did "
 "not go through. A good moment to get in touch."
@@ -5767,18 +5767,18 @@ msgstr ""
 "пройшла. Слушний момент, щоб зв’язатися."
 
 #. translators: %s: number of earlier tries
-#: includes/class-orders.php:628
+#: includes/class-orders.php:743
 msgid "Merged %s earlier try of the same checkout."
 msgid_plural "Merged %s earlier tries of the same checkout."
 msgstr[0] "Об’єднано %s попередню спробу того самого замовлення."
 msgstr[1] "Об’єднано %s попередні спроби того самого замовлення."
 msgstr[2] "Об’єднано %s попередніх спроб того самого замовлення."
 
-#: includes/admin/class-lead-view.php:337
+#: includes/admin/class-lead-view.php:339
 msgid "Delete this lead permanently? This cannot be undone."
 msgstr "Видалити цей лід назавжди? Це не можна скасувати."
 
-#: includes/admin/class-lead-view.php:337
+#: includes/admin/class-lead-view.php:339
 msgid "Delete"
 msgstr "Видалити"
 
@@ -5815,24 +5815,24 @@ msgstr ""
 "Клієнтам завжди відповідають мовою їхнього звернення, інакше мовою сайту: "
 "відповіді, чернетки, підтвердження та пропозиції."
 
-#: includes/admin/class-admin.php:431
+#: includes/admin/class-admin.php:430
 msgid "Files for the email"
 msgstr "Файли для листа"
 
-#: includes/admin/class-admin.php:432
+#: includes/admin/class-admin.php:431
 msgid "Attach"
 msgstr "Додати"
 
 #. translators: %s: name of a file
-#: includes/admin/class-admin.php:434
+#: includes/admin/class-admin.php:433
 msgid "Remove %s"
 msgstr "Прибрати %s"
 
-#: includes/admin/class-lead-view.php:737
+#: includes/admin/class-lead-view.php:739
 msgid "Attach photos or documents"
 msgstr "Додати фото чи документи"
 
-#: includes/admin/class-lead-view.php:771
+#: includes/admin/class-lead-view.php:773
 msgid "Write in my email program"
 msgstr "Написати в моїй поштовій програмі"
 
@@ -6201,7 +6201,7 @@ msgid "Order: %s"
 msgstr "Замовлення: %s"
 
 #. translators: %s: order number
-#: includes/class-orders.php:252
+#: includes/class-orders.php:266
 msgid "Order %s, paid, reported by the shop."
 msgstr "Замовлення %s, оплачене, повідомлене магазином."
 
@@ -6228,7 +6228,7 @@ msgstr ""
 "день, щоб пов’язати з вами замовлення, яке надійде. Вони видаляються, щойно "
 "надійде замовлення, або після цього дня і не використовуються інакше."
 
-#: includes/admin/class-lead-view.php:689
+#: includes/admin/class-lead-view.php:691
 msgid "Written by the assistant"
 msgstr "Написано асистентом"
 
@@ -6245,7 +6245,7 @@ msgstr ""
 "✓ Відповідь для %s написано. Відкрийте лід, щоб прочитати її, додати фото чи"
 " документи й надіслати."
 
-#: includes/admin/class-admin.php:410
+#: includes/admin/class-admin.php:409
 msgid "One moment…"
 msgstr "Хвилинку…"
 
@@ -6270,23 +6270,23 @@ msgstr ""
 msgid "Nothing in this time."
 msgstr "За цей час нічого."
 
-#: includes/admin/class-admin.php:425
+#: includes/admin/class-admin.php:424
 msgid "Recording. Ask your question, then click Stop."
 msgstr "Запис триває. Поставте питання, потім натисніть «Зупинити»."
 
-#: includes/admin/class-admin.php:426
+#: includes/admin/class-admin.php:425
 msgid "Stop"
 msgstr "Зупинити"
 
 #. translators: %s: email address
-#: includes/admin/class-lead-view.php:761
+#: includes/admin/class-lead-view.php:763
 msgid ""
 "Your site sends it to %s, with the files, and keeps it in the conversation "
 "below."
 msgstr ""
 "Ваш сайт надішле її на %s разом із файлами й збереже в листуванні нижче."
 
-#: includes/admin/class-lead-view.php:770
+#: includes/admin/class-lead-view.php:772
 msgid "Prefer your own email program?"
 msgstr "Зручніше у своїй поштовій програмі?"
 
@@ -6429,14 +6429,14 @@ msgstr ""
 "поділені на запити. ROAS: виручка за кожну 1, витрачену на рекламу, напр. 3×"
 " — це 3 за 1."
 
-#: includes/admin/class-admin.php:435
+#: includes/admin/class-admin.php:434
 msgid ""
 "Did you send the message on WhatsApp? Only then it goes into the "
 "conversation."
 msgstr ""
 "Ви надіслали повідомлення у WhatsApp? Лише тоді воно потрапить у розмову."
 
-#: includes/admin/class-admin.php:436
+#: includes/admin/class-admin.php:435
 msgid ""
 "Did you send the email from your email program? Only then it goes into the "
 "conversation."
@@ -6444,15 +6444,15 @@ msgstr ""
 "Ви надіслали лист зі своєї поштової програми? Лише тоді він потрапить у "
 "розмову."
 
-#: includes/admin/class-lead-view.php:754
+#: includes/admin/class-lead-view.php:756
 msgid "Yes, it is sent"
 msgstr "Так, надіслано"
 
-#: includes/admin/class-lead-view.php:755
+#: includes/admin/class-lead-view.php:757
 msgid "Not sent"
 msgstr "Не надіслано"
 
-#: includes/admin/class-lead-view.php:765
+#: includes/admin/class-lead-view.php:767
 msgid ""
 "WhatsApp opens with the text ready; send it there, then say here that it "
 "went out, and it is kept in the conversation."
@@ -6559,8 +6559,8 @@ msgstr ""
 " ключ також зберігається в cookie з назвою dealroot_live, який видаляється "
 "після закриття браузера, щоб ми бачили, що ваш запит надійшов."
 
-#: includes/admin/class-admin.php:164 includes/admin/class-reports-page.php:54
-#: includes/admin/class-shell.php:76 includes/admin/class-shell.php:156
+#: includes/admin/class-admin.php:163 includes/admin/class-reports-page.php:54
+#: includes/admin/class-shell.php:64
 msgid "Reports"
 msgstr "Звіти"
 
@@ -6856,7 +6856,7 @@ msgstr "4–24 години"
 msgid "1 to 3 days"
 msgstr "1–3 дні"
 
-#: includes/admin/class-review-ask.php:96 includes/class-chart-data.php:359
+#: includes/class-chart-data.php:359
 msgid "Later"
 msgstr "Пізніше"
 
@@ -6917,7 +6917,7 @@ msgstr ""
 msgid "Open the settings"
 msgstr "Відкрити налаштування"
 
-#: includes/admin/class-admin.php:409
+#: includes/admin/class-admin.php:408
 msgid "Change the name and the details, then press Ask."
 msgstr "Змініть ім’я та деталі, потім натисніть «Запитати»."
 
@@ -7585,12 +7585,12 @@ msgstr ""
 "розсилки. У джерелі та кампанії він рахується наполовину за перший і "
 "наполовину за останній."
 
-#: includes/admin/class-review-ask.php:81
+#: includes/admin/class-review-ask.php:168
 msgid "Does Dealroot help you?"
 msgstr "Dealroot вам допомагає?"
 
 #. translators: %s: number of won deals
-#: includes/admin/class-review-ask.php:87
+#: includes/admin/class-review-ask.php:174
 msgid "Dealroot has followed %s enquiry to a sale on your site so far."
 msgid_plural ""
 "Dealroot has followed %s enquiries to a sale on your site so far."
@@ -7598,24 +7598,18 @@ msgstr[0] "Dealroot уже довів на вашому сайті %s зверн
 msgstr[1] "Dealroot уже довів на вашому сайті %s звернення до продажу."
 msgstr[2] "Dealroot уже довів на вашому сайті %s звернень до продажу."
 
-#: includes/admin/class-review-ask.php:88
+#: includes/admin/class-review-ask.php:175
 msgid ""
 "Dealroot has been saving your enquiries with their source for two weeks now."
 msgstr "Dealroot уже два тижні зберігає ваші звернення з їхнім джерелом."
 
-#: includes/admin/class-review-ask.php:91
-msgid ""
-"A short review on WordPress.org helps other businesses find it, and it helps"
-" a small team a lot."
-msgstr ""
-"Короткий відгук на WordPress.org допомагає іншим компаніям знайти його й "
-"дуже допомагає невеликій команді."
-
-#: includes/admin/class-review-ask.php:95
+#: includes/admin/class-review-ask.php:147
+#: includes/admin/class-review-ask.php:182
 msgid "Write a review"
 msgstr "Написати відгук"
 
-#: includes/admin/class-review-ask.php:97
+#: includes/admin/class-review-ask.php:148
+#: includes/admin/class-review-ask.php:183
 msgid "Do not ask again"
 msgstr "Більше не питати"
 
@@ -7884,7 +7878,7 @@ msgstr ""
 msgid "Add a reply"
 msgstr "Додати відповідь"
 
-#: includes/admin/class-admin.php:171
+#: includes/admin/class-admin.php:170
 #: includes/admin/class-features-page.php:291
 msgid "What Dealroot does"
 msgstr "Що вміє Dealroot"
@@ -8061,7 +8055,6 @@ msgstr ""
 "цього року?»"
 
 #: includes/admin/class-features-page.php:183
-#: includes/admin/class-shell.php:69
 msgid "Ask a question"
 msgstr "Поставити питання"
 
@@ -8233,14 +8226,14 @@ msgstr ""
 "без форми"
 
 #. translators: %s: number of fields
-#: includes/admin/class-lead-view.php:816
+#: includes/admin/class-lead-view.php:818
 msgid "%s technical field"
 msgid_plural "%s technical fields"
 msgstr[0] "%s технічне поле"
 msgstr[1] "%s технічні поля"
 msgstr[2] "%s технічних полів"
 
-#: includes/admin/class-lead-view.php:859 includes/class-outcome-check.php:272
+#: includes/admin/class-lead-view.php:861 includes/class-outcome-check.php:272
 msgid "Yes"
 msgstr "Так"
 
@@ -8383,17 +8376,9 @@ msgstr ""
 "Через кілька днів після запиту одним кліком питати, чи став він клієнтом – в"
 " огляді, а також у Telegram, якщо бот підключено"
 
-#: includes/admin/class-shell.php:98
+#: includes/admin/class-shell.php:85
 msgid "All features"
 msgstr "Усі функції"
-
-#: includes/admin/class-shell.php:157
-msgid "Your website"
-msgstr "Ваш сайт"
-
-#: includes/admin/class-shell.php:158
-msgid "Ads"
-msgstr "Реклама"
 
 #. translators: %s: number of enquiries
 #: includes/class-outcome-check.php:142
@@ -8472,3 +8457,22 @@ msgstr ""
 #: includes/class-outcome-check.php:368
 msgid "✓ Saved: %s."
 msgstr "✓ Збережено: %s."
+
+#: includes/admin/class-review-ask.php:144
+msgid ""
+"Congratulations on the sale. If Dealroot helped you follow this enquiry to "
+"it, a short review on WordPress.org helps other businesses find it. You need"
+" a free WordPress.org account for it."
+msgstr ""
+"Вітаємо з продажем. Якщо Dealroot допоміг вам простежити цей запит до нього,"
+" короткий відгук на WordPress.org допоможе іншим компаніям його знайти. Для "
+"цього потрібен безкоштовний обліковий запис на WordPress.org."
+
+#: includes/admin/class-review-ask.php:178
+msgid ""
+"A short review on WordPress.org helps other businesses find it, and it helps"
+" a small team a lot. You need a free WordPress.org account for it."
+msgstr ""
+"Короткий відгук на WordPress.org допомагає іншим компаніям знайти його й "
+"дуже допомагає невеликій команді. Для цього потрібен безкоштовний обліковий "
+"запис на WordPress.org."
