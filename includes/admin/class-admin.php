@@ -111,7 +111,6 @@ class Admin {
 	public function register() {
 		add_action( 'admin_menu', array( $this, 'menu' ) );
 		// After every plugin changed the menu, before it is shown.
-		add_action( 'admin_head', array( Shell::class, 'shorten_menu' ) );
 		add_action( 'admin_init', array( new Settings_Page(), 'register_settings' ) );
 		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_action( 'admin_post_dealroot_update_lead', array( $this, 'handle_update' ) );
