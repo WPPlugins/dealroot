@@ -166,10 +166,10 @@ class Form_Scan {
 		$elementor = $wpdb->get_col(
 			$wpdb->prepare(
 				"SELECT p.ID FROM %i p INNER JOIN %i m ON m.post_id = p.ID
-				WHERE m.meta_key = '_elementor_data' AND m.meta_value LIKE %s AND p.post_status = 'publish' AND p.post_password = ''
+				WHERE m.meta_key = '_elementor_data' AND ( m.meta_value LIKE %s OR m.meta_value LIKE %s ) AND p.post_status = 'publish' AND p.post_password = ''
 				AND p.post_type IN (" . implode( ',', array_fill( 0, count( $types ), '%s' ) ) . ')
 				ORDER BY p.post_modified DESC LIMIT 60',
-				array_merge( array( $wpdb->posts, $wpdb->postmeta, '%' . $wpdb->esc_like( '"widgetType":"form"' ) . '%' ), $types )
+				array_merge( array( $wpdb->posts, $wpdb->postmeta, '%' . $wpdb->esc_like( '"widgetType":"form"' ) . '%', '%' . $wpdb->esc_like( '"elType":"e-form"' ) . '%' ), $types )
 			)
 		);
 		// phpcs:enable

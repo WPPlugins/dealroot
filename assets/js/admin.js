@@ -1888,3 +1888,35 @@
 		}
 	} );
 } )();
+
+// Opens a lead with a click anywhere in its row, not only on the name.
+( function () {
+	'use strict';
+
+	var skip = 'a, button, input, select, textarea, label, summary, details, .row-actions, .check-column';
+
+	document.addEventListener( 'click', function ( event ) {
+		var row = event.target.closest( '.dealroot-leads tbody tr' );
+
+		if ( ! row || event.target.closest( skip ) ) {
+			return;
+		}
+
+		if ( window.getSelection && '' !== String( window.getSelection() ) ) {
+			return;
+		}
+
+		var link = row.querySelector( 'a.row-title' );
+
+		if ( ! link ) {
+			return;
+		}
+
+		if ( event.ctrlKey || event.metaKey || 1 === event.button ) {
+			window.open( link.href, '_blank' );
+			return;
+		}
+
+		window.location.href = link.href;
+	} );
+} )();

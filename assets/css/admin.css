@@ -7828,7 +7828,7 @@ body.dealroot-screen #screen-meta-links {
 	list-style: none;
 }
 
-.dealroot-outcome {
+.dealroot-outcomes__item {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px 20px;
@@ -7839,7 +7839,7 @@ body.dealroot-screen #screen-meta-links {
 	border-top: 1px solid var(--dr-line-soft);
 }
 
-.dealroot-outcome__who {
+.dealroot-outcomes__who {
 	display: flex;
 	flex: 1 1 280px;
 	flex-direction: column;
@@ -7847,11 +7847,11 @@ body.dealroot-screen #screen-meta-links {
 	min-width: 0;
 }
 
-.dealroot-outcome__who .dealroot-muted {
+.dealroot-outcomes__who .dealroot-muted {
 	font-size: 13px;
 }
 
-.dealroot-outcome__answer {
+.dealroot-outcomes__answer {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 8px;
@@ -7859,7 +7859,7 @@ body.dealroot-screen #screen-meta-links {
 	margin: 0;
 }
 
-.dealroot-app .dealroot-outcome__amount input {
+.dealroot-app .dealroot-outcomes__amount input {
 	width: 9.5em;
 	min-height: 32px;
 	padding: 4px 10px;
@@ -7871,4 +7871,13 @@ body.dealroot-screen #screen-meta-links {
 /* Fallback buttons for a browser without JavaScript. */
 .js .dealroot-app .hide-if-js {
 	display: none;
+}
+
+/* The whole lead row opens the lead. */
+.js .dealroot-leads .wp-list-table tbody tr:has(a.row-title) {
+	cursor: pointer;
+}
+
+.js .dealroot-leads .wp-list-table tbody tr:has(a.row-title):hover > * {
+	background: #f3f7f4;
 }

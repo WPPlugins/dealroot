@@ -4,7 +4,7 @@ Tags: utm, lead tracking, attribution, gclid, google ads
 Requires at least: 6.8
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.5
+Stable tag: 1.1.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -217,6 +217,13 @@ Dealroot does not add Clarity. If the Clarity tag is already on a page, visits i
 6. Settings in sections, with switches.
 
 == Changelog ==
+
+= 1.1.7 =
+* Improved: click anywhere in a lead row to open the lead, not only on its name.
+* Fixed: the Deal box on the lead page lost its inner spacing.
+
+= 1.1.6 =
+* Elementor 4: the new Atomic Form is captured too, with every field, after Elementor's own spam checks. The Forms screen finds pages with it.
 
 = 1.1.5 =
 * The bar at the top of the Dealroot screens shows every screen again, and the admin menu lists them all, as before 1.1.0. "All features" is the last tab of the bar.

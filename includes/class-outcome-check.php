@@ -165,16 +165,16 @@ class Outcome_Check {
 			<p class="dealroot-muted"><?php esc_html_e( 'Enquiries of the last weeks that are still open. Your reports, the advice about your ads and the ad platforms learn from each answer.', 'dealroot' ); ?></p>
 			<ul class="dealroot-outcomes__list">
 				<?php foreach ( $leads as $lead ) : ?>
-					<li class="dealroot-outcome">
-						<div class="dealroot-outcome__who">
+					<li class="dealroot-outcomes__item">
+						<div class="dealroot-outcomes__who">
 							<a href="<?php echo esc_url( admin_url( 'admin.php?page=' . Admin\Admin::PAGE . '&lead=' . (int) $lead->id ) ); ?>"><strong><?php echo esc_html( self::name( $lead ) ); ?></strong></a>
 							<span class="dealroot-muted"><?php echo esc_html( self::line( $lead ) ); ?></span>
 						</div>
-						<form class="dealroot-outcome__answer" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+						<form class="dealroot-outcomes__answer" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 							<input type="hidden" name="action" value="dealroot_outcome">
 							<input type="hidden" name="lead" value="<?php echo (int) $lead->id; ?>">
 							<?php wp_nonce_field( 'dealroot_outcome_' . (int) $lead->id ); ?>
-							<label class="dealroot-outcome__amount">
+							<label class="dealroot-outcomes__amount">
 								<span class="screen-reader-text"><?php esc_html_e( 'Amount', 'dealroot' ); ?></span>
 								<input type="text" inputmode="decimal" name="value" placeholder="<?php echo esc_attr( sprintf( /* translators: %s: currency code */ __( 'Amount in %s', 'dealroot' ), $currency ) ); ?>">
 							</label>
